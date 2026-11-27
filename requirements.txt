@@ -16,6 +16,9 @@ langchain-anthropic>=0.3   # MonoRouter/Claude 근거 기반 답변
 langchain-core>=0.3
 langchain-openai>=0.2
 
+# ── 평가 ──────────────────────────────
+kiwipiepy>=0.25      # scripts.compare_bm25의 kiwi 형태소 행 (확장 WP0 재현에서 0.25.1로 확인)
+
 # ── 테스트 ────────────────────────────
 pytest>=8.0
 httpx>=0.27          # FastAPI TestClient

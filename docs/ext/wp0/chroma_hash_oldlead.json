@@ -1,0 +1,198 @@
+{
+  "meta": {
+    "collection": "ai_basic_law_qa_nolead",
+    "chunks": 395,
+    "adjusted_mok_chunks": 22
+  },
+  "chroma_hash_oldlead": {
+    "hit@1": 0.25,
+    "hit@3": 0.667,
+    "hit@5": 0.75,
+    "mrr": 0.424
+  },
+  "same_top5_as_team": 12,
+  "of": 12,
+  "cases": [
+    {
+      "id": "definition_high_impact",
+      "gold_ids": [
+        "ARTICLE_2_4"
+      ],
+      "rank": null,
+      "top5": [
+        "ARTICLE_33_1_A",
+        "ARTICLE_33_3",
+        "ARTICLE_33_1_B",
+        "ARTICLE_8_1_10",
+        "ARTICLE_30_4"
+      ],
+      "same_as_team_top5": true
+    },
+    {
+      "id": "definition_system",
+      "gold_ids": [
+        "ARTICLE_2_2"
+      ],
+      "rank": 3,
+      "top5": [
+        "ARTICLE_2_4",
+        "ARTICLE_2_9",
+        "ARTICLE_2_2",
+        "ARTICLE_2_8",
+        "ARTICLE_2"
+      ],
+      "same_as_team_top5": true
+    },
+    {
+      "id": "definition_generative",
+      "gold_ids": [
+        "ARTICLE_2_5"
+      ],
+      "rank": null,
+      "top5": [
+        "ARTICLE_22-2_3",
+        "ARTICLE_26_1",
+        "ARTICLE_26_2",
+        "ARTICLE_31_2",
+        "ARTICLE_22-2_1"
+      ],
+      "same_as_team_top5": true
+    },
+    {
+      "id": "recruitment_domain",
+      "gold_ids": [
+        "ARTICLE_2_4_SA"
+      ],
+      "rank": null,
+      "top5": [
+        "DECREE_28_3",
+        "ARTICLE_35_2",
+        "DECREE_25_2",
+        "DECREE_25_4",
+        "ARTICLE_35_1"
+      ],
+      "same_as_team_top5": true
+    },
+    {
+      "id": "biometric_domain",
+      "gold_ids": [
+        "ARTICLE_2_4_BA"
+      ],
+      "rank": 1,
+      "top5": [
+        "ARTICLE_2_4_BA",
+        "DECREE_25_2",
+        "DECREE_28_1",
+        "DECREE_25_5",
+        "ARTICLE_35_3"
+      ],
+      "same_as_team_top5": true
+    },
+    {
+      "id": "advance_notice",
+      "gold_ids": [
+        "ARTICLE_31_1"
+      ],
+      "rank": 3,
+      "top5": [
+        "ARTICLE_4_1",
+        "DECREE_23_1",
+        "ARTICLE_31_1",
+        "DECREE_23_3",
+        "ARTICLE_35_1"
+      ],
+      "same_as_team_top5": true
+    },
+    {
+      "id": "generative_label",
+      "gold_ids": [
+        "ARTICLE_31_2"
+      ],
+      "rank": 2,
+      "top5": [
+        "DECREE_23_2",
+        "ARTICLE_31_2",
+        "DECREE_23_4",
+        "ARTICLE_31_3_B",
+        "DECREE_23_1"
+      ],
+      "same_as_team_top5": true
+    },
+    {
+      "id": "deepfake_label",
+      "gold_ids": [
+        "ARTICLE_31_3_A"
+      ],
+      "rank": 1,
+      "top5": [
+        "ARTICLE_31_3_A",
+        "ARTICLE_35_3",
+        "DECREE_5_2",
+        "ARTICLE_15_6",
+        "DECREE_12_2"
+      ],
+      "same_as_team_top5": true
+    },
+    {
+      "id": "advance_review",
+      "gold_ids": [
+        "ARTICLE_33_1_A"
+      ],
+      "rank": 4,
+      "top5": [
+        "DECREE_25_2",
+        "DECREE_25_1",
+        "ARTICLE_33_2",
+        "ARTICLE_33_1_A",
+        "ARTICLE_33_1_B"
+      ],
+      "same_as_team_top5": true
+    },
+    {
+      "id": "safety_measures",
+      "gold_ids": [
+        "ARTICLE_34_1"
+      ],
+      "rank": 1,
+      "top5": [
+        "ARTICLE_34_1",
+        "ARTICLE_30_3",
+        "ARTICLE_30_4",
+        "ARTICLE_29_5",
+        "ARTICLE_29_7"
+      ],
+      "same_as_team_top5": true
+    },
+    {
+      "id": "impact_assessment",
+      "gold_ids": [
+        "ARTICLE_35_1"
+      ],
+      "rank": 3,
+      "top5": [
+        "DECREE_28_1",
+        "DECREE_28_2",
+        "ARTICLE_35_1",
+        "ARTICLE_35_3",
+        "ARTICLE_35_2"
+      ],
+      "same_as_team_top5": true
+    },
+    {
+      "id": "domestic_agent",
+      "gold_ids": [
+        "ARTICLE_36_1",
+        "DECREE_29_1"
+      ],
+      "rank": 3,
+      "top5": [
+        "ARTICLE_36_3",
+        "ARTICLE_36_2",
+        "ARTICLE_36_1",
+        "DECREE_29_1",
+        "ARTICLE_43_1"
+      ],
+      "same_as_team_top5": true
+    }
+  ]
+}
