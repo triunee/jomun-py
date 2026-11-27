@@ -1,0 +1,551 @@
+{
+  "count": 12,
+  "retrieval_evaluated": 12,
+  "dense": {
+    "hit@3": 0.833,
+    "hit@5": 0.833,
+    "mrr": 0.653,
+    "all_gold@3": 0.75,
+    "all_gold@5": 0.833,
+    "gold_coverage@5": 0.846
+  },
+  "sparse": {
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "mrr": 0.667,
+    "all_gold@3": 0.917,
+    "all_gold@5": 0.917,
+    "gold_coverage@5": 0.923
+  },
+  "hybrid": {
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "mrr": 0.722,
+    "all_gold@3": 0.917,
+    "all_gold@5": 1.0,
+    "gold_coverage@5": 1.0
+  },
+  "hybrid_multi": {
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "mrr": 0.764,
+    "all_gold@3": 0.917,
+    "all_gold@5": 1.0,
+    "gold_coverage@5": 1.0
+  },
+  "hybrid_rerank": {
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "mrr": 0.875,
+    "all_gold@3": 0.917,
+    "all_gold@5": 0.917,
+    "gold_coverage@5": 0.923
+  },
+  "cases": [
+    {
+      "id": "definition_high_impact",
+      "question": "고영향 인공지능이란 무엇인가요?",
+      "gold_ids": [
+        "ARTICLE_2_4"
+      ],
+      "dense_ids": [
+        "ARTICLE_35_1",
+        "ARTICLE_2_4",
+        "ARTICLE_34_1",
+        "ARTICLE_8_1_10",
+        "ARTICLE_33_3"
+      ],
+      "sparse_ids": [
+        "ARTICLE_33_1_A",
+        "ARTICLE_33_1_B",
+        "ARTICLE_2_4",
+        "ARTICLE_33_3",
+        "ARTICLE_35_2"
+      ],
+      "hybrid_ids": [
+        "ARTICLE_35_1",
+        "ARTICLE_33_1_A",
+        "ARTICLE_2_4",
+        "ARTICLE_33_1_B",
+        "ARTICLE_33_3"
+      ],
+      "hybrid_multi_ids": [
+        "ARTICLE_35_1",
+        "ARTICLE_33_1_A",
+        "ARTICLE_2_4",
+        "ARTICLE_33_1_B",
+        "ARTICLE_33_3"
+      ],
+      "hybrid_rerank_ids": [
+        "ARTICLE_2_4",
+        "ARTICLE_2_1",
+        "ARTICLE_35_1",
+        "ARTICLE_33_1_A",
+        "ARTICLE_33_1_B"
+      ]
+    },
+    {
+      "id": "definition_system",
+      "question": "인공지능시스템은 법에서 어떻게 정의하나요?",
+      "gold_ids": [
+        "ARTICLE_2_2"
+      ],
+      "dense_ids": [
+        "ARTICLE_2_2",
+        "ARTICLE_2_5",
+        "ARTICLE_2_1",
+        "ARTICLE_2_3",
+        "ARTICLE_2"
+      ],
+      "sparse_ids": [
+        "ARTICLE_2",
+        "ARTICLE_2_4",
+        "ARTICLE_2_2",
+        "ARTICLE_31_3_A",
+        "DECREE_24_1"
+      ],
+      "hybrid_ids": [
+        "ARTICLE_2_2",
+        "ARTICLE_2",
+        "ARTICLE_2_5",
+        "ARTICLE_2_4",
+        "ARTICLE_31_3_A"
+      ],
+      "hybrid_multi_ids": [
+        "ARTICLE_2_2",
+        "ARTICLE_2",
+        "ARTICLE_2_5",
+        "ARTICLE_2_4",
+        "ARTICLE_31_3_A"
+      ],
+      "hybrid_rerank_ids": [
+        "ARTICLE_2_2",
+        "ARTICLE_2_1",
+        "ARTICLE_2",
+        "ARTICLE_5_1",
+        "ARTICLE_22-2_9"
+      ]
+    },
+    {
+      "id": "definition_generative",
+      "question": "생성형 인공지능의 법적 정의가 궁금합니다.",
+      "gold_ids": [
+        "ARTICLE_2_5"
+      ],
+      "dense_ids": [
+        "ARTICLE_2_5",
+        "ARTICLE_31_2",
+        "ARTICLE_16_3_B",
+        "ARTICLE_2_4",
+        "ARTICLE_2_6"
+      ],
+      "sparse_ids": [
+        "ARTICLE_31_2",
+        "ARTICLE_2_5",
+        "ARTICLE_2_12",
+        "DECREE_23_2",
+        "ARTICLE_31_1"
+      ],
+      "hybrid_ids": [
+        "ARTICLE_31_2",
+        "ARTICLE_2_5",
+        "ARTICLE_2_12",
+        "ARTICLE_16_3_B",
+        "ARTICLE_2_4"
+      ],
+      "hybrid_multi_ids": [
+        "ARTICLE_31_2",
+        "ARTICLE_2_5",
+        "ARTICLE_16_3_B",
+        "ARTICLE_2_12",
+        "ARTICLE_2_4"
+      ],
+      "hybrid_rerank_ids": [
+        "ARTICLE_2_5",
+        "ARTICLE_2_1",
+        "ARTICLE_31_2",
+        "ARTICLE_2_12",
+        "DECREE_23_2"
+      ]
+    },
+    {
+      "id": "recruitment_domain",
+      "question": "채용 지원자 평가에 쓰는 AI는 고영향 영역에 들어가나요?",
+      "gold_ids": [
+        "ARTICLE_2_4_SA"
+      ],
+      "dense_ids": [
+        "DECREE_28_2",
+        "DECREE_25_2",
+        "ARTICLE_35_1",
+        "ARTICLE_35_2",
+        "DECREE_25_5"
+      ],
+      "sparse_ids": [
+        "ARTICLE_2_4_SA",
+        "DECREE_28_3",
+        "ARTICLE_35_1",
+        "DECREE_28_2",
+        "ARTICLE_35_2"
+      ],
+      "hybrid_ids": [
+        "DECREE_28_2",
+        "ARTICLE_2_4_SA",
+        "ARTICLE_35_1",
+        "DECREE_28_3",
+        "DECREE_25_2"
+      ],
+      "hybrid_multi_ids": [
+        "ARTICLE_2_4_SA",
+        "DECREE_28_2",
+        "ARTICLE_35_1",
+        "DECREE_28_1",
+        "DECREE_25_2"
+      ],
+      "hybrid_rerank_ids": [
+        "ARTICLE_2_4_SA",
+        "ARTICLE_35_1",
+        "DECREE_28_1",
+        "DECREE_25_2",
+        "DECREE_28_3"
+      ]
+    },
+    {
+      "id": "biometric_domain",
+      "question": "범죄 수사용 생체인식정보 분석은 어떤 고영향 영역인가요?",
+      "gold_ids": [
+        "ARTICLE_2_4_BA"
+      ],
+      "dense_ids": [
+        "ARTICLE_2_4_BA",
+        "DECREE_25_2",
+        "ARTICLE_33_3",
+        "ARTICLE_33_1_B",
+        "ARTICLE_34_1"
+      ],
+      "sparse_ids": [
+        "ARTICLE_2_4_BA",
+        "ARTICLE_33_1_B",
+        "ARTICLE_33_3",
+        "DECREE_25_2",
+        "DECREE_28_1"
+      ],
+      "hybrid_ids": [
+        "ARTICLE_2_4_BA",
+        "ARTICLE_33_1_B",
+        "DECREE_25_2",
+        "ARTICLE_33_3",
+        "DECREE_28_1"
+      ],
+      "hybrid_multi_ids": [
+        "ARTICLE_2_4_BA",
+        "DECREE_25_2",
+        "ARTICLE_33_3",
+        "ARTICLE_33_1_B",
+        "ARTICLE_34_1"
+      ],
+      "hybrid_rerank_ids": [
+        "ARTICLE_2_4_BA",
+        "ARTICLE_33_3",
+        "DECREE_25_2",
+        "ARTICLE_33_1_B",
+        "ARTICLE_34_1"
+      ]
+    },
+    {
+      "id": "advance_notice",
+      "question": "이용자에게 AI 서비스임을 언제 고지해야 하나요?",
+      "gold_ids": [
+        "ARTICLE_31_1"
+      ],
+      "dense_ids": [
+        "ARTICLE_2_8",
+        "ARTICLE_25_1",
+        "DECREE_15-2_2",
+        "ARTICLE_36_1",
+        "ARTICLE_25_2"
+      ],
+      "sparse_ids": [
+        "DECREE_23_1",
+        "ARTICLE_31_1",
+        "ARTICLE_4_1",
+        "DECREE_23_3",
+        "ARTICLE_2_8"
+      ],
+      "hybrid_ids": [
+        "ARTICLE_2_8",
+        "DECREE_23_1",
+        "ARTICLE_31_1",
+        "DECREE_15-2_2",
+        "ARTICLE_25_1"
+      ],
+      "hybrid_multi_ids": [
+        "ARTICLE_2_8",
+        "DECREE_23_1",
+        "ARTICLE_31_1",
+        "DECREE_15-2_2",
+        "ARTICLE_25_1"
+      ],
+      "hybrid_rerank_ids": [
+        "DECREE_23_1",
+        "ARTICLE_31_1",
+        "ARTICLE_4_1",
+        "ARTICLE_2_8",
+        "DECREE_15-2_2"
+      ]
+    },
+    {
+      "id": "generative_label",
+      "question": "생성형 AI로 만든 결과물에는 무엇을 표시해야 하나요?",
+      "gold_ids": [
+        "ARTICLE_31_2"
+      ],
+      "dense_ids": [
+        "ARTICLE_2_5",
+        "ARTICLE_31_3_B",
+        "ARTICLE_31_2",
+        "ARTICLE_2_4_BA",
+        "ARTICLE_2_2"
+      ],
+      "sparse_ids": [
+        "ARTICLE_31_2",
+        "DECREE_23_2",
+        "DECREE_23_4",
+        "ARTICLE_2_5",
+        "ARTICLE_31_3_B"
+      ],
+      "hybrid_ids": [
+        "ARTICLE_31_2",
+        "ARTICLE_2_5",
+        "ARTICLE_31_3_B",
+        "DECREE_23_2",
+        "ARTICLE_31_3_A"
+      ],
+      "hybrid_multi_ids": [
+        "ARTICLE_31_2",
+        "ARTICLE_2_5",
+        "ARTICLE_31_3_B",
+        "DECREE_23_2",
+        "ARTICLE_31_3_A"
+      ],
+      "hybrid_rerank_ids": [
+        "ARTICLE_31_2",
+        "ARTICLE_2_5",
+        "DECREE_23_2",
+        "DECREE_23_4",
+        "DECREE_23_1"
+      ]
+    },
+    {
+      "id": "deepfake_label",
+      "question": "실제와 구분하기 어려운 AI 영상에는 어떤 표시가 필요한가요?",
+      "gold_ids": [
+        "ARTICLE_31_3_A"
+      ],
+      "dense_ids": [
+        "ARTICLE_31_3_A",
+        "ARTICLE_31_3_B",
+        "ARTICLE_2_5",
+        "DECREE_23_2",
+        "ARTICLE_40_1"
+      ],
+      "sparse_ids": [
+        "ARTICLE_31_3_A",
+        "DECREE_7_2",
+        "ARTICLE_9_2",
+        "ARTICLE_17-2_1",
+        "ARTICLE_31_4"
+      ],
+      "hybrid_ids": [
+        "ARTICLE_31_3_A",
+        "ARTICLE_31_3_B",
+        "ARTICLE_2_5",
+        "DECREE_7_2",
+        "ARTICLE_31_4"
+      ],
+      "hybrid_multi_ids": [
+        "ARTICLE_31_3_A",
+        "ARTICLE_31_3_B",
+        "ARTICLE_2_5",
+        "DECREE_7_2",
+        "ARTICLE_31_4"
+      ],
+      "hybrid_rerank_ids": [
+        "ARTICLE_31_3_A",
+        "DECREE_7_2",
+        "ARTICLE_9_2",
+        "ARTICLE_17-2_1",
+        "DECREE_15-2_1"
+      ]
+    },
+    {
+      "id": "advance_review",
+      "question": "고영향 AI 해당 여부를 사전에 검토해야 하나요?",
+      "gold_ids": [
+        "ARTICLE_33_1_A"
+      ],
+      "dense_ids": [
+        "DECREE_25_2",
+        "ARTICLE_33_1_A",
+        "ARTICLE_35_1",
+        "ARTICLE_33_1_B",
+        "ARTICLE_33_2"
+      ],
+      "sparse_ids": [
+        "DECREE_25_2",
+        "ARTICLE_33_1_A",
+        "ARTICLE_33_2",
+        "ARTICLE_31_1",
+        "ARTICLE_33_1_B"
+      ],
+      "hybrid_ids": [
+        "DECREE_25_2",
+        "ARTICLE_33_1_A",
+        "ARTICLE_33_2",
+        "ARTICLE_35_1",
+        "ARTICLE_33_1_B"
+      ],
+      "hybrid_multi_ids": [
+        "DECREE_25_2",
+        "ARTICLE_33_1_A",
+        "ARTICLE_33_2",
+        "ARTICLE_35_1",
+        "ARTICLE_33_1_B"
+      ],
+      "hybrid_rerank_ids": [
+        "DECREE_25_2",
+        "ARTICLE_33_1_A",
+        "ARTICLE_33_2",
+        "ARTICLE_31_1",
+        "DECREE_23_1"
+      ]
+    },
+    {
+      "id": "safety_measures",
+      "question": "고영향 AI 사업자의 안전성 신뢰성 조치는 무엇인가요?",
+      "gold_ids": [
+        "ARTICLE_34_1"
+      ],
+      "dense_ids": [
+        "ARTICLE_34_1",
+        "DECREE_25_2",
+        "ARTICLE_30_3",
+        "DECREE_27_1",
+        "ARTICLE_35_1"
+      ],
+      "sparse_ids": [
+        "ARTICLE_34_1",
+        "ARTICLE_30_3",
+        "ARTICLE_29_5",
+        "DECREE_27_5",
+        "DECREE_27_2"
+      ],
+      "hybrid_ids": [
+        "ARTICLE_34_1",
+        "ARTICLE_30_3",
+        "DECREE_25_2",
+        "ARTICLE_29_5",
+        "ARTICLE_30_4"
+      ],
+      "hybrid_multi_ids": [
+        "ARTICLE_34_1",
+        "ARTICLE_30_3",
+        "DECREE_25_2",
+        "ARTICLE_29_5",
+        "ARTICLE_30_4"
+      ],
+      "hybrid_rerank_ids": [
+        "ARTICLE_34_1",
+        "ARTICLE_30_3",
+        "ARTICLE_29_5",
+        "ARTICLE_30_4",
+        "ARTICLE_36_1"
+      ]
+    },
+    {
+      "id": "impact_assessment",
+      "question": "고영향 AI의 기본권 영향평가는 의무인가요?",
+      "gold_ids": [
+        "ARTICLE_35_1"
+      ],
+      "dense_ids": [
+        "ARTICLE_35_1",
+        "DECREE_28_1",
+        "ARTICLE_35_2",
+        "ARTICLE_35_3",
+        "DECREE_28_3"
+      ],
+      "sparse_ids": [
+        "DECREE_28_2",
+        "ARTICLE_35_1",
+        "ARTICLE_35_3",
+        "DECREE_28_1",
+        "DECREE_28_3"
+      ],
+      "hybrid_ids": [
+        "ARTICLE_35_1",
+        "DECREE_28_2",
+        "DECREE_28_1",
+        "ARTICLE_35_3",
+        "ARTICLE_35_2"
+      ],
+      "hybrid_multi_ids": [
+        "ARTICLE_35_1",
+        "DECREE_28_2",
+        "DECREE_28_1",
+        "ARTICLE_35_3",
+        "ARTICLE_35_2"
+      ],
+      "hybrid_rerank_ids": [
+        "ARTICLE_35_1",
+        "DECREE_28_1",
+        "ARTICLE_2_4",
+        "DECREE_25_2",
+        "DECREE_28_2"
+      ]
+    },
+    {
+      "id": "domestic_agent",
+      "question": "국내 주소가 없는 해외 AI 사업자는 언제 국내대리인을 지정하나요?",
+      "gold_ids": [
+        "ARTICLE_36_1",
+        "DECREE_29_1"
+      ],
+      "dense_ids": [
+        "ARTICLE_36_2",
+        "ARTICLE_36_1",
+        "ARTICLE_36_3",
+        "DECREE_29_1",
+        "ARTICLE_21_2"
+      ],
+      "sparse_ids": [
+        "ARTICLE_36_2",
+        "ARTICLE_36_3",
+        "ARTICLE_36_1",
+        "DECREE_29_2",
+        "ARTICLE_43_1"
+      ],
+      "hybrid_ids": [
+        "ARTICLE_36_2",
+        "ARTICLE_36_1",
+        "ARTICLE_36_3",
+        "DECREE_29_1",
+        "ARTICLE_21_2"
+      ],
+      "hybrid_multi_ids": [
+        "ARTICLE_36_2",
+        "ARTICLE_36_1",
+        "ARTICLE_36_3",
+        "DECREE_29_1",
+        "ARTICLE_21_2"
+      ],
+      "hybrid_rerank_ids": [
+        "ARTICLE_36_3",
+        "ARTICLE_36_1",
+        "ARTICLE_21_2",
+        "ARTICLE_43_1",
+        "ARTICLE_36_2"
+      ]
+    }
+  ]
+}

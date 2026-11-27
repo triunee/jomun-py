@@ -1,0 +1,35 @@
+# [확장 WP1] Qdrant 서버 모드
+#
+#   docker compose -f docker-compose.qdrant.yml up -d qdrant
+#   QDRANT_URL=http://localhost:6333 python -m scripts.ext_qdrant_ingest
+#
+# 로컬 파일 모드(data/qdrant/)는 한 프로세스만 열 수 있어 API 서버와 적재·평가를 같이 못 돌린다.
+# 서버 모드에서는 여러 프로세스가 같은 컬렉션을 쓴다. 데이터는 이름 있는 볼륨에 남는다.
+#
+# qdrant-restore는 스냅샷 복구 연습용 빈 서버다 (profile을 줘야 뜬다).
+#   docker compose -f docker-compose.qdrant.yml --profile restore up -d qdrant-restore
+name: jomun-qdrant
+
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.20.0          # qdrant-client 1.20.0과 맞춘다
+    ports:
+      - "127.0.0.1:6333:6333"             # REST (대시보드: http://localhost:6333/dashboard)
+      - "127.0.0.1:6334:6334"             # gRPC
+    volumes:
+      - qdrant_storage:/qdrant/storage
+      - qdrant_snapshots:/qdrant/snapshots
+    restart: unless-stopped
+
+  qdrant-restore:
+    image: qdrant/qdrant:v1.20.0
+    profiles: ["restore"]
+    ports:
+      - "127.0.0.1:6343:6333"
+    volumes:
+      - qdrant_restore_storage:/qdrant/storage
+
+volumes:
+  qdrant_storage:
+  qdrant_snapshots:
+  qdrant_restore_storage:
