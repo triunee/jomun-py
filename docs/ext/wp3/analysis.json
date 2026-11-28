@@ -1,0 +1,971 @@
+{
+  "questions": 40,
+  "retrieval_evaluated": 36,
+  "type_counts": {
+    "reference": 12,
+    "term": 8,
+    "paraphrase": 10,
+    "number": 6
+  },
+  "table": {
+    "M.dense": {
+      "all": {
+        "n": 36,
+        "hit@1": 0.5,
+        "hit@3": 0.667,
+        "hit@5": 0.694,
+        "mrr": 0.59,
+        "all_gold@5": 0.611,
+        "gold_coverage@5": 0.708
+      },
+      "reference": {
+        "n": 12,
+        "hit@1": 0.667,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 0.833,
+        "all_gold@5": 0.75,
+        "gold_coverage@5": 0.875
+      },
+      "term": {
+        "n": 8,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "all_gold@5": 1.0,
+        "gold_coverage@5": 1.0
+      },
+      "paraphrase": {
+        "n": 10,
+        "hit@1": 0.2,
+        "hit@3": 0.4,
+        "hit@5": 0.5,
+        "mrr": 0.325,
+        "all_gold@5": 0.5,
+        "gold_coverage@5": 0.5
+      },
+      "number": {
+        "n": 6,
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "all_gold@5": 0.0,
+        "gold_coverage@5": 0.0
+      }
+    },
+    "M.sparse": {
+      "all": {
+        "n": 36,
+        "hit@1": 0.528,
+        "hit@3": 0.778,
+        "hit@5": 0.833,
+        "mrr": 0.645,
+        "all_gold@5": 0.778,
+        "gold_coverage@5": 0.833
+      },
+      "reference": {
+        "n": 12,
+        "hit@1": 0.75,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 0.861,
+        "all_gold@5": 0.833,
+        "gold_coverage@5": 0.917
+      },
+      "term": {
+        "n": 8,
+        "hit@1": 0.75,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 0.875,
+        "all_gold@5": 1.0,
+        "gold_coverage@5": 1.0
+      },
+      "paraphrase": {
+        "n": 10,
+        "hit@1": 0.4,
+        "hit@3": 0.8,
+        "hit@5": 0.9,
+        "mrr": 0.57,
+        "all_gold@5": 0.9,
+        "gold_coverage@5": 0.9
+      },
+      "number": {
+        "n": 6,
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 0.167,
+        "mrr": 0.033,
+        "all_gold@5": 0.167,
+        "gold_coverage@5": 0.167
+      }
+    },
+    "M.hybrid": {
+      "all": {
+        "n": 36,
+        "hit@1": 0.611,
+        "hit@3": 0.722,
+        "hit@5": 0.833,
+        "mrr": 0.682,
+        "all_gold@5": 0.778,
+        "gold_coverage@5": 0.833
+      },
+      "reference": {
+        "n": 12,
+        "hit@1": 0.833,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 0.903,
+        "all_gold@5": 0.833,
+        "gold_coverage@5": 0.917
+      },
+      "term": {
+        "n": 8,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "all_gold@5": 1.0,
+        "gold_coverage@5": 1.0
+      },
+      "paraphrase": {
+        "n": 10,
+        "hit@1": 0.4,
+        "hit@3": 0.6,
+        "hit@5": 1.0,
+        "mrr": 0.573,
+        "all_gold@5": 1.0,
+        "gold_coverage@5": 1.0
+      },
+      "number": {
+        "n": 6,
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "all_gold@5": 0.0,
+        "gold_coverage@5": 0.0
+      }
+    },
+    "M.hybrid_multi": {
+      "all": {
+        "n": 36,
+        "hit@1": 0.611,
+        "hit@3": 0.722,
+        "hit@5": 0.833,
+        "mrr": 0.682,
+        "all_gold@5": 0.778,
+        "gold_coverage@5": 0.833
+      },
+      "reference": {
+        "n": 12,
+        "hit@1": 0.833,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 0.903,
+        "all_gold@5": 0.833,
+        "gold_coverage@5": 0.917
+      },
+      "term": {
+        "n": 8,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "all_gold@5": 1.0,
+        "gold_coverage@5": 1.0
+      },
+      "paraphrase": {
+        "n": 10,
+        "hit@1": 0.4,
+        "hit@3": 0.6,
+        "hit@5": 1.0,
+        "mrr": 0.573,
+        "all_gold@5": 1.0,
+        "gold_coverage@5": 1.0
+      },
+      "number": {
+        "n": 6,
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "all_gold@5": 0.0,
+        "gold_coverage@5": 0.0
+      }
+    },
+    "M.hybrid_rerank": {
+      "all": {
+        "n": 36,
+        "hit@1": 0.389,
+        "hit@3": 0.639,
+        "hit@5": 0.806,
+        "mrr": 0.522,
+        "all_gold@5": 0.722,
+        "gold_coverage@5": 0.75
+      },
+      "reference": {
+        "n": 12,
+        "hit@1": 0.5,
+        "hit@3": 0.833,
+        "hit@5": 0.833,
+        "mrr": 0.625,
+        "all_gold@5": 0.583,
+        "gold_coverage@5": 0.708
+      },
+      "term": {
+        "n": 8,
+        "hit@1": 0.75,
+        "hit@3": 0.75,
+        "hit@5": 0.875,
+        "mrr": 0.775,
+        "all_gold@5": 0.875,
+        "gold_coverage@5": 0.875
+      },
+      "paraphrase": {
+        "n": 10,
+        "hit@1": 0.2,
+        "hit@3": 0.4,
+        "hit@5": 0.8,
+        "mrr": 0.39,
+        "all_gold@5": 0.8,
+        "gold_coverage@5": 0.8
+      },
+      "number": {
+        "n": 6,
+        "hit@1": 0.0,
+        "hit@3": 0.5,
+        "hit@5": 0.667,
+        "mrr": 0.2,
+        "all_gold@5": 0.667,
+        "gold_coverage@5": 0.667
+      }
+    },
+    "A1.dense": {
+      "all": {
+        "n": 36,
+        "hit@1": 0.472,
+        "hit@3": 0.611,
+        "hit@5": 0.667,
+        "mrr": 0.55,
+        "all_gold@5": 0.583,
+        "gold_coverage@5": 0.688
+      },
+      "reference": {
+        "n": 12,
+        "hit@1": 0.667,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 0.833,
+        "all_gold@5": 0.75,
+        "gold_coverage@5": 0.875
+      },
+      "term": {
+        "n": 8,
+        "hit@1": 0.875,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 0.917,
+        "all_gold@5": 1.0,
+        "gold_coverage@5": 1.0
+      },
+      "paraphrase": {
+        "n": 10,
+        "hit@1": 0.2,
+        "hit@3": 0.2,
+        "hit@5": 0.4,
+        "mrr": 0.245,
+        "all_gold@5": 0.4,
+        "gold_coverage@5": 0.4
+      },
+      "number": {
+        "n": 6,
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "all_gold@5": 0.0,
+        "gold_coverage@5": 0.0
+      }
+    },
+    "A1.hybrid": {
+      "all": {
+        "n": 36,
+        "hit@1": 0.583,
+        "hit@3": 0.694,
+        "hit@5": 0.806,
+        "mrr": 0.655,
+        "all_gold@5": 0.75,
+        "gold_coverage@5": 0.812
+      },
+      "reference": {
+        "n": 12,
+        "hit@1": 0.833,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 0.903,
+        "all_gold@5": 0.833,
+        "gold_coverage@5": 0.917
+      },
+      "term": {
+        "n": 8,
+        "hit@1": 0.875,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 0.938,
+        "all_gold@5": 1.0,
+        "gold_coverage@5": 1.0
+      },
+      "paraphrase": {
+        "n": 10,
+        "hit@1": 0.4,
+        "hit@3": 0.5,
+        "hit@5": 0.9,
+        "mrr": 0.523,
+        "all_gold@5": 0.9,
+        "gold_coverage@5": 0.9
+      },
+      "number": {
+        "n": 6,
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "all_gold@5": 0.0,
+        "gold_coverage@5": 0.0
+      }
+    },
+    "A2.current_sparse": {
+      "all": {
+        "n": 36,
+        "hit@1": 0.528,
+        "hit@3": 0.778,
+        "hit@5": 0.833,
+        "mrr": 0.645,
+        "all_gold@5": 0.778,
+        "gold_coverage@5": 0.833
+      },
+      "reference": {
+        "n": 12,
+        "hit@1": 0.75,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 0.861,
+        "all_gold@5": 0.833,
+        "gold_coverage@5": 0.917
+      },
+      "term": {
+        "n": 8,
+        "hit@1": 0.75,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 0.875,
+        "all_gold@5": 1.0,
+        "gold_coverage@5": 1.0
+      },
+      "paraphrase": {
+        "n": 10,
+        "hit@1": 0.4,
+        "hit@3": 0.8,
+        "hit@5": 0.9,
+        "mrr": 0.57,
+        "all_gold@5": 0.9,
+        "gold_coverage@5": 0.9
+      },
+      "number": {
+        "n": 6,
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 0.167,
+        "mrr": 0.033,
+        "all_gold@5": 0.167,
+        "gold_coverage@5": 0.167
+      }
+    },
+    "A2.bm25_word_sparse": {
+      "all": {
+        "n": 36,
+        "hit@1": 0.25,
+        "hit@3": 0.417,
+        "hit@5": 0.472,
+        "mrr": 0.337,
+        "all_gold@5": 0.333,
+        "gold_coverage@5": 0.458
+      },
+      "reference": {
+        "n": 12,
+        "hit@1": 0.333,
+        "hit@3": 0.667,
+        "hit@5": 0.833,
+        "mrr": 0.51,
+        "all_gold@5": 0.417,
+        "gold_coverage@5": 0.625
+      },
+      "term": {
+        "n": 8,
+        "hit@1": 0.625,
+        "hit@3": 0.75,
+        "hit@5": 0.75,
+        "mrr": 0.688,
+        "all_gold@5": 0.75,
+        "gold_coverage@5": 0.75
+      },
+      "paraphrase": {
+        "n": 10,
+        "hit@1": 0.0,
+        "hit@3": 0.1,
+        "hit@5": 0.1,
+        "mrr": 0.05,
+        "all_gold@5": 0.1,
+        "gold_coverage@5": 0.1
+      },
+      "number": {
+        "n": 6,
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "all_gold@5": 0.0,
+        "gold_coverage@5": 0.0
+      }
+    },
+    "A2.bm25_bigram_sparse": {
+      "all": {
+        "n": 36,
+        "hit@1": 0.556,
+        "hit@3": 0.806,
+        "hit@5": 0.833,
+        "mrr": 0.672,
+        "all_gold@5": 0.806,
+        "gold_coverage@5": 0.854
+      },
+      "reference": {
+        "n": 12,
+        "hit@1": 0.75,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 0.875,
+        "all_gold@5": 0.917,
+        "gold_coverage@5": 0.958
+      },
+      "term": {
+        "n": 8,
+        "hit@1": 0.875,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 0.938,
+        "all_gold@5": 1.0,
+        "gold_coverage@5": 1.0
+      },
+      "paraphrase": {
+        "n": 10,
+        "hit@1": 0.4,
+        "hit@3": 0.8,
+        "hit@5": 0.8,
+        "mrr": 0.567,
+        "all_gold@5": 0.8,
+        "gold_coverage@5": 0.8
+      },
+      "number": {
+        "n": 6,
+        "hit@1": 0.0,
+        "hit@3": 0.167,
+        "hit@5": 0.333,
+        "mrr": 0.089,
+        "all_gold@5": 0.333,
+        "gold_coverage@5": 0.333
+      }
+    },
+    "A2.bm25_kiwi_sparse": {
+      "all": {
+        "n": 36,
+        "hit@1": 0.556,
+        "hit@3": 0.75,
+        "hit@5": 0.778,
+        "mrr": 0.649,
+        "all_gold@5": 0.722,
+        "gold_coverage@5": 0.792
+      },
+      "reference": {
+        "n": 12,
+        "hit@1": 0.75,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 0.861,
+        "all_gold@5": 0.833,
+        "gold_coverage@5": 0.917
+      },
+      "term": {
+        "n": 8,
+        "hit@1": 0.75,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 0.875,
+        "all_gold@5": 1.0,
+        "gold_coverage@5": 1.0
+      },
+      "paraphrase": {
+        "n": 10,
+        "hit@1": 0.5,
+        "hit@3": 0.7,
+        "hit@5": 0.8,
+        "mrr": 0.603,
+        "all_gold@5": 0.8,
+        "gold_coverage@5": 0.8
+      },
+      "number": {
+        "n": 6,
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "all_gold@5": 0.0,
+        "gold_coverage@5": 0.0
+      }
+    },
+    "A2.current_hybrid": {
+      "all": {
+        "n": 36,
+        "hit@1": 0.611,
+        "hit@3": 0.778,
+        "hit@5": 0.806,
+        "mrr": 0.683,
+        "all_gold@5": 0.722,
+        "gold_coverage@5": 0.792
+      },
+      "reference": {
+        "n": 12,
+        "hit@1": 0.833,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 0.903,
+        "all_gold@5": 0.75,
+        "gold_coverage@5": 0.875
+      },
+      "term": {
+        "n": 8,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "all_gold@5": 1.0,
+        "gold_coverage@5": 1.0
+      },
+      "paraphrase": {
+        "n": 10,
+        "hit@1": 0.4,
+        "hit@3": 0.8,
+        "hit@5": 0.9,
+        "mrr": 0.575,
+        "all_gold@5": 0.9,
+        "gold_coverage@5": 0.9
+      },
+      "number": {
+        "n": 6,
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "all_gold@5": 0.0,
+        "gold_coverage@5": 0.0
+      }
+    },
+    "A2.bm25_word_hybrid": {
+      "all": {
+        "n": 36,
+        "hit@1": 0.444,
+        "hit@3": 0.667,
+        "hit@5": 0.694,
+        "mrr": 0.547,
+        "all_gold@5": 0.583,
+        "gold_coverage@5": 0.688
+      },
+      "reference": {
+        "n": 12,
+        "hit@1": 0.75,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 0.861,
+        "all_gold@5": 0.667,
+        "gold_coverage@5": 0.833
+      },
+      "term": {
+        "n": 8,
+        "hit@1": 0.75,
+        "hit@3": 0.75,
+        "hit@5": 0.875,
+        "mrr": 0.775,
+        "all_gold@5": 0.875,
+        "gold_coverage@5": 0.875
+      },
+      "paraphrase": {
+        "n": 10,
+        "hit@1": 0.1,
+        "hit@3": 0.6,
+        "hit@5": 0.6,
+        "mrr": 0.317,
+        "all_gold@5": 0.6,
+        "gold_coverage@5": 0.6
+      },
+      "number": {
+        "n": 6,
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "all_gold@5": 0.0,
+        "gold_coverage@5": 0.0
+      }
+    },
+    "A2.bm25_bigram_hybrid": {
+      "all": {
+        "n": 36,
+        "hit@1": 0.611,
+        "hit@3": 0.806,
+        "hit@5": 0.833,
+        "mrr": 0.697,
+        "all_gold@5": 0.778,
+        "gold_coverage@5": 0.833
+      },
+      "reference": {
+        "n": 12,
+        "hit@1": 0.917,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 0.958,
+        "all_gold@5": 0.833,
+        "gold_coverage@5": 0.917
+      },
+      "term": {
+        "n": 8,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "all_gold@5": 1.0,
+        "gold_coverage@5": 1.0
+      },
+      "paraphrase": {
+        "n": 10,
+        "hit@1": 0.3,
+        "hit@3": 0.8,
+        "hit@5": 0.9,
+        "mrr": 0.525,
+        "all_gold@5": 0.9,
+        "gold_coverage@5": 0.9
+      },
+      "number": {
+        "n": 6,
+        "hit@1": 0.0,
+        "hit@3": 0.167,
+        "hit@5": 0.167,
+        "mrr": 0.056,
+        "all_gold@5": 0.167,
+        "gold_coverage@5": 0.167
+      }
+    },
+    "A2.bm25_kiwi_hybrid": {
+      "all": {
+        "n": 36,
+        "hit@1": 0.583,
+        "hit@3": 0.75,
+        "hit@5": 0.806,
+        "mrr": 0.667,
+        "all_gold@5": 0.778,
+        "gold_coverage@5": 0.833
+      },
+      "reference": {
+        "n": 12,
+        "hit@1": 0.917,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 0.958,
+        "all_gold@5": 0.917,
+        "gold_coverage@5": 0.958
+      },
+      "term": {
+        "n": 8,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "all_gold@5": 1.0,
+        "gold_coverage@5": 1.0
+      },
+      "paraphrase": {
+        "n": 10,
+        "hit@1": 0.2,
+        "hit@3": 0.7,
+        "hit@5": 0.8,
+        "mrr": 0.425,
+        "all_gold@5": 0.8,
+        "gold_coverage@5": 0.8
+      },
+      "number": {
+        "n": 6,
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 0.167,
+        "mrr": 0.042,
+        "all_gold@5": 0.167,
+        "gold_coverage@5": 0.167
+      }
+    },
+    "A2.dense": {
+      "all": {
+        "n": 36,
+        "hit@1": 0.5,
+        "hit@3": 0.667,
+        "hit@5": 0.694,
+        "mrr": 0.59,
+        "all_gold@5": 0.611,
+        "gold_coverage@5": 0.708
+      },
+      "reference": {
+        "n": 12,
+        "hit@1": 0.667,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 0.833,
+        "all_gold@5": 0.75,
+        "gold_coverage@5": 0.875
+      },
+      "term": {
+        "n": 8,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "all_gold@5": 1.0,
+        "gold_coverage@5": 1.0
+      },
+      "paraphrase": {
+        "n": 10,
+        "hit@1": 0.2,
+        "hit@3": 0.4,
+        "hit@5": 0.5,
+        "mrr": 0.325,
+        "all_gold@5": 0.5,
+        "gold_coverage@5": 0.5
+      },
+      "number": {
+        "n": 6,
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 0.0,
+        "mrr": 0.0,
+        "all_gold@5": 0.0,
+        "gold_coverage@5": 0.0
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "a": "M.dense",
+      "b": "M.hybrid",
+      "metric": "rr",
+      "n": 36,
+      "diff": 0.092,
+      "ci95": [
+        0.015,
+        0.186
+      ],
+      "판정": "바꿀 근거 있음"
+    },
+    {
+      "a": "M.sparse",
+      "b": "M.hybrid",
+      "metric": "rr",
+      "n": 36,
+      "diff": 0.037,
+      "ci95": [
+        -0.01,
+        0.094
+      ],
+      "판정": "차이를 확인하지 못함"
+    },
+    {
+      "a": "M.hybrid",
+      "b": "M.hybrid_multi",
+      "metric": "rr",
+      "n": 36,
+      "diff": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "판정": "차이를 확인하지 못함"
+    },
+    {
+      "a": "M.hybrid_multi",
+      "b": "M.hybrid_rerank",
+      "metric": "rr",
+      "n": 36,
+      "diff": -0.16,
+      "ci95": [
+        -0.274,
+        -0.054
+      ],
+      "판정": "더 나쁨을 확인"
+    },
+    {
+      "a": "M.hybrid",
+      "b": "M.hybrid_rerank",
+      "metric": "rr",
+      "n": 36,
+      "diff": -0.16,
+      "ci95": [
+        -0.274,
+        -0.054
+      ],
+      "판정": "더 나쁨을 확인"
+    },
+    {
+      "a": "M.hybrid",
+      "b": "M.hybrid_rerank",
+      "metric": "all5",
+      "n": 12,
+      "diff": -0.25,
+      "ci95": [
+        -0.5,
+        0.0
+      ],
+      "판정": "차이를 확인하지 못함"
+    },
+    {
+      "a": "M.hybrid_multi",
+      "b": "M.hybrid_rerank",
+      "metric": "all5",
+      "n": 12,
+      "diff": -0.25,
+      "ci95": [
+        -0.5,
+        0.0
+      ],
+      "판정": "차이를 확인하지 못함"
+    },
+    {
+      "a": "A1.dense",
+      "b": "M.dense",
+      "metric": "rr",
+      "n": 36,
+      "diff": 0.041,
+      "ci95": [
+        0.0,
+        0.094
+      ],
+      "판정": "차이를 확인하지 못함"
+    },
+    {
+      "a": "A1.hybrid",
+      "b": "M.hybrid",
+      "metric": "rr",
+      "n": 36,
+      "diff": 0.028,
+      "ci95": [
+        0.001,
+        0.064
+      ],
+      "판정": "바꿀 근거 있음"
+    },
+    {
+      "a": "A2.current_hybrid",
+      "b": "A2.bm25_kiwi_hybrid",
+      "metric": "rr",
+      "n": 36,
+      "diff": -0.016,
+      "ci95": [
+        -0.1,
+        0.053
+      ],
+      "판정": "차이를 확인하지 못함"
+    }
+  ],
+  "overfit": {
+    "dense": {
+      "dev12_mrr": 0.597,
+      "heldout_mrr": 0.59,
+      "drop": 0.007
+    },
+    "sparse": {
+      "dev12_mrr": 0.667,
+      "heldout_mrr": 0.645,
+      "drop": 0.022
+    },
+    "hybrid": {
+      "dev12_mrr": 0.819,
+      "heldout_mrr": 0.682,
+      "drop": 0.137
+    },
+    "hybrid_multi": {
+      "dev12_mrr": 0.861,
+      "heldout_mrr": 0.682,
+      "drop": 0.179
+    },
+    "hybrid_rerank": {
+      "dev12_mrr": 0.917,
+      "heldout_mrr": 0.522,
+      "drop": 0.395
+    }
+  },
+  "no_answer_scores": {
+    "dense": {
+      "no_answer_top1": [
+        0.3771,
+        0.3436,
+        0.5183,
+        0.3585
+      ],
+      "answerable_top1_median": 0.6912,
+      "answerable_top1_min": 0.39
+    },
+    "sparse": {
+      "no_answer_top1": [
+        0.1626,
+        0.253,
+        0.4215,
+        0.4414
+      ],
+      "answerable_top1_median": 0.6432,
+      "answerable_top1_min": 0.2391
+    },
+    "hybrid": {
+      "no_answer_top1": [
+        0.7,
+        0.8333,
+        0.5312,
+        0.5227
+      ],
+      "answerable_top1_median": 0.8333,
+      "answerable_top1_min": 0.5
+    },
+    "hybrid_multi": {
+      "no_answer_top1": [
+        0.0164,
+        0.0313,
+        0.0164,
+        0.0164
+      ],
+      "answerable_top1_median": 0.0164,
+      "answerable_top1_min": 0.0164
+    },
+    "hybrid_rerank": {
+      "no_answer_top1": [
+        0.0164,
+        0.0313,
+        0.0361,
+        0.047
+      ],
+      "answerable_top1_median": 0.0601,
+      "answerable_top1_min": 0.0266
+    }
+  },
+  "bootstrap": {
+    "n": 10000,
+    "seed": 20261128,
+    "paired": true,
+    "ci": "percentile 95%"
+  }
+}
