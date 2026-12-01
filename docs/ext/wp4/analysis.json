@@ -1,0 +1,1612 @@
+{
+  "literal": {
+    "rule": "literal",
+    "graph_counts": {
+      "nodes": {
+        "Chunk": 395,
+        "Provision": 152
+      },
+      "rels": {
+        "EXPLAINS": 10,
+        "IMPLEMENTS": 21,
+        "MAPS_ANCESTOR": 125,
+        "MAPS_LITERAL": 67,
+        "PART_OF": 78,
+        "REFERS": 57,
+        "SANCTION": 17
+      }
+    },
+    "B_matches_wp3": 40,
+    "questions": 40,
+    "mean_size_E_all40": 7.4,
+    "k_capped": 0,
+    "table": {
+      "all": {
+        "B": {
+          "n": 36,
+          "hit": 0.806,
+          "all_gold": 0.722
+        },
+        "E": {
+          "n": 36,
+          "hit": 0.833,
+          "all_gold": 0.778
+        },
+        "B_at_k": {
+          "n": 36,
+          "hit": 0.833,
+          "all_gold": 0.806
+        },
+        "mean_size_E": 7.03
+      },
+      "reference": {
+        "B": {
+          "n": 12,
+          "hit": 0.833,
+          "all_gold": 0.583
+        },
+        "E": {
+          "n": 12,
+          "hit": 0.917,
+          "all_gold": 0.75
+        },
+        "B_at_k": {
+          "n": 12,
+          "hit": 0.833,
+          "all_gold": 0.75
+        },
+        "mean_size_E": 8.92
+      },
+      "term": {
+        "B": {
+          "n": 8,
+          "hit": 0.875,
+          "all_gold": 0.875
+        },
+        "E": {
+          "n": 8,
+          "hit": 0.875,
+          "all_gold": 0.875
+        },
+        "B_at_k": {
+          "n": 8,
+          "hit": 0.875,
+          "all_gold": 0.875
+        },
+        "mean_size_E": 6.12
+      },
+      "paraphrase": {
+        "B": {
+          "n": 10,
+          "hit": 0.8,
+          "all_gold": 0.8
+        },
+        "E": {
+          "n": 10,
+          "hit": 0.8,
+          "all_gold": 0.8
+        },
+        "B_at_k": {
+          "n": 10,
+          "hit": 0.8,
+          "all_gold": 0.8
+        },
+        "mean_size_E": 6.4
+      },
+      "number": {
+        "B": {
+          "n": 6,
+          "hit": 0.667,
+          "all_gold": 0.667
+        },
+        "E": {
+          "n": 6,
+          "hit": 0.667,
+          "all_gold": 0.667
+        },
+        "B_at_k": {
+          "n": 6,
+          "hit": 0.833,
+          "all_gold": 0.833
+        },
+        "mean_size_E": 5.5
+      }
+    },
+    "comparisons": [
+      {
+        "subset": "reference",
+        "metric": "all_gold",
+        "a": "B_at_k",
+        "b": "E",
+        "n": 12,
+        "diff": 0.0,
+        "ci95": [
+          -0.25,
+          0.25
+        ],
+        "판정": "차이를 확인하지 못함"
+      },
+      {
+        "subset": "all",
+        "metric": "all_gold",
+        "a": "B_at_k",
+        "b": "E",
+        "n": 36,
+        "diff": -0.028,
+        "ci95": [
+          -0.111,
+          0.056
+        ],
+        "판정": "차이를 확인하지 못함"
+      },
+      {
+        "subset": "reference",
+        "metric": "all_gold",
+        "a": "B",
+        "b": "E",
+        "n": 12,
+        "diff": 0.167,
+        "ci95": [
+          0.0,
+          0.417
+        ],
+        "판정": "차이를 확인하지 못함"
+      }
+    ],
+    "per_question": [
+      {
+        "id": "hv2_01",
+        "type": "reference",
+        "size_E": 6,
+        "k": 6,
+        "E": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B_at_k": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B": {
+          "hit": 1.0,
+          "all": 1.0
+        }
+      },
+      {
+        "id": "hv2_02",
+        "type": "reference",
+        "size_E": 13,
+        "k": 13,
+        "E": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B_at_k": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B": {
+          "hit": 1.0,
+          "all": 0.0
+        }
+      },
+      {
+        "id": "hv2_03",
+        "type": "reference",
+        "size_E": 12,
+        "k": 12,
+        "E": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B_at_k": {
+          "hit": 0.0,
+          "all": 0.0
+        },
+        "B": {
+          "hit": 0.0,
+          "all": 0.0
+        }
+      },
+      {
+        "id": "hv2_04",
+        "type": "reference",
+        "size_E": 12,
+        "k": 12,
+        "E": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B_at_k": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B": {
+          "hit": 1.0,
+          "all": 1.0
+        }
+      },
+      {
+        "id": "hv2_05",
+        "type": "reference",
+        "size_E": 5,
+        "k": 5,
+        "E": {
+          "hit": 0.0,
+          "all": 0.0
+        },
+        "B_at_k": {
+          "hit": 0.0,
+          "all": 0.0
+        },
+        "B": {
+          "hit": 0.0,
+          "all": 0.0
+        }
+      },
+      {
+        "id": "hv2_06",
+        "type": "reference",
+        "size_E": 13,
+        "k": 13,
+        "E": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B_at_k": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B": {
+          "hit": 1.0,
+          "all": 1.0
+        }
+      },
+      {
+        "id": "hv2_07",
+        "type": "reference",
+        "size_E": 7,
+        "k": 7,
+        "E": {
+          "hit": 1.0,
+          "all": 0.0
+        },
+        "B_at_k": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B": {
+          "hit": 1.0,
+          "all": 0.0
+        }
+      },
+      {
+        "id": "hv2_08",
+        "type": "reference",
+        "size_E": 5,
+        "k": 5,
+        "E": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B_at_k": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B": {
+          "hit": 1.0,
+          "all": 1.0
+        }
+      },
+      {
+        "id": "hv2_09",
+        "type": "reference",
+        "size_E": 12,
+        "k": 12,
+        "E": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B_at_k": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B": {
+          "hit": 1.0,
+          "all": 1.0
+        }
+      },
+      {
+        "id": "hv2_10",
+        "type": "reference",
+        "size_E": 5,
+        "k": 5,
+        "E": {
+          "hit": 1.0,
+          "all": 0.0
+        },
+        "B_at_k": {
+          "hit": 1.0,
+          "all": 0.0
+        },
+        "B": {
+          "hit": 1.0,
+          "all": 0.0
+        }
+      },
+      {
+        "id": "hv2_11",
+        "type": "reference",
+        "size_E": 12,
+        "k": 12,
+        "E": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B_at_k": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B": {
+          "hit": 1.0,
+          "all": 1.0
+        }
+      },
+      {
+        "id": "hv2_12",
+        "type": "reference",
+        "size_E": 5,
+        "k": 5,
+        "E": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B_at_k": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B": {
+          "hit": 1.0,
+          "all": 1.0
+        }
+      },
+      {
+        "id": "hv2_13",
+        "type": "term",
+        "size_E": 5,
+        "k": 5,
+        "E": {
+          "hit": 0.0,
+          "all": 0.0
+        },
+        "B_at_k": {
+          "hit": 0.0,
+          "all": 0.0
+        },
+        "B": {
+          "hit": 0.0,
+          "all": 0.0
+        }
+      },
+      {
+        "id": "hv2_14",
+        "type": "paraphrase",
+        "size_E": 5,
+        "k": 5,
+        "E": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B_at_k": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B": {
+          "hit": 1.0,
+          "all": 1.0
+        }
+      },
+      {
+        "id": "hv2_15",
+        "type": "term",
+        "size_E": 14,
+        "k": 14,
+        "E": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B_at_k": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B": {
+          "hit": 1.0,
+          "all": 1.0
+        }
+      },
+      {
+        "id": "hv2_16",
+        "type": "paraphrase",
+        "size_E": 9,
+        "k": 9,
+        "E": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B_at_k": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B": {
+          "hit": 1.0,
+          "all": 1.0
+        }
+      },
+      {
+        "id": "hv2_17",
+        "type": "term",
+        "size_E": 5,
+        "k": 5,
+        "E": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B_at_k": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B": {
+          "hit": 1.0,
+          "all": 1.0
+        }
+      },
+      {
+        "id": "hv2_18",
+        "type": "number",
+        "size_E": 5,
+        "k": 5,
+        "E": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B_at_k": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B": {
+          "hit": 1.0,
+          "all": 1.0
+        }
+      },
+      {
+        "id": "hv2_19",
+        "type": "paraphrase",
+        "size_E": 11,
+        "k": 11,
+        "E": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B_at_k": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B": {
+          "hit": 1.0,
+          "all": 1.0
+        }
+      },
+      {
+        "id": "hv2_20",
+        "type": "paraphrase",
+        "size_E": 5,
+        "k": 5,
+        "E": {
+          "hit": 0.0,
+          "all": 0.0
+        },
+        "B_at_k": {
+          "hit": 0.0,
+          "all": 0.0
+        },
+        "B": {
+          "hit": 0.0,
+          "all": 0.0
+        }
+      },
+      {
+        "id": "hv2_21",
+        "type": "paraphrase",
+        "size_E": 6,
+        "k": 6,
+        "E": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B_at_k": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B": {
+          "hit": 1.0,
+          "all": 1.0
+        }
+      },
+      {
+        "id": "hv2_22",
+        "type": "term",
+        "size_E": 5,
+        "k": 5,
+        "E": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B_at_k": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B": {
+          "hit": 1.0,
+          "all": 1.0
+        }
+      },
+      {
+        "id": "hv2_23",
+        "type": "number",
+        "size_E": 5,
+        "k": 5,
+        "E": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B_at_k": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B": {
+          "hit": 1.0,
+          "all": 1.0
+        }
+      },
+      {
+        "id": "hv2_24",
+        "type": "number",
+        "size_E": 6,
+        "k": 6,
+        "E": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B_at_k": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B": {
+          "hit": 1.0,
+          "all": 1.0
+        }
+      },
+      {
+        "id": "hv2_25",
+        "type": "number",
+        "size_E": 5,
+        "k": 5,
+        "E": {
+          "hit": 0.0,
+          "all": 0.0
+        },
+        "B_at_k": {
+          "hit": 0.0,
+          "all": 0.0
+        },
+        "B": {
+          "hit": 0.0,
+          "all": 0.0
+        }
+      },
+      {
+        "id": "hv2_26",
+        "type": "term",
+        "size_E": 5,
+        "k": 5,
+        "E": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B_at_k": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B": {
+          "hit": 1.0,
+          "all": 1.0
+        }
+      },
+      {
+        "id": "hv2_27",
+        "type": "number",
+        "size_E": 6,
+        "k": 6,
+        "E": {
+          "hit": 0.0,
+          "all": 0.0
+        },
+        "B_at_k": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B": {
+          "hit": 0.0,
+          "all": 0.0
+        }
+      },
+      {
+        "id": "hv2_28",
+        "type": "term",
+        "size_E": 5,
+        "k": 5,
+        "E": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B_at_k": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B": {
+          "hit": 1.0,
+          "all": 1.0
+        }
+      },
+      {
+        "id": "hv2_29",
+        "type": "term",
+        "size_E": 5,
+        "k": 5,
+        "E": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B_at_k": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B": {
+          "hit": 1.0,
+          "all": 1.0
+        }
+      },
+      {
+        "id": "hv2_30",
+        "type": "paraphrase",
+        "size_E": 5,
+        "k": 5,
+        "E": {
+          "hit": 0.0,
+          "all": 0.0
+        },
+        "B_at_k": {
+          "hit": 0.0,
+          "all": 0.0
+        },
+        "B": {
+          "hit": 0.0,
+          "all": 0.0
+        }
+      },
+      {
+        "id": "hv2_31",
+        "type": "term",
+        "size_E": 5,
+        "k": 5,
+        "E": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B_at_k": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B": {
+          "hit": 1.0,
+          "all": 1.0
+        }
+      },
+      {
+        "id": "hv2_32",
+        "type": "paraphrase",
+        "size_E": 5,
+        "k": 5,
+        "E": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B_at_k": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B": {
+          "hit": 1.0,
+          "all": 1.0
+        }
+      },
+      {
+        "id": "hv2_33",
+        "type": "number",
+        "size_E": 6,
+        "k": 6,
+        "E": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B_at_k": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B": {
+          "hit": 1.0,
+          "all": 1.0
+        }
+      },
+      {
+        "id": "hv2_34",
+        "type": "paraphrase",
+        "size_E": 5,
+        "k": 5,
+        "E": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B_at_k": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B": {
+          "hit": 1.0,
+          "all": 1.0
+        }
+      },
+      {
+        "id": "hv2_35",
+        "type": "paraphrase",
+        "size_E": 8,
+        "k": 8,
+        "E": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B_at_k": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B": {
+          "hit": 1.0,
+          "all": 1.0
+        }
+      },
+      {
+        "id": "hv2_36",
+        "type": "paraphrase",
+        "size_E": 5,
+        "k": 5,
+        "E": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B_at_k": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B": {
+          "hit": 1.0,
+          "all": 1.0
+        }
+      }
+    ]
+  },
+  "ancestor": {
+    "rule": "ancestor",
+    "graph_counts": {
+      "nodes": {
+        "Chunk": 395,
+        "Provision": 152
+      },
+      "rels": {
+        "EXPLAINS": 10,
+        "IMPLEMENTS": 21,
+        "MAPS_ANCESTOR": 125,
+        "MAPS_LITERAL": 67,
+        "PART_OF": 78,
+        "REFERS": 57,
+        "SANCTION": 17
+      }
+    },
+    "B_matches_wp3": 40,
+    "questions": 40,
+    "mean_size_E_all40": 7.75,
+    "k_capped": 0,
+    "table": {
+      "all": {
+        "B": {
+          "n": 36,
+          "hit": 0.806,
+          "all_gold": 0.722
+        },
+        "E": {
+          "n": 36,
+          "hit": 0.833,
+          "all_gold": 0.778
+        },
+        "B_at_k": {
+          "n": 36,
+          "hit": 0.833,
+          "all_gold": 0.806
+        },
+        "mean_size_E": 7.36
+      },
+      "reference": {
+        "B": {
+          "n": 12,
+          "hit": 0.833,
+          "all_gold": 0.583
+        },
+        "E": {
+          "n": 12,
+          "hit": 0.917,
+          "all_gold": 0.75
+        },
+        "B_at_k": {
+          "n": 12,
+          "hit": 0.833,
+          "all_gold": 0.75
+        },
+        "mean_size_E": 9.5
+      },
+      "term": {
+        "B": {
+          "n": 8,
+          "hit": 0.875,
+          "all_gold": 0.875
+        },
+        "E": {
+          "n": 8,
+          "hit": 0.875,
+          "all_gold": 0.875
+        },
+        "B_at_k": {
+          "n": 8,
+          "hit": 0.875,
+          "all_gold": 0.875
+        },
+        "mean_size_E": 6.25
+      },
+      "paraphrase": {
+        "B": {
+          "n": 10,
+          "hit": 0.8,
+          "all_gold": 0.8
+        },
+        "E": {
+          "n": 10,
+          "hit": 0.8,
+          "all_gold": 0.8
+        },
+        "B_at_k": {
+          "n": 10,
+          "hit": 0.8,
+          "all_gold": 0.8
+        },
+        "mean_size_E": 6.6
+      },
+      "number": {
+        "B": {
+          "n": 6,
+          "hit": 0.667,
+          "all_gold": 0.667
+        },
+        "E": {
+          "n": 6,
+          "hit": 0.667,
+          "all_gold": 0.667
+        },
+        "B_at_k": {
+          "n": 6,
+          "hit": 0.833,
+          "all_gold": 0.833
+        },
+        "mean_size_E": 5.83
+      }
+    },
+    "comparisons": [
+      {
+        "subset": "reference",
+        "metric": "all_gold",
+        "a": "B_at_k",
+        "b": "E",
+        "n": 12,
+        "diff": 0.0,
+        "ci95": [
+          -0.25,
+          0.25
+        ],
+        "판정": "차이를 확인하지 못함"
+      },
+      {
+        "subset": "all",
+        "metric": "all_gold",
+        "a": "B_at_k",
+        "b": "E",
+        "n": 36,
+        "diff": -0.028,
+        "ci95": [
+          -0.111,
+          0.056
+        ],
+        "판정": "차이를 확인하지 못함"
+      },
+      {
+        "subset": "reference",
+        "metric": "all_gold",
+        "a": "B",
+        "b": "E",
+        "n": 12,
+        "diff": 0.167,
+        "ci95": [
+          0.0,
+          0.417
+        ],
+        "판정": "차이를 확인하지 못함"
+      }
+    ],
+    "per_question": [
+      {
+        "id": "hv2_01",
+        "type": "reference",
+        "size_E": 6,
+        "k": 6,
+        "E": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B_at_k": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B": {
+          "hit": 1.0,
+          "all": 1.0
+        }
+      },
+      {
+        "id": "hv2_02",
+        "type": "reference",
+        "size_E": 14,
+        "k": 14,
+        "E": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B_at_k": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B": {
+          "hit": 1.0,
+          "all": 0.0
+        }
+      },
+      {
+        "id": "hv2_03",
+        "type": "reference",
+        "size_E": 12,
+        "k": 12,
+        "E": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B_at_k": {
+          "hit": 0.0,
+          "all": 0.0
+        },
+        "B": {
+          "hit": 0.0,
+          "all": 0.0
+        }
+      },
+      {
+        "id": "hv2_04",
+        "type": "reference",
+        "size_E": 15,
+        "k": 15,
+        "E": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B_at_k": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B": {
+          "hit": 1.0,
+          "all": 1.0
+        }
+      },
+      {
+        "id": "hv2_05",
+        "type": "reference",
+        "size_E": 5,
+        "k": 5,
+        "E": {
+          "hit": 0.0,
+          "all": 0.0
+        },
+        "B_at_k": {
+          "hit": 0.0,
+          "all": 0.0
+        },
+        "B": {
+          "hit": 0.0,
+          "all": 0.0
+        }
+      },
+      {
+        "id": "hv2_06",
+        "type": "reference",
+        "size_E": 14,
+        "k": 14,
+        "E": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B_at_k": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B": {
+          "hit": 1.0,
+          "all": 1.0
+        }
+      },
+      {
+        "id": "hv2_07",
+        "type": "reference",
+        "size_E": 8,
+        "k": 8,
+        "E": {
+          "hit": 1.0,
+          "all": 0.0
+        },
+        "B_at_k": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B": {
+          "hit": 1.0,
+          "all": 0.0
+        }
+      },
+      {
+        "id": "hv2_08",
+        "type": "reference",
+        "size_E": 5,
+        "k": 5,
+        "E": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B_at_k": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B": {
+          "hit": 1.0,
+          "all": 1.0
+        }
+      },
+      {
+        "id": "hv2_09",
+        "type": "reference",
+        "size_E": 12,
+        "k": 12,
+        "E": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B_at_k": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B": {
+          "hit": 1.0,
+          "all": 1.0
+        }
+      },
+      {
+        "id": "hv2_10",
+        "type": "reference",
+        "size_E": 5,
+        "k": 5,
+        "E": {
+          "hit": 1.0,
+          "all": 0.0
+        },
+        "B_at_k": {
+          "hit": 1.0,
+          "all": 0.0
+        },
+        "B": {
+          "hit": 1.0,
+          "all": 0.0
+        }
+      },
+      {
+        "id": "hv2_11",
+        "type": "reference",
+        "size_E": 13,
+        "k": 13,
+        "E": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B_at_k": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B": {
+          "hit": 1.0,
+          "all": 1.0
+        }
+      },
+      {
+        "id": "hv2_12",
+        "type": "reference",
+        "size_E": 5,
+        "k": 5,
+        "E": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B_at_k": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B": {
+          "hit": 1.0,
+          "all": 1.0
+        }
+      },
+      {
+        "id": "hv2_13",
+        "type": "term",
+        "size_E": 5,
+        "k": 5,
+        "E": {
+          "hit": 0.0,
+          "all": 0.0
+        },
+        "B_at_k": {
+          "hit": 0.0,
+          "all": 0.0
+        },
+        "B": {
+          "hit": 0.0,
+          "all": 0.0
+        }
+      },
+      {
+        "id": "hv2_14",
+        "type": "paraphrase",
+        "size_E": 5,
+        "k": 5,
+        "E": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B_at_k": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B": {
+          "hit": 1.0,
+          "all": 1.0
+        }
+      },
+      {
+        "id": "hv2_15",
+        "type": "term",
+        "size_E": 15,
+        "k": 15,
+        "E": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B_at_k": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B": {
+          "hit": 1.0,
+          "all": 1.0
+        }
+      },
+      {
+        "id": "hv2_16",
+        "type": "paraphrase",
+        "size_E": 9,
+        "k": 9,
+        "E": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B_at_k": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B": {
+          "hit": 1.0,
+          "all": 1.0
+        }
+      },
+      {
+        "id": "hv2_17",
+        "type": "term",
+        "size_E": 5,
+        "k": 5,
+        "E": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B_at_k": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B": {
+          "hit": 1.0,
+          "all": 1.0
+        }
+      },
+      {
+        "id": "hv2_18",
+        "type": "number",
+        "size_E": 5,
+        "k": 5,
+        "E": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B_at_k": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B": {
+          "hit": 1.0,
+          "all": 1.0
+        }
+      },
+      {
+        "id": "hv2_19",
+        "type": "paraphrase",
+        "size_E": 12,
+        "k": 12,
+        "E": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B_at_k": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B": {
+          "hit": 1.0,
+          "all": 1.0
+        }
+      },
+      {
+        "id": "hv2_20",
+        "type": "paraphrase",
+        "size_E": 5,
+        "k": 5,
+        "E": {
+          "hit": 0.0,
+          "all": 0.0
+        },
+        "B_at_k": {
+          "hit": 0.0,
+          "all": 0.0
+        },
+        "B": {
+          "hit": 0.0,
+          "all": 0.0
+        }
+      },
+      {
+        "id": "hv2_21",
+        "type": "paraphrase",
+        "size_E": 6,
+        "k": 6,
+        "E": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B_at_k": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B": {
+          "hit": 1.0,
+          "all": 1.0
+        }
+      },
+      {
+        "id": "hv2_22",
+        "type": "term",
+        "size_E": 5,
+        "k": 5,
+        "E": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B_at_k": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B": {
+          "hit": 1.0,
+          "all": 1.0
+        }
+      },
+      {
+        "id": "hv2_23",
+        "type": "number",
+        "size_E": 5,
+        "k": 5,
+        "E": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B_at_k": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B": {
+          "hit": 1.0,
+          "all": 1.0
+        }
+      },
+      {
+        "id": "hv2_24",
+        "type": "number",
+        "size_E": 8,
+        "k": 8,
+        "E": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B_at_k": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B": {
+          "hit": 1.0,
+          "all": 1.0
+        }
+      },
+      {
+        "id": "hv2_25",
+        "type": "number",
+        "size_E": 5,
+        "k": 5,
+        "E": {
+          "hit": 0.0,
+          "all": 0.0
+        },
+        "B_at_k": {
+          "hit": 0.0,
+          "all": 0.0
+        },
+        "B": {
+          "hit": 0.0,
+          "all": 0.0
+        }
+      },
+      {
+        "id": "hv2_26",
+        "type": "term",
+        "size_E": 5,
+        "k": 5,
+        "E": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B_at_k": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B": {
+          "hit": 1.0,
+          "all": 1.0
+        }
+      },
+      {
+        "id": "hv2_27",
+        "type": "number",
+        "size_E": 6,
+        "k": 6,
+        "E": {
+          "hit": 0.0,
+          "all": 0.0
+        },
+        "B_at_k": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B": {
+          "hit": 0.0,
+          "all": 0.0
+        }
+      },
+      {
+        "id": "hv2_28",
+        "type": "term",
+        "size_E": 5,
+        "k": 5,
+        "E": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B_at_k": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B": {
+          "hit": 1.0,
+          "all": 1.0
+        }
+      },
+      {
+        "id": "hv2_29",
+        "type": "term",
+        "size_E": 5,
+        "k": 5,
+        "E": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B_at_k": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B": {
+          "hit": 1.0,
+          "all": 1.0
+        }
+      },
+      {
+        "id": "hv2_30",
+        "type": "paraphrase",
+        "size_E": 5,
+        "k": 5,
+        "E": {
+          "hit": 0.0,
+          "all": 0.0
+        },
+        "B_at_k": {
+          "hit": 0.0,
+          "all": 0.0
+        },
+        "B": {
+          "hit": 0.0,
+          "all": 0.0
+        }
+      },
+      {
+        "id": "hv2_31",
+        "type": "term",
+        "size_E": 5,
+        "k": 5,
+        "E": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B_at_k": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B": {
+          "hit": 1.0,
+          "all": 1.0
+        }
+      },
+      {
+        "id": "hv2_32",
+        "type": "paraphrase",
+        "size_E": 5,
+        "k": 5,
+        "E": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B_at_k": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B": {
+          "hit": 1.0,
+          "all": 1.0
+        }
+      },
+      {
+        "id": "hv2_33",
+        "type": "number",
+        "size_E": 6,
+        "k": 6,
+        "E": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B_at_k": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B": {
+          "hit": 1.0,
+          "all": 1.0
+        }
+      },
+      {
+        "id": "hv2_34",
+        "type": "paraphrase",
+        "size_E": 5,
+        "k": 5,
+        "E": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B_at_k": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B": {
+          "hit": 1.0,
+          "all": 1.0
+        }
+      },
+      {
+        "id": "hv2_35",
+        "type": "paraphrase",
+        "size_E": 9,
+        "k": 9,
+        "E": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B_at_k": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B": {
+          "hit": 1.0,
+          "all": 1.0
+        }
+      },
+      {
+        "id": "hv2_36",
+        "type": "paraphrase",
+        "size_E": 5,
+        "k": 5,
+        "E": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B_at_k": {
+          "hit": 1.0,
+          "all": 1.0
+        },
+        "B": {
+          "hit": 1.0,
+          "all": 1.0
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "chunks": 395,
+  "pairs": {
+    "team": 70,
+    "citations": 197,
+    "overlap": 29,
+    "union": 238
+  },
+  "edges_by_kind": {
+    "LAW_CITES_LAW": 61,
+    "DECREE_CITES_LAW": 136
+  },
+  "chunks_with_any_relation": {
+    "team": 59,
+    "citations": 193,
+    "union": 200
+  },
+  "citation_degree_max": 24,
+  "citation_degree_top5": [
+    [
+      "ARTICLE_39_2",
+      24
+    ],
+    [
+      "ARTICLE_6_1",
+      16
+    ],
+    [
+      "DECREE_25_2",
+      16
+    ],
+    [
+      "DECREE_26_1",
+      13
+    ],
+    [
+      "DECREE_31_1",
+      9
+    ]
+  ],
+  "v2_reference_gold_pair_directly_linked": {
+    "note": "v2 참조·위임 문항은 같은 정규식으로 추첨했으므로 citations 값은 구조적으로 높다(순환성). 검색 효과가 아니다",
+    "team": [
+      "hv2_02",
+      "hv2_09",
+      "hv2_11"
+    ],
+    "citations": [
+      "hv2_01",
+      "hv2_02",
+      "hv2_03",
+      "hv2_04",
+      "hv2_05",
+      "hv2_06",
+      "hv2_07",
+      "hv2_08",
+      "hv2_09",
+      "hv2_11",
+      "hv2_12"
+    ],
+    "union": [
+      "hv2_01",
+      "hv2_02",
+      "hv2_03",
+      "hv2_04",
+      "hv2_05",
+      "hv2_06",
+      "hv2_07",
+      "hv2_08",
+      "hv2_09",
+      "hv2_11",
+      "hv2_12"
+    ]
+  },
+  "neo4j_after_load": {
+    "nodes": {
+      "Chunk": 395,
+      "Provision": 152
+    },
+    "rels": {
+      "CITES": 197,
+      "EXPLAINS": 10,
+      "IMPLEMENTS": 21,
+      "MAPS_ANCESTOR": 125,
+      "MAPS_LITERAL": 67,
+      "PART_OF": 78,
+      "REFERS": 57,
+      "SANCTION": 17
+    }
+  }
+}

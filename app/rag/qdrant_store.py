@@ -185,13 +185,19 @@ def search_sparse(query: str, limit: int = 10) -> list[dict]:
 def search_hybrid(query: str, limit: int = 16) -> list[dict]:
     if not ready():
         return []
+    depth = max(limit * 2, 20)
+    # Qdrant 서버의 RRF는 점수가 같은 점들을 호출마다 다른 순서로 돌려준다(v1.20.0에서 확인).
+    # 두 prefetch의 합집합(최대 depth*2개)을 모두 받아 (점수 내림차순, 청크 id)로 다시 정렬한 뒤
+    # 자르면, 동점의 순서와 잘리는 경계가 로컬·서버 어디서나 같아진다. 서버는 RRF 점수를 float32로
+    # 돌려줘서 같은 동점도 0.21428573과 0.21428572처럼 1e-7 안팎으로 갈리므로 소수 6자리로 반올림한다.
     result = client().query_points(
         collection_name=QDRANT_COLLECTION,
-        prefetch=[models.Prefetch(query=dense_query(query), using=DENSE, limit=max(limit * 2, 20)),
-                  models.Prefetch(query=lexical_vector(query), using=SPARSE, limit=max(limit * 2, 20))],
-        query=models.FusionQuery(fusion=models.Fusion.RRF), limit=limit, with_payload=True,
+        prefetch=[models.Prefetch(query=dense_query(query), using=DENSE, limit=depth),
+                  models.Prefetch(query=lexical_vector(query), using=SPARSE, limit=depth)],
+        query=models.FusionQuery(fusion=models.Fusion.RRF), limit=depth * 2, with_payload=True,
     )
-    return _hits(result.points)
+    hits = sorted(_hits(result.points), key=lambda h: (-round(h["score"], 6), str(h.get("id") or "")))
+    return hits[:limit]
 
 
 def get_chunks(chunk_ids: list[str]) -> list[dict]:

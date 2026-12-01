@@ -1,0 +1,366 @@
+{
+  "seed": 20261128,
+  "population": 395,
+  "excluded_parent_chunks": 11,
+  "excluded_existing_gold": 15,
+  "pool": 370,
+  "reference_candidates_in_pool": 175,
+  "type_counts": {
+    "reference": 12,
+    "term": 8,
+    "paraphrase": 10,
+    "number": 6
+  },
+  "doc_counts": {
+    "AIACT": 21,
+    "DECREE": 15
+  },
+  "picked": [
+    {
+      "chunk_id": "ARTICLE_10_4",
+      "type": "reference",
+      "ref_basis": "a",
+      "ref_label": "제10조④",
+      "doc": "AIACT",
+      "title": "분과위원회 등"
+    },
+    {
+      "chunk_id": "DECREE_27_3",
+      "type": "reference",
+      "ref_basis": "d",
+      "ref_label": "제27조③",
+      "doc": "DECREE",
+      "title": "고영향 인공지능과 관련한 사업자의 책무"
+    },
+    {
+      "chunk_id": "ARTICLE_31_3_B",
+      "type": "reference",
+      "ref_basis": "a",
+      "ref_label": "제31조③ 후단",
+      "doc": "AIACT",
+      "title": "인공지능 투명성 확보 의무"
+    },
+    {
+      "chunk_id": "ARTICLE_34_3",
+      "type": "reference",
+      "ref_basis": "ab",
+      "ref_label": "제34조③",
+      "doc": "AIACT",
+      "title": "고영향 인공지능과 관련한 사업자의 책무"
+    },
+    {
+      "chunk_id": "ARTICLE_12_2",
+      "type": "reference",
+      "ref_basis": "ac",
+      "ref_label": "제12조②",
+      "doc": "AIACT",
+      "title": "인공지능안전연구소"
+    },
+    {
+      "chunk_id": "ARTICLE_6_1",
+      "type": "reference",
+      "ref_basis": "ac",
+      "ref_label": "제6조①",
+      "doc": "AIACT",
+      "title": "인공지능 기본계획의 수립"
+    },
+    {
+      "chunk_id": "DECREE_26_4",
+      "type": "reference",
+      "ref_basis": "d",
+      "ref_label": "제26조④",
+      "doc": "DECREE",
+      "title": "전문위원회의 설치 및 운영"
+    },
+    {
+      "chunk_id": "ARTICLE_42",
+      "type": "reference",
+      "ref_basis": "c",
+      "ref_label": "제42조",
+      "doc": "AIACT",
+      "title": "벌칙"
+    },
+    {
+      "chunk_id": "DECREE_24_1",
+      "type": "reference",
+      "ref_basis": "d",
+      "ref_label": "제24조①",
+      "doc": "DECREE",
+      "title": "인공지능 안전성 확보 의무"
+    },
+    {
+      "chunk_id": "ARTICLE_11_3",
+      "type": "reference",
+      "ref_basis": "a",
+      "ref_label": "제11조③",
+      "doc": "AIACT",
+      "title": "인공지능정책센터"
+    },
+    {
+      "chunk_id": "DECREE_28_1",
+      "type": "reference",
+      "ref_basis": "d",
+      "ref_label": "제28조①",
+      "doc": "DECREE",
+      "title": "고영향 인공지능 영향평가"
+    },
+    {
+      "chunk_id": "DECREE_16-4_1",
+      "type": "reference",
+      "ref_basis": "d",
+      "ref_label": "제16조의4①",
+      "doc": "DECREE",
+      "title": "인공지능연구기관의 설립 준비"
+    },
+    {
+      "chunk_id": "DECREE_18_1_3",
+      "type": "term",
+      "ref_label": "제18조①3호",
+      "doc": "DECREE",
+      "title": "인공지능집적단지 전담기관"
+    },
+    {
+      "chunk_id": "ARTICLE_3_3",
+      "type": "paraphrase",
+      "ref_label": "제3조③",
+      "doc": "AIACT",
+      "title": "기본원칙 및 국가 등의 책무"
+    },
+    {
+      "chunk_id": "ARTICLE_8_1_10",
+      "type": "term",
+      "ref_label": "제8조①10호",
+      "doc": "AIACT",
+      "title": "위원회의 기능"
+    },
+    {
+      "chunk_id": "DECREE_1-2_4",
+      "type": "paraphrase",
+      "ref_label": "제1조의2제4호",
+      "doc": "DECREE",
+      "title": "인공지능취약계층의 범위"
+    },
+    {
+      "chunk_id": "ARTICLE_22-2_12",
+      "type": "term",
+      "ref_label": "제22조의2⑫",
+      "doc": "AIACT",
+      "title": "인공지능연구소의 설립 및 지원 등"
+    },
+    {
+      "chunk_id": "DECREE_15_5",
+      "type": "number",
+      "ref_label": "제15조⑤",
+      "doc": "DECREE",
+      "title": "인공지능기술 도입ㆍ활용 지원"
+    },
+    {
+      "chunk_id": "ARTICLE_2_8",
+      "type": "paraphrase",
+      "ref_label": "제2조제8호",
+      "doc": "AIACT",
+      "title": "정의"
+    },
+    {
+      "chunk_id": "ARTICLE_41_1",
+      "type": "paraphrase",
+      "ref_label": "제41조①",
+      "doc": "AIACT",
+      "title": "벌칙 적용에서 공무원 의제"
+    },
+    {
+      "chunk_id": "DECREE_30_2",
+      "type": "paraphrase",
+      "ref_label": "제30조②",
+      "doc": "DECREE",
+      "title": "실태조사, 통계 및 지표의 작성"
+    },
+    {
+      "chunk_id": "DECREE_17_1",
+      "type": "term",
+      "ref_label": "제17조①",
+      "doc": "DECREE",
+      "title": "인공지능집적단지 지정 등"
+    },
+    {
+      "chunk_id": "ARTICLE_37_3",
+      "type": "number",
+      "ref_label": "제37조③",
+      "doc": "AIACT",
+      "title": "인공지능산업의 진흥을 위한 재원의 확충 등"
+    },
+    {
+      "chunk_id": "ARTICLE_25_1",
+      "type": "number",
+      "ref_label": "제25조①",
+      "doc": "AIACT",
+      "title": "인공지능 데이터센터 관련 시책의 추진 등"
+    },
+    {
+      "chunk_id": "DECREE_8_1",
+      "type": "number",
+      "ref_label": "제8조①",
+      "doc": "DECREE",
+      "title": "분과위원회 등"
+    },
+    {
+      "chunk_id": "DECREE_20_2",
+      "type": "term",
+      "ref_label": "제20조②",
+      "doc": "DECREE",
+      "title": "한국인공지능진흥협회의 설립인가ㆍ지정 등"
+    },
+    {
+      "chunk_id": "DECREE_22_2",
+      "type": "number",
+      "ref_label": "제22조②",
+      "doc": "DECREE",
+      "title": "인공지능 안전성ㆍ신뢰성 검ㆍ인증등 지원"
+    },
+    {
+      "chunk_id": "ARTICLE_7_9",
+      "type": "term",
+      "ref_label": "제7조⑨",
+      "doc": "AIACT",
+      "title": "국가인공지능전략위원회"
+    },
+    {
+      "chunk_id": "DECREE_19_2",
+      "type": "term",
+      "ref_label": "제19조②",
+      "doc": "DECREE",
+      "title": "인공지능 실증기반 조성"
+    },
+    {
+      "chunk_id": "DECREE_7_1",
+      "type": "paraphrase",
+      "ref_label": "제7조①",
+      "doc": "DECREE",
+      "title": "개선권고의 이행"
+    },
+    {
+      "chunk_id": "ARTICLE_18_3",
+      "type": "term",
+      "ref_label": "제18조③",
+      "doc": "AIACT",
+      "title": "창업의 활성화 등"
+    },
+    {
+      "chunk_id": "ARTICLE_23_6",
+      "type": "paraphrase",
+      "ref_label": "제23조⑥",
+      "doc": "AIACT",
+      "title": "인공지능집적단지 지정 등"
+    },
+    {
+      "chunk_id": "ARTICLE_38_1",
+      "type": "number",
+      "ref_label": "제38조①",
+      "doc": "AIACT",
+      "title": "실태조사, 통계 및 지표의 작성"
+    },
+    {
+      "chunk_id": "ARTICLE_19_2",
+      "type": "paraphrase",
+      "ref_label": "제19조②",
+      "doc": "AIACT",
+      "title": "인공지능 융합의 촉진"
+    },
+    {
+      "chunk_id": "ARTICLE_16_2_3",
+      "type": "paraphrase",
+      "ref_label": "제16조②3호",
+      "doc": "AIACT",
+      "title": "인공지능기술 도입ㆍ활용 시책 등"
+    },
+    {
+      "chunk_id": "ARTICLE_17_2",
+      "type": "paraphrase",
+      "ref_label": "제17조②",
+      "doc": "AIACT",
+      "title": "중소기업등을 위한 특별지원"
+    }
+  ],
+  "order_head": [
+    "ARTICLE_10_4",
+    "DECREE_18_1_3",
+    "ARTICLE_3_3",
+    "DECREE_27_3",
+    "ARTICLE_8_1_10",
+    "ARTICLE_31_3_B",
+    "DECREE_1-2_4",
+    "ARTICLE_34_3",
+    "ARTICLE_12_2",
+    "ARTICLE_22-2_12",
+    "DECREE_15_5",
+    "ARTICLE_6_1",
+    "DECREE_26_4",
+    "ARTICLE_42",
+    "DECREE_24_1",
+    "ARTICLE_11_3",
+    "ARTICLE_2_8",
+    "DECREE_28_1",
+    "ARTICLE_41_1",
+    "DECREE_30_2",
+    "DECREE_16-4_1",
+    "DECREE_17_1",
+    "DECREE_17_3",
+    "ARTICLE_37_3",
+    "ARTICLE_25_1",
+    "DECREE_8_1",
+    "DECREE_20_2",
+    "ARTICLE_22-2_9",
+    "DECREE_22_2",
+    "ARTICLE_7_9",
+    "DECREE_19_2",
+    "DECREE_7_1",
+    "ARTICLE_18_3",
+    "ARTICLE_23_6",
+    "DECREE_20_3",
+    "ARTICLE_12_3",
+    "ARTICLE_38_1",
+    "ARTICLE_10_5",
+    "ARTICLE_19_2",
+    "ARTICLE_16_2_3",
+    "ARTICLE_7_6",
+    "ARTICLE_17_2",
+    "ARTICLE_7_7",
+    "DECREE_2_2_MA",
+    "ARTICLE_22_3",
+    "DECREE_27_2",
+    "ARTICLE_12_4",
+    "ARTICLE_13_2_1",
+    "DECREE_4_5",
+    "ARTICLE_7_1",
+    "ARTICLE_34_2",
+    "ARTICLE_8_1_3",
+    "ARTICLE_26_5",
+    "ARTICLE_12_1",
+    "DECREE_15-2_2",
+    "DECREE_18_1_2",
+    "ARTICLE_22-2_4",
+    "DECREE_21_2",
+    "DECREE_16_2",
+    "ARTICLE_29_7",
+    "DECREE_12_3",
+    "ARTICLE_2_4_NA",
+    "DECREE_18_1_1",
+    "DECREE_26_6",
+    "DECREE_13_1",
+    "ARTICLE_6_2_1",
+    "DECREE_30_1",
+    "DECREE_8_4",
+    "DECREE_6_2",
+    "ARTICLE_25_2",
+    "ARTICLE_1",
+    "ARTICLE_14_5",
+    "DECREE_11",
+    "ARTICLE_40_1",
+    "ARTICLE_28_3",
+    "ARTICLE_16_3_B",
+    "DECREE_16-4_2",
+    "ARTICLE_28_1",
+    "ARTICLE_16_4",
+    "DECREE_16-3_3"
+  ]
+}

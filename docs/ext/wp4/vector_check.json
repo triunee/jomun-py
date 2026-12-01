@@ -1,0 +1,551 @@
+{
+  "questions": 12,
+  "same_top5_order": 12,
+  "same_top5_set": 12,
+  "same_top5_order_k5_only": 6,
+  "same_top5_order_exact": 12,
+  "candidates": 100,
+  "note": "Neo4j 코사인 점수는 (1 + cos) / 2로 0~1에 맞춘 값이다",
+  "cases": [
+    {
+      "id": "definition_high_impact",
+      "qdrant": [
+        "ARTICLE_2_4_BA",
+        "ARTICLE_2_4",
+        "ARTICLE_35_1",
+        "ARTICLE_2_4_CHA",
+        "ARTICLE_34_1"
+      ],
+      "neo4j_k5": [
+        "ARTICLE_2_4_BA",
+        "ARTICLE_2_4",
+        "ARTICLE_35_1",
+        "ARTICLE_2_4_CHA",
+        "ARTICLE_34_1"
+      ],
+      "neo4j": [
+        "ARTICLE_2_4_BA",
+        "ARTICLE_2_4",
+        "ARTICLE_35_1",
+        "ARTICLE_2_4_CHA",
+        "ARTICLE_34_1"
+      ],
+      "neo4j_exact": [
+        "ARTICLE_2_4_BA",
+        "ARTICLE_2_4",
+        "ARTICLE_35_1",
+        "ARTICLE_2_4_CHA",
+        "ARTICLE_34_1"
+      ],
+      "qdrant_scores": [
+        0.610661,
+        0.602835,
+        0.598603,
+        0.589749,
+        0.589137
+      ],
+      "neo4j_scores": [
+        0.80533,
+        0.801417,
+        0.799302,
+        0.794875,
+        0.794568
+      ]
+    },
+    {
+      "id": "definition_system",
+      "qdrant": [
+        "ARTICLE_2_2",
+        "ARTICLE_2_4_BA",
+        "ARTICLE_2_5",
+        "ARTICLE_2_1",
+        "ARTICLE_2_4"
+      ],
+      "neo4j_k5": [
+        "ARTICLE_2_2",
+        "ARTICLE_2_4_BA",
+        "ARTICLE_2_5",
+        "ARTICLE_2_1",
+        "ARTICLE_2_4"
+      ],
+      "neo4j": [
+        "ARTICLE_2_2",
+        "ARTICLE_2_4_BA",
+        "ARTICLE_2_5",
+        "ARTICLE_2_1",
+        "ARTICLE_2_4"
+      ],
+      "neo4j_exact": [
+        "ARTICLE_2_2",
+        "ARTICLE_2_4_BA",
+        "ARTICLE_2_5",
+        "ARTICLE_2_1",
+        "ARTICLE_2_4"
+      ],
+      "qdrant_scores": [
+        0.770434,
+        0.733173,
+        0.730972,
+        0.730421,
+        0.727584
+      ],
+      "neo4j_scores": [
+        0.885217,
+        0.866587,
+        0.865486,
+        0.865211,
+        0.863792
+      ]
+    },
+    {
+      "id": "definition_generative",
+      "qdrant": [
+        "ARTICLE_2_5",
+        "ARTICLE_2_4_BA",
+        "ARTICLE_31_2",
+        "ARTICLE_2_4_CHA",
+        "ARTICLE_2_4_SA"
+      ],
+      "neo4j_k5": [
+        "ARTICLE_2_5",
+        "ARTICLE_2_4_BA",
+        "ARTICLE_2_4_CHA",
+        "ARTICLE_2_4_SA",
+        "ARTICLE_2_4_JA"
+      ],
+      "neo4j": [
+        "ARTICLE_2_5",
+        "ARTICLE_2_4_BA",
+        "ARTICLE_31_2",
+        "ARTICLE_2_4_CHA",
+        "ARTICLE_2_4_SA"
+      ],
+      "neo4j_exact": [
+        "ARTICLE_2_5",
+        "ARTICLE_2_4_BA",
+        "ARTICLE_31_2",
+        "ARTICLE_2_4_CHA",
+        "ARTICLE_2_4_SA"
+      ],
+      "qdrant_scores": [
+        0.666625,
+        0.643523,
+        0.643512,
+        0.64262,
+        0.639889
+      ],
+      "neo4j_scores": [
+        0.833312,
+        0.821761,
+        0.821756,
+        0.82131,
+        0.819944
+      ]
+    },
+    {
+      "id": "recruitment_domain",
+      "qdrant": [
+        "DECREE_28_2",
+        "DECREE_25_2",
+        "ARTICLE_35_1",
+        "ARTICLE_35_2",
+        "DECREE_25_5"
+      ],
+      "neo4j_k5": [
+        "DECREE_28_2",
+        "DECREE_25_2",
+        "ARTICLE_35_1",
+        "ARTICLE_35_2",
+        "DECREE_25_5"
+      ],
+      "neo4j": [
+        "DECREE_28_2",
+        "DECREE_25_2",
+        "ARTICLE_35_1",
+        "ARTICLE_35_2",
+        "DECREE_25_5"
+      ],
+      "neo4j_exact": [
+        "DECREE_28_2",
+        "DECREE_25_2",
+        "ARTICLE_35_1",
+        "ARTICLE_35_2",
+        "DECREE_25_5"
+      ],
+      "qdrant_scores": [
+        0.558489,
+        0.521124,
+        0.517849,
+        0.513175,
+        0.494622
+      ],
+      "neo4j_scores": [
+        0.779245,
+        0.760562,
+        0.758924,
+        0.756587,
+        0.747311
+      ]
+    },
+    {
+      "id": "biometric_domain",
+      "qdrant": [
+        "DECREE_25_2",
+        "ARTICLE_33_3",
+        "ARTICLE_2_4_BA",
+        "ARTICLE_33_1_B",
+        "ARTICLE_34_1"
+      ],
+      "neo4j_k5": [
+        "DECREE_25_2",
+        "ARTICLE_33_3",
+        "ARTICLE_33_1_B",
+        "ARTICLE_35_1",
+        "DECREE_25_1"
+      ],
+      "neo4j": [
+        "DECREE_25_2",
+        "ARTICLE_33_3",
+        "ARTICLE_2_4_BA",
+        "ARTICLE_33_1_B",
+        "ARTICLE_34_1"
+      ],
+      "neo4j_exact": [
+        "DECREE_25_2",
+        "ARTICLE_33_3",
+        "ARTICLE_2_4_BA",
+        "ARTICLE_33_1_B",
+        "ARTICLE_34_1"
+      ],
+      "qdrant_scores": [
+        0.404874,
+        0.400484,
+        0.399091,
+        0.372502,
+        0.371699
+      ],
+      "neo4j_scores": [
+        0.702437,
+        0.700242,
+        0.699546,
+        0.686251,
+        0.685849
+      ]
+    },
+    {
+      "id": "advance_notice",
+      "qdrant": [
+        "ARTICLE_2_8",
+        "ARTICLE_25_1",
+        "DECREE_15-2_2",
+        "ARTICLE_36_1",
+        "ARTICLE_25_2"
+      ],
+      "neo4j_k5": [
+        "ARTICLE_25_1",
+        "ARTICLE_25_2",
+        "ARTICLE_2_4_JA",
+        "ARTICLE_30_3",
+        "ARTICLE_31_1"
+      ],
+      "neo4j": [
+        "ARTICLE_2_8",
+        "ARTICLE_25_1",
+        "DECREE_15-2_2",
+        "ARTICLE_36_1",
+        "ARTICLE_25_2"
+      ],
+      "neo4j_exact": [
+        "ARTICLE_2_8",
+        "ARTICLE_25_1",
+        "DECREE_15-2_2",
+        "ARTICLE_36_1",
+        "ARTICLE_25_2"
+      ],
+      "qdrant_scores": [
+        0.511674,
+        0.480999,
+        0.474295,
+        0.467799,
+        0.465666
+      ],
+      "neo4j_scores": [
+        0.755837,
+        0.740499,
+        0.737147,
+        0.7339,
+        0.732833
+      ]
+    },
+    {
+      "id": "generative_label",
+      "qdrant": [
+        "ARTICLE_2_5",
+        "ARTICLE_31_3_B",
+        "ARTICLE_31_2",
+        "ARTICLE_2_4_BA",
+        "ARTICLE_2_9"
+      ],
+      "neo4j_k5": [
+        "ARTICLE_2_5",
+        "ARTICLE_31_3_B",
+        "ARTICLE_31_2",
+        "ARTICLE_2_4_BA",
+        "ARTICLE_31_3_A"
+      ],
+      "neo4j": [
+        "ARTICLE_2_5",
+        "ARTICLE_31_3_B",
+        "ARTICLE_31_2",
+        "ARTICLE_2_4_BA",
+        "ARTICLE_2_9"
+      ],
+      "neo4j_exact": [
+        "ARTICLE_2_5",
+        "ARTICLE_31_3_B",
+        "ARTICLE_31_2",
+        "ARTICLE_2_4_BA",
+        "ARTICLE_2_9"
+      ],
+      "qdrant_scores": [
+        0.496892,
+        0.475814,
+        0.465929,
+        0.427637,
+        0.422295
+      ],
+      "neo4j_scores": [
+        0.748446,
+        0.737907,
+        0.732965,
+        0.713818,
+        0.711148
+      ]
+    },
+    {
+      "id": "deepfake_label",
+      "qdrant": [
+        "ARTICLE_31_3_A",
+        "ARTICLE_31_3_B",
+        "ARTICLE_2_5",
+        "DECREE_23_2",
+        "ARTICLE_40_1"
+      ],
+      "neo4j_k5": [
+        "DECREE_23_2",
+        "ARTICLE_40_1",
+        "ARTICLE_14_5",
+        "DECREE_23_4",
+        "DECREE_23_3"
+      ],
+      "neo4j": [
+        "ARTICLE_31_3_A",
+        "ARTICLE_31_3_B",
+        "ARTICLE_2_5",
+        "DECREE_23_2",
+        "ARTICLE_40_1"
+      ],
+      "neo4j_exact": [
+        "ARTICLE_31_3_A",
+        "ARTICLE_31_3_B",
+        "ARTICLE_2_5",
+        "DECREE_23_2",
+        "ARTICLE_40_1"
+      ],
+      "qdrant_scores": [
+        0.472223,
+        0.3892,
+        0.35813,
+        0.355638,
+        0.353731
+      ],
+      "neo4j_scores": [
+        0.736111,
+        0.6946,
+        0.679065,
+        0.677819,
+        0.676866
+      ]
+    },
+    {
+      "id": "advance_review",
+      "qdrant": [
+        "DECREE_25_2",
+        "ARTICLE_33_1_A",
+        "ARTICLE_35_1",
+        "ARTICLE_33_1_B",
+        "ARTICLE_33_2"
+      ],
+      "neo4j_k5": [
+        "DECREE_25_2",
+        "ARTICLE_33_1_A",
+        "ARTICLE_35_1",
+        "ARTICLE_33_1_B",
+        "ARTICLE_33_2"
+      ],
+      "neo4j": [
+        "DECREE_25_2",
+        "ARTICLE_33_1_A",
+        "ARTICLE_35_1",
+        "ARTICLE_33_1_B",
+        "ARTICLE_33_2"
+      ],
+      "neo4j_exact": [
+        "DECREE_25_2",
+        "ARTICLE_33_1_A",
+        "ARTICLE_35_1",
+        "ARTICLE_33_1_B",
+        "ARTICLE_33_2"
+      ],
+      "qdrant_scores": [
+        0.592417,
+        0.565313,
+        0.552329,
+        0.548741,
+        0.544243
+      ],
+      "neo4j_scores": [
+        0.796209,
+        0.782656,
+        0.776164,
+        0.774371,
+        0.772121
+      ]
+    },
+    {
+      "id": "safety_measures",
+      "qdrant": [
+        "ARTICLE_34_1",
+        "DECREE_25_2",
+        "ARTICLE_30_3",
+        "DECREE_27_1",
+        "ARTICLE_35_1"
+      ],
+      "neo4j_k5": [
+        "ARTICLE_34_1",
+        "DECREE_25_2",
+        "DECREE_27_1",
+        "ARTICLE_35_1",
+        "DECREE_28_1"
+      ],
+      "neo4j": [
+        "ARTICLE_34_1",
+        "DECREE_25_2",
+        "ARTICLE_30_3",
+        "DECREE_27_1",
+        "ARTICLE_35_1"
+      ],
+      "neo4j_exact": [
+        "ARTICLE_34_1",
+        "DECREE_25_2",
+        "ARTICLE_30_3",
+        "DECREE_27_1",
+        "ARTICLE_35_1"
+      ],
+      "qdrant_scores": [
+        0.639064,
+        0.581904,
+        0.570554,
+        0.568125,
+        0.548268
+      ],
+      "neo4j_scores": [
+        0.819532,
+        0.790952,
+        0.785277,
+        0.784062,
+        0.774134
+      ]
+    },
+    {
+      "id": "impact_assessment",
+      "qdrant": [
+        "ARTICLE_35_1",
+        "DECREE_28_1",
+        "ARTICLE_35_2",
+        "ARTICLE_35_3",
+        "DECREE_28_3"
+      ],
+      "neo4j_k5": [
+        "ARTICLE_35_1",
+        "DECREE_28_1",
+        "ARTICLE_35_2",
+        "ARTICLE_35_3",
+        "DECREE_28_3"
+      ],
+      "neo4j": [
+        "ARTICLE_35_1",
+        "DECREE_28_1",
+        "ARTICLE_35_2",
+        "ARTICLE_35_3",
+        "DECREE_28_3"
+      ],
+      "neo4j_exact": [
+        "ARTICLE_35_1",
+        "DECREE_28_1",
+        "ARTICLE_35_2",
+        "ARTICLE_35_3",
+        "DECREE_28_3"
+      ],
+      "qdrant_scores": [
+        0.641368,
+        0.612097,
+        0.565419,
+        0.55356,
+        0.539534
+      ],
+      "neo4j_scores": [
+        0.820684,
+        0.806048,
+        0.782709,
+        0.77678,
+        0.769767
+      ]
+    },
+    {
+      "id": "domestic_agent",
+      "qdrant": [
+        "ARTICLE_36_2",
+        "ARTICLE_36_1",
+        "ARTICLE_36_3",
+        "DECREE_29_1",
+        "ARTICLE_21_2"
+      ],
+      "neo4j_k5": [
+        "ARTICLE_36_2",
+        "ARTICLE_36_1",
+        "ARTICLE_36_3",
+        "DECREE_29_1",
+        "ARTICLE_21_2"
+      ],
+      "neo4j": [
+        "ARTICLE_36_2",
+        "ARTICLE_36_1",
+        "ARTICLE_36_3",
+        "DECREE_29_1",
+        "ARTICLE_21_2"
+      ],
+      "neo4j_exact": [
+        "ARTICLE_36_2",
+        "ARTICLE_36_1",
+        "ARTICLE_36_3",
+        "DECREE_29_1",
+        "ARTICLE_21_2"
+      ],
+      "qdrant_scores": [
+        0.613879,
+        0.575013,
+        0.541266,
+        0.490699,
+        0.449504
+      ],
+      "neo4j_scores": [
+        0.806939,
+        0.787507,
+        0.770633,
+        0.74535,
+        0.724752
+      ]
+    }
+  ]
+}

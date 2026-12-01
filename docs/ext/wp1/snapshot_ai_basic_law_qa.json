@@ -1,0 +1,32 @@
+{
+  "collection": "ai_basic_law_qa",
+  "snapshot": "ai_basic_law_qa-7507861111971489-2026-11-27-14-08-23-0.snapshot",
+  "snapshot_bytes": 6417408,
+  "seconds_create_and_recover": 0.31,
+  "count": {
+    "source": 395,
+    "restored": 395
+  },
+  "payloads_identical": true,
+  "schema_identical": true,
+  "payload_indexes": {
+    "source": [
+      "article",
+      "article_sub",
+      "doc",
+      "id",
+      "kind"
+    ],
+    "restored": [
+      "article",
+      "article_sub",
+      "doc",
+      "id",
+      "kind"
+    ]
+  },
+  "top10_identical_dense_and_sparse": {
+    "same": 12,
+    "of": 12
+  }
+}
