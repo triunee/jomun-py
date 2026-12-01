@@ -6,7 +6,7 @@ AI 기본법 QA `/ask`의 검색 단계를 팀 프로젝트(2026-10-07 ~ 10-08) 
 
 어기면 그 결과는 무효로 봅니다. 일부는 `.claude/hooks/guard_files.py`와 `.claude/settings.json`이 자동으로 막습니다.
 
-1. `main`에 커밋하지 않는다. 작업은 `ext/retrieval-heldout` 브랜치에서 한다. 원본 저장소(`upstream`)에는 push하지 않는다. *(deny 규칙)*
+1. `main`에 커밋하지 않는다. 작업은 `ext/retrieval-heldout` 브랜치에서 한다. 원본 저장소(`upstream`)에는 push하지 않는다. *(deny 규칙)* `main`에는 사용자가 GitHub에서 포크 안 PR을 "Create a merge commit"으로 머지할 때만 확장이 들어간다(squash·rebase 금지: 봉인 문서가 커밋 해시를 인용함). 팀 프로젝트의 원래 상태는 브랜치 `team-main`과 태그 `team-final`(`23b1a57`)이 기준점이다.
 2. held-out(`data/eval/qa_heldout_v2.jsonl`)과 사전 등록(`docs/ext/02_prereg.md`)은 봉인 커밋 뒤에 고치지 않는다. 고쳐야 하면 새 파일과 새 사전 등록을 만든다. *(hook: 커밋된 뒤에는 수정 차단)*
 3. held-out 평가는 사전 등록에 적은 조건마다 한 번만 한다. 봉인 전에는 새 질문으로 검색을 돌리지 않는다.
 4. 팀이 저장한 결과 파일(`docs/*.json`, `docs/evaluation.md`)과 기존 평가셋(`data/eval/qa_golden.jsonl`, `qa_heldout.jsonl`, `cases.json`, `heldout_cases.json`)은 덮어쓰지 않는다. 내 결과는 `docs/ext/`에 둔다. *(hook)*
