@@ -1,0 +1,28 @@
+# [확장 WP4] Neo4j 그래프 DB (조문 관계 + 벡터 인덱스)
+#
+#   docker compose -f docker-compose.neo4j.yml up -d neo4j
+#   브라우저: http://localhost:7474   Bolt: bolt://localhost:7687 (사용자 neo4j)
+#
+# 비밀번호는 저장소에 두지 않는다. 같은 폴더의 .env에 사용자가 직접 넣는다:
+#   NEO4J_PASSWORD=<8자 이상>
+# docker compose가 .env를 읽어 아래 ${NEO4J_PASSWORD}에 넣고, 파이썬 쪽은 app.config의 load_dotenv로 같은 값을 읽는다.
+# 비밀번호가 없으면 compose가 시작하지 않고 멈춘다(:? 구문).
+#
+# 포트는 127.0.0.1에만 연다. 데이터는 이름 있는 볼륨에 남는다.
+name: jomun-neo4j
+
+services:
+  neo4j:
+    image: neo4j:5.26-community           # LTS. 벡터 인덱스(CREATE VECTOR INDEX) 지원
+    ports:
+      - "127.0.0.1:7474:7474"             # HTTP (Neo4j Browser)
+      - "127.0.0.1:7687:7687"             # Bolt (드라이버)
+    environment:
+      NEO4J_AUTH: "neo4j/${NEO4J_PASSWORD:?.env에 NEO4J_PASSWORD를 넣어 주세요}"
+      NEO4J_server_memory_heap_max__size: "1G"
+    volumes:
+      - neo4j_data:/data
+    restart: unless-stopped
+
+volumes:
+  neo4j_data:
