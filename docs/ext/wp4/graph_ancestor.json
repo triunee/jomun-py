@@ -1,0 +1,1666 @@
+{
+  "rule": "ancestor",
+  "collection": "ai_basic_law_qa",
+  "fingerprint": {
+    "collection": "ai_basic_law_qa",
+    "points": 395,
+    "sha256": "ade3f1f435f761ef026946a1f9728e9494e2664e79d4150863a43590fa7daf1d"
+  },
+  "graph_counts": {
+    "nodes": {
+      "Chunk": 395,
+      "Provision": 152
+    },
+    "rels": {
+      "EXPLAINS": 10,
+      "IMPLEMENTS": 21,
+      "MAPS_ANCESTOR": 125,
+      "MAPS_LITERAL": 67,
+      "PART_OF": 78,
+      "REFERS": 57,
+      "SANCTION": 17
+    }
+  },
+  "relations": [
+    "IMPLEMENTS",
+    "SANCTION",
+    "REFERS",
+    "PART_OF"
+  ],
+  "k_max": 50,
+  "cases": [
+    {
+      "id": "hv2_01",
+      "type": "reference",
+      "question": "인공지능책임관협의회는 누가 무엇을 위해 운영할 수 있고, 협의회를 구성하는 인공지능책임관은 누가 맡나요?",
+      "gold_ids": [
+        "ARTICLE_10_4",
+        "DECREE_8_5"
+      ],
+      "B": [
+        "ARTICLE_10_4",
+        "DECREE_8_5",
+        "DECREE_12_3",
+        "DECREE_27_4",
+        "ARTICLE_22-3"
+      ],
+      "neighbors": [
+        "ARTICLE_34_1"
+      ],
+      "E": [
+        "ARTICLE_10_4",
+        "DECREE_8_5",
+        "DECREE_12_3",
+        "DECREE_27_4",
+        "ARTICLE_22-3",
+        "ARTICLE_34_1"
+      ],
+      "k": 6,
+      "B_at_k": [
+        "ARTICLE_10_4",
+        "DECREE_8_5",
+        "DECREE_12_3",
+        "DECREE_27_4",
+        "ARTICLE_22-3",
+        "ARTICLE_31_3_B"
+      ],
+      "B_matches_wp3": true
+    },
+    {
+      "id": "hv2_02",
+      "type": "reference",
+      "question": "원래 개발한 회사가 위험관리방안과 이용자 보호 방안 등을 이미 마련해 둔 고영향 인공지능을, 다른 사업자가 가져다 기능을 바꾸지 않고 서비스한다면 그 사업자도 이런 조치를 직접 다 해야 하나요?",
+      "gold_ids": [
+        "DECREE_27_3",
+        "ARTICLE_34_1"
+      ],
+      "B": [
+        "DECREE_27_1",
+        "DECREE_23_1",
+        "ARTICLE_34_1",
+        "ARTICLE_34_3",
+        "ARTICLE_30_3"
+      ],
+      "neighbors": [
+        "ARTICLE_17_3",
+        "ARTICLE_30_4",
+        "ARTICLE_31_1",
+        "ARTICLE_34_2",
+        "ARTICLE_36_1",
+        "ARTICLE_40_1",
+        "DECREE_27_2",
+        "DECREE_27_3",
+        "DECREE_27_4"
+      ],
+      "E": [
+        "DECREE_27_1",
+        "DECREE_23_1",
+        "ARTICLE_34_1",
+        "ARTICLE_34_3",
+        "ARTICLE_30_3",
+        "ARTICLE_17_3",
+        "ARTICLE_30_4",
+        "ARTICLE_31_1",
+        "ARTICLE_34_2",
+        "ARTICLE_36_1",
+        "ARTICLE_40_1",
+        "DECREE_27_2",
+        "DECREE_27_3",
+        "DECREE_27_4"
+      ],
+      "k": 14,
+      "B_at_k": [
+        "DECREE_27_1",
+        "DECREE_23_1",
+        "ARTICLE_34_1",
+        "ARTICLE_34_3",
+        "ARTICLE_30_3",
+        "DECREE_23_4",
+        "DECREE_23_3",
+        "ARTICLE_31_1",
+        "ARTICLE_35_1",
+        "DECREE_27_2",
+        "ARTICLE_2_7",
+        "DECREE_27_3",
+        "DECREE_27_5",
+        "DECREE_25_1"
+      ],
+      "B_matches_wp3": true
+    },
+    {
+      "id": "hv2_03",
+      "type": "reference",
+      "question": "실제와 구분하기 어려운 AI 영상이 예술 작품의 일부라면 고지나 표시를 어떻게 해야 하고, 그 방식은 어떤 기준을 고려해야 하나요?",
+      "gold_ids": [
+        "ARTICLE_31_3_B",
+        "DECREE_23_3"
+      ],
+      "B": [
+        "ARTICLE_31_3_A",
+        "DECREE_7_2",
+        "DECREE_23_2",
+        "DECREE_17_1",
+        "DECREE_24_1"
+      ],
+      "neighbors": [
+        "ARTICLE_31_2",
+        "ARTICLE_31_3_B",
+        "ARTICLE_31_4",
+        "ARTICLE_32_1",
+        "ARTICLE_40_1",
+        "DECREE_23_3",
+        "DECREE_23_4"
+      ],
+      "E": [
+        "ARTICLE_31_3_A",
+        "DECREE_7_2",
+        "DECREE_23_2",
+        "DECREE_17_1",
+        "DECREE_24_1",
+        "ARTICLE_31_2",
+        "ARTICLE_31_3_B",
+        "ARTICLE_31_4",
+        "ARTICLE_32_1",
+        "ARTICLE_40_1",
+        "DECREE_23_3",
+        "DECREE_23_4"
+      ],
+      "k": 12,
+      "B_at_k": [
+        "ARTICLE_31_3_A",
+        "DECREE_7_2",
+        "DECREE_23_2",
+        "DECREE_17_1",
+        "DECREE_24_1",
+        "DECREE_12_2",
+        "ARTICLE_2_11",
+        "DECREE_15-2_2",
+        "DECREE_27_2",
+        "DECREE_25_5",
+        "DECREE_3_2",
+        "DECREE_20_4"
+      ],
+      "B_matches_wp3": true
+    },
+    {
+      "id": "hv2_04",
+      "type": "reference",
+      "question": "다른 법령에 따라 이미 비슷한 안전 조치를 했다면 고영향 인공지능 사업자 책무를 이행한 것으로 보나요? 그렇게 인정되는 경우는 어디에 정해져 있나요?",
+      "gold_ids": [
+        "ARTICLE_34_3",
+        "DECREE_27_5"
+      ],
+      "B": [
+        "ARTICLE_34_3",
+        "DECREE_27_5",
+        "ARTICLE_34_1",
+        "DECREE_27_3",
+        "DECREE_25_2"
+      ],
+      "neighbors": [
+        "ARTICLE_17_3",
+        "ARTICLE_2_4",
+        "ARTICLE_33_1_A",
+        "ARTICLE_33_2",
+        "ARTICLE_34_2",
+        "ARTICLE_36_1",
+        "ARTICLE_40_1",
+        "DECREE_27_1",
+        "DECREE_27_2",
+        "DECREE_27_4"
+      ],
+      "E": [
+        "ARTICLE_34_3",
+        "DECREE_27_5",
+        "ARTICLE_34_1",
+        "DECREE_27_3",
+        "DECREE_25_2",
+        "ARTICLE_17_3",
+        "ARTICLE_2_4",
+        "ARTICLE_33_1_A",
+        "ARTICLE_33_2",
+        "ARTICLE_34_2",
+        "ARTICLE_36_1",
+        "ARTICLE_40_1",
+        "DECREE_27_1",
+        "DECREE_27_2",
+        "DECREE_27_4"
+      ],
+      "k": 15,
+      "B_at_k": [
+        "ARTICLE_34_3",
+        "DECREE_27_5",
+        "ARTICLE_34_1",
+        "DECREE_27_3",
+        "DECREE_25_2",
+        "ARTICLE_26_3",
+        "DECREE_27_2",
+        "DECREE_27_4",
+        "ARTICLE_30_3",
+        "DECREE_25_1",
+        "DECREE_25_4",
+        "DECREE_23_1",
+        "ARTICLE_36_1",
+        "DECREE_33",
+        "DECREE_27_1"
+      ],
+      "B_matches_wp3": true
+    },
+    {
+      "id": "hv2_05",
+      "type": "reference",
+      "question": "인공지능안전연구소가 수행하는 사업을 법률에 적힌 것과 시행령에서 추가로 정한 것 모두 알려 주세요.",
+      "gold_ids": [
+        "ARTICLE_12_2",
+        "DECREE_10_1"
+      ],
+      "B": [
+        "DECREE_16-2_1",
+        "DECREE_16_1",
+        "ARTICLE_8_1_12",
+        "ARTICLE_22-2_10",
+        "DECREE_9_1"
+      ],
+      "neighbors": [],
+      "E": [
+        "DECREE_16-2_1",
+        "DECREE_16_1",
+        "ARTICLE_8_1_12",
+        "ARTICLE_22-2_10",
+        "DECREE_9_1"
+      ],
+      "k": 5,
+      "B_at_k": [
+        "DECREE_16-2_1",
+        "DECREE_16_1",
+        "ARTICLE_8_1_12",
+        "ARTICLE_22-2_10",
+        "DECREE_9_1"
+      ],
+      "B_matches_wp3": true
+    },
+    {
+      "id": "hv2_06",
+      "type": "reference",
+      "question": "인공지능 기본계획은 몇 년마다 세우고, 위원회 심의 없이 바꿀 수 있는 경미한 변경은 어떤 경우인가요?",
+      "gold_ids": [
+        "ARTICLE_6_1",
+        "DECREE_3_1"
+      ],
+      "B": [
+        "ARTICLE_6_1",
+        "ARTICLE_9_1",
+        "ARTICLE_34_1",
+        "DECREE_3_1",
+        "ARTICLE_8_1"
+      ],
+      "neighbors": [
+        "ARTICLE_17_3",
+        "ARTICLE_34_2",
+        "ARTICLE_34_3",
+        "ARTICLE_36_1",
+        "ARTICLE_40_1",
+        "DECREE_27_1",
+        "DECREE_27_2",
+        "DECREE_27_3",
+        "DECREE_27_4"
+      ],
+      "E": [
+        "ARTICLE_6_1",
+        "ARTICLE_9_1",
+        "ARTICLE_34_1",
+        "DECREE_3_1",
+        "ARTICLE_8_1",
+        "ARTICLE_17_3",
+        "ARTICLE_34_2",
+        "ARTICLE_34_3",
+        "ARTICLE_36_1",
+        "ARTICLE_40_1",
+        "DECREE_27_1",
+        "DECREE_27_2",
+        "DECREE_27_3",
+        "DECREE_27_4"
+      ],
+      "k": 14,
+      "B_at_k": [
+        "ARTICLE_6_1",
+        "ARTICLE_9_1",
+        "ARTICLE_34_1",
+        "DECREE_3_1",
+        "ARTICLE_8_1",
+        "ARTICLE_7_1",
+        "ARTICLE_8_1_12",
+        "ARTICLE_9_2",
+        "ARTICLE_33_2",
+        "DECREE_4_5",
+        "ARTICLE_7_9",
+        "ARTICLE_28_3",
+        "DECREE_25_2",
+        "ARTICLE_8_1_1"
+      ],
+      "B_matches_wp3": true
+    },
+    {
+      "id": "hv2_07",
+      "type": "reference",
+      "question": "고영향 인공지능 해당 여부 확인에 자문하는 전문위원회는 어떤 근거로 설치되고, 소위원회는 몇 명으로 구성하나요?",
+      "gold_ids": [
+        "DECREE_26_4",
+        "ARTICLE_33_2"
+      ],
+      "B": [
+        "DECREE_25_1",
+        "DECREE_25_4",
+        "ARTICLE_33_2",
+        "DECREE_25_2",
+        "ARTICLE_33_1_B"
+      ],
+      "neighbors": [
+        "ARTICLE_2_4",
+        "ARTICLE_33_1_A",
+        "ARTICLE_33_4"
+      ],
+      "E": [
+        "DECREE_25_1",
+        "DECREE_25_4",
+        "ARTICLE_33_2",
+        "DECREE_25_2",
+        "ARTICLE_33_1_B",
+        "ARTICLE_2_4",
+        "ARTICLE_33_1_A",
+        "ARTICLE_33_4"
+      ],
+      "k": 8,
+      "B_at_k": [
+        "DECREE_25_1",
+        "DECREE_25_4",
+        "ARTICLE_33_2",
+        "DECREE_25_2",
+        "ARTICLE_33_1_B",
+        "ARTICLE_36_1",
+        "DECREE_26_4",
+        "DECREE_25_5"
+      ],
+      "B_matches_wp3": true
+    },
+    {
+      "id": "hv2_08",
+      "type": "reference",
+      "question": "국가인공지능전략위원회 위원이 직무상 알게 된 비밀을 누설하면 어떤 처벌을 받나요?",
+      "gold_ids": [
+        "ARTICLE_42",
+        "ARTICLE_7_9"
+      ],
+      "B": [
+        "ARTICLE_7_9",
+        "ARTICLE_42",
+        "ARTICLE_7_8",
+        "DECREE_4_5",
+        "ARTICLE_7_2"
+      ],
+      "neighbors": [],
+      "E": [
+        "ARTICLE_7_9",
+        "ARTICLE_42",
+        "ARTICLE_7_8",
+        "DECREE_4_5",
+        "ARTICLE_7_2"
+      ],
+      "k": 5,
+      "B_at_k": [
+        "ARTICLE_7_9",
+        "ARTICLE_42",
+        "ARTICLE_7_8",
+        "DECREE_4_5",
+        "ARTICLE_7_2"
+      ],
+      "B_matches_wp3": true
+    },
+    {
+      "id": "hv2_09",
+      "type": "reference",
+      "question": "학습 연산량이 매우 큰 인공지능시스템의 안전성을 확보하기 위해 사업자가 이행해야 하는 조치는 무엇이고, 그 대상이 되는 시스템의 기준은 무엇인가요?",
+      "gold_ids": [
+        "DECREE_24_1",
+        "ARTICLE_32_1"
+      ],
+      "B": [
+        "ARTICLE_2_2",
+        "ARTICLE_32_1",
+        "DECREE_24_1",
+        "DECREE_25_1",
+        "DECREE_27_3"
+      ],
+      "neighbors": [
+        "ARTICLE_32_2",
+        "ARTICLE_32_3",
+        "ARTICLE_33_1_A",
+        "ARTICLE_33_1_B",
+        "ARTICLE_34_1",
+        "ARTICLE_34_3",
+        "ARTICLE_40_1"
+      ],
+      "E": [
+        "ARTICLE_2_2",
+        "ARTICLE_32_1",
+        "DECREE_24_1",
+        "DECREE_25_1",
+        "DECREE_27_3",
+        "ARTICLE_32_2",
+        "ARTICLE_32_3",
+        "ARTICLE_33_1_A",
+        "ARTICLE_33_1_B",
+        "ARTICLE_34_1",
+        "ARTICLE_34_3",
+        "ARTICLE_40_1"
+      ],
+      "k": 12,
+      "B_at_k": [
+        "ARTICLE_2_2",
+        "ARTICLE_32_1",
+        "DECREE_24_1",
+        "DECREE_25_1",
+        "DECREE_27_3",
+        "ARTICLE_30_1",
+        "ARTICLE_12_2",
+        "DECREE_13_4",
+        "ARTICLE_34_1",
+        "DECREE_13_1",
+        "DECREE_12_2",
+        "DECREE_13_3"
+      ],
+      "B_matches_wp3": true
+    },
+    {
+      "id": "hv2_10",
+      "type": "reference",
+      "question": "인공지능정책센터의 지정에 필요한 사항은 어디에서 정하고, 실제로 어떤 기관이 지정될 수 있나요?",
+      "gold_ids": [
+        "ARTICLE_11_3",
+        "DECREE_9_1"
+      ],
+      "B": [
+        "ARTICLE_11_3",
+        "ARTICLE_23_6",
+        "DECREE_28_3",
+        "DECREE_26_6",
+        "DECREE_16-3_3"
+      ],
+      "neighbors": [],
+      "E": [
+        "ARTICLE_11_3",
+        "ARTICLE_23_6",
+        "DECREE_28_3",
+        "DECREE_26_6",
+        "DECREE_16-3_3"
+      ],
+      "k": 5,
+      "B_at_k": [
+        "ARTICLE_11_3",
+        "ARTICLE_23_6",
+        "DECREE_28_3",
+        "DECREE_26_6",
+        "DECREE_16-3_3"
+      ],
+      "B_matches_wp3": true
+    },
+    {
+      "id": "hv2_11",
+      "type": "reference",
+      "question": "고영향 인공지능 영향평가는 반드시 해야 하는 의무인가요, 노력 사항인가요? 그리고 영향평가에는 어떤 내용이 포함되어야 하나요?",
+      "gold_ids": [
+        "DECREE_28_1",
+        "ARTICLE_35_1"
+      ],
+      "B": [
+        "ARTICLE_35_1",
+        "DECREE_28_1",
+        "DECREE_25_2",
+        "DECREE_25_1",
+        "DECREE_27_1"
+      ],
+      "neighbors": [
+        "ARTICLE_17_3",
+        "ARTICLE_2_4",
+        "ARTICLE_33_1_A",
+        "ARTICLE_33_1_B",
+        "ARTICLE_33_2",
+        "ARTICLE_34_1",
+        "ARTICLE_35_2",
+        "ARTICLE_35_3"
+      ],
+      "E": [
+        "ARTICLE_35_1",
+        "DECREE_28_1",
+        "DECREE_25_2",
+        "DECREE_25_1",
+        "DECREE_27_1",
+        "ARTICLE_17_3",
+        "ARTICLE_2_4",
+        "ARTICLE_33_1_A",
+        "ARTICLE_33_1_B",
+        "ARTICLE_33_2",
+        "ARTICLE_34_1",
+        "ARTICLE_35_2",
+        "ARTICLE_35_3"
+      ],
+      "k": 13,
+      "B_at_k": [
+        "ARTICLE_35_1",
+        "DECREE_28_1",
+        "DECREE_25_2",
+        "DECREE_25_1",
+        "DECREE_27_1",
+        "ARTICLE_30_3",
+        "DECREE_27_4",
+        "DECREE_25_5",
+        "DECREE_23_1",
+        "DECREE_13_4",
+        "ARTICLE_34_1",
+        "ARTICLE_33_1_B",
+        "ARTICLE_33_1_A"
+      ],
+      "B_matches_wp3": true
+    },
+    {
+      "id": "hv2_12",
+      "type": "reference",
+      "question": "과학기술정보통신부장관은 어떤 경우에 인공지능 연구기관을 직접 설립할 수 있고, 설립 사무는 누가 처리하나요?",
+      "gold_ids": [
+        "DECREE_16-4_1",
+        "ARTICLE_22-3"
+      ],
+      "B": [
+        "ARTICLE_22-2_11",
+        "DECREE_16-3_2",
+        "ARTICLE_22-3",
+        "DECREE_16-4_1",
+        "ARTICLE_22-2_10"
+      ],
+      "neighbors": [],
+      "E": [
+        "ARTICLE_22-2_11",
+        "DECREE_16-3_2",
+        "ARTICLE_22-3",
+        "DECREE_16-4_1",
+        "ARTICLE_22-2_10"
+      ],
+      "k": 5,
+      "B_at_k": [
+        "ARTICLE_22-2_11",
+        "DECREE_16-3_2",
+        "ARTICLE_22-3",
+        "DECREE_16-4_1",
+        "ARTICLE_22-2_10"
+      ],
+      "B_matches_wp3": true
+    },
+    {
+      "id": "hv2_13",
+      "type": "term",
+      "question": "인공지능집적단지 전담기관으로 지정되기 위한 요건 중 위치에 관한 요건은 무엇인가요?",
+      "gold_ids": [
+        "DECREE_18_1_3"
+      ],
+      "B": [
+        "DECREE_18_1",
+        "DECREE_17_2",
+        "DECREE_18_1_2",
+        "DECREE_18_1_4",
+        "DECREE_18_1_5"
+      ],
+      "neighbors": [],
+      "E": [
+        "DECREE_18_1",
+        "DECREE_17_2",
+        "DECREE_18_1_2",
+        "DECREE_18_1_4",
+        "DECREE_18_1_5"
+      ],
+      "k": 5,
+      "B_at_k": [
+        "DECREE_18_1",
+        "DECREE_17_2",
+        "DECREE_18_1_2",
+        "DECREE_18_1_4",
+        "DECREE_18_1_5"
+      ],
+      "B_matches_wp3": true
+    },
+    {
+      "id": "hv2_14",
+      "type": "paraphrase",
+      "question": "정부와 지자체는 AI 회사들의 자유로운 아이디어를 존중하고 AI를 안심하고 쓸 수 있는 여건을 만들어야 하나요?",
+      "gold_ids": [
+        "ARTICLE_3_3"
+      ],
+      "B": [
+        "ARTICLE_3_3",
+        "ARTICLE_22-2_6",
+        "ARTICLE_2_11",
+        "ARTICLE_3_2",
+        "ARTICLE_24_2"
+      ],
+      "neighbors": [],
+      "E": [
+        "ARTICLE_3_3",
+        "ARTICLE_22-2_6",
+        "ARTICLE_2_11",
+        "ARTICLE_3_2",
+        "ARTICLE_24_2"
+      ],
+      "k": 5,
+      "B_at_k": [
+        "ARTICLE_3_3",
+        "ARTICLE_22-2_6",
+        "ARTICLE_2_11",
+        "ARTICLE_3_2",
+        "ARTICLE_24_2"
+      ],
+      "B_matches_wp3": true
+    },
+    {
+      "id": "hv2_15",
+      "type": "term",
+      "question": "국가인공지능전략위원회의 심의·의결 사항에 고영향 인공지능 규율에 관한 사항이 포함되나요?",
+      "gold_ids": [
+        "ARTICLE_8_1_10"
+      ],
+      "B": [
+        "ARTICLE_8_1_10",
+        "ARTICLE_7_1",
+        "ARTICLE_34_1",
+        "ARTICLE_6_1",
+        "DECREE_28_1"
+      ],
+      "neighbors": [
+        "ARTICLE_17_3",
+        "ARTICLE_34_2",
+        "ARTICLE_34_3",
+        "ARTICLE_35_1",
+        "ARTICLE_36_1",
+        "ARTICLE_40_1",
+        "DECREE_27_1",
+        "DECREE_27_2",
+        "DECREE_27_3",
+        "DECREE_27_4"
+      ],
+      "E": [
+        "ARTICLE_8_1_10",
+        "ARTICLE_7_1",
+        "ARTICLE_34_1",
+        "ARTICLE_6_1",
+        "DECREE_28_1",
+        "ARTICLE_17_3",
+        "ARTICLE_34_2",
+        "ARTICLE_34_3",
+        "ARTICLE_35_1",
+        "ARTICLE_36_1",
+        "ARTICLE_40_1",
+        "DECREE_27_1",
+        "DECREE_27_2",
+        "DECREE_27_3",
+        "DECREE_27_4"
+      ],
+      "k": 15,
+      "B_at_k": [
+        "ARTICLE_8_1_10",
+        "ARTICLE_7_1",
+        "ARTICLE_34_1",
+        "ARTICLE_6_1",
+        "DECREE_28_1",
+        "ARTICLE_33_3",
+        "ARTICLE_8_1_11",
+        "ARTICLE_8_1",
+        "DECREE_20_3",
+        "ARTICLE_22-2_4",
+        "DECREE_27_1",
+        "ARTICLE_9_2",
+        "ARTICLE_9_1",
+        "DECREE_10_2",
+        "ARTICLE_6_3"
+      ],
+      "B_matches_wp3": true
+    },
+    {
+      "id": "hv2_16",
+      "type": "paraphrase",
+      "question": "국제결혼 가정의 가족도 AI 서비스를 쓰기 어려운 취약 계층으로 인정되나요?",
+      "gold_ids": [
+        "DECREE_1-2_4"
+      ],
+      "B": [
+        "ARTICLE_17-2_1",
+        "DECREE_15-2_1",
+        "ARTICLE_35_1",
+        "DECREE_1-2_4",
+        "DECREE_1-2_8"
+      ],
+      "neighbors": [
+        "ARTICLE_17_3",
+        "ARTICLE_35_2",
+        "ARTICLE_35_3",
+        "DECREE_28_1"
+      ],
+      "E": [
+        "ARTICLE_17-2_1",
+        "DECREE_15-2_1",
+        "ARTICLE_35_1",
+        "DECREE_1-2_4",
+        "DECREE_1-2_8",
+        "ARTICLE_17_3",
+        "ARTICLE_35_2",
+        "ARTICLE_35_3",
+        "DECREE_28_1"
+      ],
+      "k": 9,
+      "B_at_k": [
+        "ARTICLE_17-2_1",
+        "DECREE_15-2_1",
+        "ARTICLE_35_1",
+        "DECREE_1-2_4",
+        "DECREE_1-2_8",
+        "ARTICLE_3_5",
+        "DECREE_1-2",
+        "ARTICLE_35_2",
+        "DECREE_1-2_7"
+      ],
+      "B_matches_wp3": true
+    },
+    {
+      "id": "hv2_17",
+      "type": "term",
+      "question": "인공지능연구소의 설립 절차, 운영, 지원 등에 필요한 사항은 어디에서 정하나요?",
+      "gold_ids": [
+        "ARTICLE_22-2_12"
+      ],
+      "B": [
+        "ARTICLE_22-2_12",
+        "DECREE_16-3_3",
+        "ARTICLE_22-2_6",
+        "DECREE_16-3_2",
+        "ARTICLE_22-2_7"
+      ],
+      "neighbors": [],
+      "E": [
+        "ARTICLE_22-2_12",
+        "DECREE_16-3_3",
+        "ARTICLE_22-2_6",
+        "DECREE_16-3_2",
+        "ARTICLE_22-2_7"
+      ],
+      "k": 5,
+      "B_at_k": [
+        "ARTICLE_22-2_12",
+        "DECREE_16-3_3",
+        "ARTICLE_22-2_6",
+        "DECREE_16-3_2",
+        "ARTICLE_22-2_7"
+      ],
+      "B_matches_wp3": true
+    },
+    {
+      "id": "hv2_18",
+      "type": "number",
+      "question": "인공지능기본법 시행령 제15조제5항은 무엇을 정하고 있나요?",
+      "gold_ids": [
+        "DECREE_15_5"
+      ],
+      "B": [
+        "ARTICLE_15_2",
+        "ARTICLE_15_6",
+        "DECREE_15_1",
+        "DECREE_15_4",
+        "DECREE_15_5"
+      ],
+      "neighbors": [],
+      "E": [
+        "ARTICLE_15_2",
+        "ARTICLE_15_6",
+        "DECREE_15_1",
+        "DECREE_15_4",
+        "DECREE_15_5"
+      ],
+      "k": 5,
+      "B_at_k": [
+        "ARTICLE_15_2",
+        "ARTICLE_15_6",
+        "DECREE_15_1",
+        "DECREE_15_4",
+        "DECREE_15_5"
+      ],
+      "B_matches_wp3": true
+    },
+    {
+      "id": "hv2_19",
+      "type": "paraphrase",
+      "question": "AI 제품이나 서비스를 받아서 쓰는 사람을 법에서는 뭐라고 부르나요?",
+      "gold_ids": [
+        "ARTICLE_2_8"
+      ],
+      "B": [
+        "ARTICLE_35_2",
+        "DECREE_15_4",
+        "ARTICLE_16_3_A",
+        "ARTICLE_2_8",
+        "ARTICLE_31_1"
+      ],
+      "neighbors": [
+        "ARTICLE_16_3_B",
+        "ARTICLE_2_5",
+        "ARTICLE_31_4",
+        "ARTICLE_35_1",
+        "ARTICLE_43_1",
+        "DECREE_23_1",
+        "DECREE_23_4"
+      ],
+      "E": [
+        "ARTICLE_35_2",
+        "DECREE_15_4",
+        "ARTICLE_16_3_A",
+        "ARTICLE_2_8",
+        "ARTICLE_31_1",
+        "ARTICLE_16_3_B",
+        "ARTICLE_2_5",
+        "ARTICLE_31_4",
+        "ARTICLE_35_1",
+        "ARTICLE_43_1",
+        "DECREE_23_1",
+        "DECREE_23_4"
+      ],
+      "k": 12,
+      "B_at_k": [
+        "ARTICLE_35_2",
+        "DECREE_15_4",
+        "ARTICLE_16_3_A",
+        "ARTICLE_2_8",
+        "ARTICLE_31_1",
+        "DECREE_1-2",
+        "ARTICLE_31_2",
+        "ARTICLE_17-2_1",
+        "ARTICLE_35_1",
+        "DECREE_15-2_1",
+        "ARTICLE_33_1_A",
+        "ARTICLE_30_4"
+      ],
+      "B_matches_wp3": true
+    },
+    {
+      "id": "hv2_20",
+      "type": "paraphrase",
+      "question": "대통령 직속 AI 위원회에 민간 전문가로 참여한 위원이 뇌물을 받으면 공무원처럼 처벌받나요?",
+      "gold_ids": [
+        "ARTICLE_41_1"
+      ],
+      "B": [
+        "ARTICLE_7_8",
+        "ARTICLE_28_1",
+        "ARTICLE_43_2",
+        "ARTICLE_9_2",
+        "DECREE_5_4"
+      ],
+      "neighbors": [],
+      "E": [
+        "ARTICLE_7_8",
+        "ARTICLE_28_1",
+        "ARTICLE_43_2",
+        "ARTICLE_9_2",
+        "DECREE_5_4"
+      ],
+      "k": 5,
+      "B_at_k": [
+        "ARTICLE_7_8",
+        "ARTICLE_28_1",
+        "ARTICLE_43_2",
+        "ARTICLE_9_2",
+        "DECREE_5_4"
+      ],
+      "B_matches_wp3": true
+    },
+    {
+      "id": "hv2_21",
+      "type": "paraphrase",
+      "question": "정부가 AI 산업 현황 통계를 만들 때 어떤 방식으로 조사하나요? 이메일이나 온라인으로도 하나요?",
+      "gold_ids": [
+        "DECREE_30_2"
+      ],
+      "B": [
+        "DECREE_30_1",
+        "DECREE_30_2",
+        "ARTICLE_26_3",
+        "ARTICLE_19_1",
+        "ARTICLE_31_3_B"
+      ],
+      "neighbors": [
+        "ARTICLE_31_3_A"
+      ],
+      "E": [
+        "DECREE_30_1",
+        "DECREE_30_2",
+        "ARTICLE_26_3",
+        "ARTICLE_19_1",
+        "ARTICLE_31_3_B",
+        "ARTICLE_31_3_A"
+      ],
+      "k": 6,
+      "B_at_k": [
+        "DECREE_30_1",
+        "DECREE_30_2",
+        "ARTICLE_26_3",
+        "ARTICLE_19_1",
+        "ARTICLE_31_3_B",
+        "DECREE_2_2_BA"
+      ],
+      "B_matches_wp3": true
+    },
+    {
+      "id": "hv2_22",
+      "type": "term",
+      "question": "인공지능집적단지를 지정할 때 고려해야 하는 사항은 무엇인가요?",
+      "gold_ids": [
+        "DECREE_17_1"
+      ],
+      "B": [
+        "DECREE_17_1",
+        "DECREE_18_1",
+        "ARTICLE_23_3",
+        "ARTICLE_23_4",
+        "DECREE_12_2"
+      ],
+      "neighbors": [],
+      "E": [
+        "DECREE_17_1",
+        "DECREE_18_1",
+        "ARTICLE_23_3",
+        "ARTICLE_23_4",
+        "DECREE_12_2"
+      ],
+      "k": 5,
+      "B_at_k": [
+        "DECREE_17_1",
+        "DECREE_18_1",
+        "ARTICLE_23_3",
+        "ARTICLE_23_4",
+        "DECREE_12_2"
+      ],
+      "B_matches_wp3": true
+    },
+    {
+      "id": "hv2_23",
+      "type": "number",
+      "question": "인공지능기본법 제37조제3항의 내용은 무엇인가요?",
+      "gold_ids": [
+        "ARTICLE_37_3"
+      ],
+      "B": [
+        "ARTICLE_2_1",
+        "ARTICLE_37_4",
+        "ARTICLE_37_3",
+        "ARTICLE_37_1",
+        "ARTICLE_37_2"
+      ],
+      "neighbors": [],
+      "E": [
+        "ARTICLE_2_1",
+        "ARTICLE_37_4",
+        "ARTICLE_37_3",
+        "ARTICLE_37_1",
+        "ARTICLE_37_2"
+      ],
+      "k": 5,
+      "B_at_k": [
+        "ARTICLE_2_1",
+        "ARTICLE_37_4",
+        "ARTICLE_37_3",
+        "ARTICLE_37_1",
+        "ARTICLE_37_2"
+      ],
+      "B_matches_wp3": true
+    },
+    {
+      "id": "hv2_24",
+      "type": "number",
+      "question": "인공지능기본법 제25조제1항은 무엇을 규정하나요?",
+      "gold_ids": [
+        "ARTICLE_25_1"
+      ],
+      "B": [
+        "DECREE_25_2",
+        "DECREE_25_6",
+        "ARTICLE_25_1",
+        "ARTICLE_25_2",
+        "ARTICLE_2_1"
+      ],
+      "neighbors": [
+        "ARTICLE_2_4",
+        "ARTICLE_33_1_A",
+        "ARTICLE_33_2"
+      ],
+      "E": [
+        "DECREE_25_2",
+        "DECREE_25_6",
+        "ARTICLE_25_1",
+        "ARTICLE_25_2",
+        "ARTICLE_2_1",
+        "ARTICLE_2_4",
+        "ARTICLE_33_1_A",
+        "ARTICLE_33_2"
+      ],
+      "k": 8,
+      "B_at_k": [
+        "DECREE_25_2",
+        "DECREE_25_6",
+        "ARTICLE_25_1",
+        "ARTICLE_25_2",
+        "ARTICLE_2_1",
+        "DECREE_28_3",
+        "ARTICLE_1",
+        "DECREE_5_5"
+      ],
+      "B_matches_wp3": true
+    },
+    {
+      "id": "hv2_25",
+      "type": "number",
+      "question": "인공지능기본법 시행령 제8조제1항은 무엇을 정하나요?",
+      "gold_ids": [
+        "DECREE_8_1"
+      ],
+      "B": [
+        "DECREE_8_7",
+        "DECREE_8_6",
+        "DECREE_8_8",
+        "ARTICLE_8_1_6",
+        "ARTICLE_8_2"
+      ],
+      "neighbors": [],
+      "E": [
+        "DECREE_8_7",
+        "DECREE_8_6",
+        "DECREE_8_8",
+        "ARTICLE_8_1_6",
+        "ARTICLE_8_2"
+      ],
+      "k": 5,
+      "B_at_k": [
+        "DECREE_8_7",
+        "DECREE_8_6",
+        "DECREE_8_8",
+        "ARTICLE_8_1_6",
+        "ARTICLE_8_2"
+      ],
+      "B_matches_wp3": true
+    },
+    {
+      "id": "hv2_26",
+      "type": "term",
+      "question": "한국인공지능진흥협회 설립인가를 신청할 때 첨부해야 하는 서류는 무엇인가요?",
+      "gold_ids": [
+        "DECREE_20_2"
+      ],
+      "B": [
+        "DECREE_20_1",
+        "ARTICLE_26_1",
+        "DECREE_20_4",
+        "ARTICLE_26_3",
+        "DECREE_20_2"
+      ],
+      "neighbors": [],
+      "E": [
+        "DECREE_20_1",
+        "ARTICLE_26_1",
+        "DECREE_20_4",
+        "ARTICLE_26_3",
+        "DECREE_20_2"
+      ],
+      "k": 5,
+      "B_at_k": [
+        "DECREE_20_1",
+        "ARTICLE_26_1",
+        "DECREE_20_4",
+        "ARTICLE_26_3",
+        "DECREE_20_2"
+      ],
+      "B_matches_wp3": true
+    },
+    {
+      "id": "hv2_27",
+      "type": "number",
+      "question": "인공지능기본법 시행령 제22조제2항 각 호에 적힌 정보는 무엇인가요?",
+      "gold_ids": [
+        "DECREE_22_2"
+      ],
+      "B": [
+        "DECREE_22_3",
+        "ARTICLE_22_3",
+        "DECREE_22_1",
+        "ARTICLE_22-2_9",
+        "DECREE_2"
+      ],
+      "neighbors": [
+        "ARTICLE_4_2"
+      ],
+      "E": [
+        "DECREE_22_3",
+        "ARTICLE_22_3",
+        "DECREE_22_1",
+        "ARTICLE_22-2_9",
+        "DECREE_2",
+        "ARTICLE_4_2"
+      ],
+      "k": 6,
+      "B_at_k": [
+        "ARTICLE_2_1",
+        "DECREE_22_3",
+        "ARTICLE_22_3",
+        "DECREE_22_1",
+        "ARTICLE_22-2_9",
+        "DECREE_22_2"
+      ],
+      "B_matches_wp3": true
+    },
+    {
+      "id": "hv2_28",
+      "type": "term",
+      "question": "국가인공지능전략위원회 위원에게는 직무상 비밀에 관해 어떤 의무가 있나요?",
+      "gold_ids": [
+        "ARTICLE_7_9"
+      ],
+      "B": [
+        "ARTICLE_7_9",
+        "ARTICLE_7_5",
+        "ARTICLE_7_6",
+        "ARTICLE_7_12",
+        "ARTICLE_7_10"
+      ],
+      "neighbors": [],
+      "E": [
+        "ARTICLE_7_9",
+        "ARTICLE_7_5",
+        "ARTICLE_7_6",
+        "ARTICLE_7_12",
+        "ARTICLE_7_10"
+      ],
+      "k": 5,
+      "B_at_k": [
+        "ARTICLE_7_9",
+        "ARTICLE_7_5",
+        "ARTICLE_7_6",
+        "ARTICLE_7_12",
+        "ARTICLE_7_10"
+      ],
+      "B_matches_wp3": true
+    },
+    {
+      "id": "hv2_29",
+      "type": "term",
+      "question": "실증기반등의 개방을 위해 중앙행정기관의 장이 제출을 요청할 수 있는 자료는 무엇인가요?",
+      "gold_ids": [
+        "DECREE_19_2"
+      ],
+      "B": [
+        "DECREE_19_2",
+        "DECREE_13_2",
+        "ARTICLE_38_2",
+        "ARTICLE_6_4",
+        "DECREE_25_6"
+      ],
+      "neighbors": [],
+      "E": [
+        "DECREE_19_2",
+        "DECREE_13_2",
+        "ARTICLE_38_2",
+        "ARTICLE_6_4",
+        "DECREE_25_6"
+      ],
+      "k": 5,
+      "B_at_k": [
+        "DECREE_19_2",
+        "DECREE_13_2",
+        "ARTICLE_38_2",
+        "ARTICLE_6_4",
+        "DECREE_25_6"
+      ],
+      "B_matches_wp3": true
+    },
+    {
+      "id": "hv2_30",
+      "type": "paraphrase",
+      "question": "AI 위원회가 정부 기관에 제도를 고치라고 권고하면, 그 기관은 언제까지 대책을 세워 알려야 하나요?",
+      "gold_ids": [
+        "DECREE_7_1"
+      ],
+      "B": [
+        "ARTICLE_20_1",
+        "ARTICLE_8_3",
+        "ARTICLE_20_2",
+        "DECREE_25_3",
+        "DECREE_18_2"
+      ],
+      "neighbors": [],
+      "E": [
+        "ARTICLE_20_1",
+        "ARTICLE_8_3",
+        "ARTICLE_20_2",
+        "DECREE_25_3",
+        "DECREE_18_2"
+      ],
+      "k": 5,
+      "B_at_k": [
+        "ARTICLE_20_1",
+        "ARTICLE_8_3",
+        "ARTICLE_20_2",
+        "DECREE_25_3",
+        "DECREE_18_2"
+      ],
+      "B_matches_wp3": true
+    },
+    {
+      "id": "hv2_31",
+      "type": "term",
+      "question": "중앙행정기관의 장이 인공지능산업 분야 창업을 활성화하기 위해 벤처투자모태조합을 활용한 지원을 할 수 있나요?",
+      "gold_ids": [
+        "ARTICLE_18_3"
+      ],
+      "B": [
+        "ARTICLE_18_3",
+        "DECREE_15-3",
+        "ARTICLE_18_1",
+        "ARTICLE_18_2",
+        "DECREE_15-2_2"
+      ],
+      "neighbors": [],
+      "E": [
+        "ARTICLE_18_3",
+        "DECREE_15-3",
+        "ARTICLE_18_1",
+        "ARTICLE_18_2",
+        "DECREE_15-2_2"
+      ],
+      "k": 5,
+      "B_at_k": [
+        "ARTICLE_18_3",
+        "DECREE_15-3",
+        "ARTICLE_18_1",
+        "ARTICLE_18_2",
+        "DECREE_15-2_2"
+      ],
+      "B_matches_wp3": true
+    },
+    {
+      "id": "hv2_32",
+      "type": "paraphrase",
+      "question": "AI 기업을 한곳에 모으는 단지를 지정하거나 취소하는 세부 사항은 어디에서 정하나요?",
+      "gold_ids": [
+        "ARTICLE_23_6"
+      ],
+      "B": [
+        "DECREE_12_4",
+        "DECREE_16-2_3",
+        "DECREE_14_3",
+        "ARTICLE_23_3",
+        "ARTICLE_23_6"
+      ],
+      "neighbors": [],
+      "E": [
+        "DECREE_12_4",
+        "DECREE_16-2_3",
+        "DECREE_14_3",
+        "ARTICLE_23_3",
+        "ARTICLE_23_6"
+      ],
+      "k": 5,
+      "B_at_k": [
+        "DECREE_12_4",
+        "DECREE_16-2_3",
+        "DECREE_14_3",
+        "ARTICLE_23_3",
+        "ARTICLE_23_6"
+      ],
+      "B_matches_wp3": true
+    },
+    {
+      "id": "hv2_33",
+      "type": "number",
+      "question": "인공지능기본법 제38조제1항은 어떤 내용인가요?",
+      "gold_ids": [
+        "ARTICLE_38_1"
+      ],
+      "B": [
+        "ARTICLE_38_3",
+        "ARTICLE_38_2",
+        "ARTICLE_38_1",
+        "ARTICLE_2_1",
+        "ARTICLE_35_3"
+      ],
+      "neighbors": [
+        "ARTICLE_35_1"
+      ],
+      "E": [
+        "ARTICLE_38_3",
+        "ARTICLE_38_2",
+        "ARTICLE_38_1",
+        "ARTICLE_2_1",
+        "ARTICLE_35_3",
+        "ARTICLE_35_1"
+      ],
+      "k": 6,
+      "B_at_k": [
+        "ARTICLE_38_3",
+        "ARTICLE_38_2",
+        "ARTICLE_38_1",
+        "ARTICLE_2_1",
+        "ARTICLE_35_3",
+        "ARTICLE_2_4_BA"
+      ],
+      "B_matches_wp3": true
+    },
+    {
+      "id": "hv2_34",
+      "type": "paraphrase",
+      "question": "AI를 다른 산업에 접목한 제품 개발 과제를 나라 돈으로 하는 연구 사업에 먼저 넣어 줄 수 있나요?",
+      "gold_ids": [
+        "ARTICLE_19_2"
+      ],
+      "B": [
+        "ARTICLE_19_2",
+        "ARTICLE_22_2",
+        "ARTICLE_11_2",
+        "ARTICLE_26_3",
+        "ARTICLE_22-2_5"
+      ],
+      "neighbors": [],
+      "E": [
+        "ARTICLE_19_2",
+        "ARTICLE_22_2",
+        "ARTICLE_11_2",
+        "ARTICLE_26_3",
+        "ARTICLE_22-2_5"
+      ],
+      "k": 5,
+      "B_at_k": [
+        "ARTICLE_19_2",
+        "ARTICLE_22_2",
+        "ARTICLE_11_2",
+        "ARTICLE_26_3",
+        "ARTICLE_22-2_5"
+      ],
+      "B_matches_wp3": true
+    },
+    {
+      "id": "hv2_35",
+      "type": "paraphrase",
+      "question": "작은 회사나 동네 가게 직원들이 AI 쓰는 법을 배우는 교육도 정부가 지원해 주나요?",
+      "gold_ids": [
+        "ARTICLE_16_2_3"
+      ],
+      "B": [
+        "ARTICLE_36_3",
+        "ARTICLE_40_3",
+        "DECREE_27_2",
+        "ARTICLE_15_2",
+        "ARTICLE_16_2_3"
+      ],
+      "neighbors": [
+        "ARTICLE_34_1",
+        "ARTICLE_36_1",
+        "ARTICLE_40_1",
+        "ARTICLE_43_1"
+      ],
+      "E": [
+        "ARTICLE_36_3",
+        "ARTICLE_40_3",
+        "DECREE_27_2",
+        "ARTICLE_15_2",
+        "ARTICLE_16_2_3",
+        "ARTICLE_34_1",
+        "ARTICLE_36_1",
+        "ARTICLE_40_1",
+        "ARTICLE_43_1"
+      ],
+      "k": 9,
+      "B_at_k": [
+        "ARTICLE_36_3",
+        "ARTICLE_40_3",
+        "DECREE_27_2",
+        "ARTICLE_15_2",
+        "ARTICLE_16_2_3",
+        "ARTICLE_17_2",
+        "ARTICLE_22-2_7",
+        "ARTICLE_2_4_CHA",
+        "ARTICLE_13_2_6"
+      ],
+      "B_matches_wp3": true
+    },
+    {
+      "id": "hv2_36",
+      "type": "paraphrase",
+      "question": "정부는 작은 기업들이 AI 산업에 많이 참여하도록 노력해야 하나요? 그런 내용을 국가 계획에도 넣어야 하나요?",
+      "gold_ids": [
+        "ARTICLE_17_2"
+      ],
+      "B": [
+        "ARTICLE_22_2",
+        "ARTICLE_17_2",
+        "ARTICLE_19_2",
+        "ARTICLE_37_4",
+        "ARTICLE_19_1"
+      ],
+      "neighbors": [],
+      "E": [
+        "ARTICLE_22_2",
+        "ARTICLE_17_2",
+        "ARTICLE_19_2",
+        "ARTICLE_37_4",
+        "ARTICLE_19_1"
+      ],
+      "k": 5,
+      "B_at_k": [
+        "ARTICLE_22_2",
+        "ARTICLE_17_2",
+        "ARTICLE_19_2",
+        "ARTICLE_37_4",
+        "ARTICLE_19_1"
+      ],
+      "B_matches_wp3": true
+    },
+    {
+      "id": "hv2_37",
+      "type": "no_answer",
+      "question": "AI가 그린 그림이나 쓴 글의 저작권은 누구에게 있나요?",
+      "gold_ids": [],
+      "B": [
+        "ARTICLE_13_3",
+        "ARTICLE_2_5",
+        "ARTICLE_31_1",
+        "ARTICLE_16_4",
+        "DECREE_6_3"
+      ],
+      "neighbors": [
+        "ARTICLE_31_2",
+        "ARTICLE_31_4",
+        "ARTICLE_43_1",
+        "DECREE_23_1",
+        "DECREE_23_4"
+      ],
+      "E": [
+        "ARTICLE_13_3",
+        "ARTICLE_2_5",
+        "ARTICLE_31_1",
+        "ARTICLE_16_4",
+        "DECREE_6_3",
+        "ARTICLE_31_2",
+        "ARTICLE_31_4",
+        "ARTICLE_43_1",
+        "DECREE_23_1",
+        "DECREE_23_4"
+      ],
+      "k": 10,
+      "B_at_k": [
+        "ARTICLE_13_3",
+        "ARTICLE_2_5",
+        "ARTICLE_31_1",
+        "ARTICLE_16_4",
+        "DECREE_6_3",
+        "ARTICLE_31_3_B",
+        "DECREE_23_1",
+        "ARTICLE_31_3_A",
+        "ARTICLE_43_1",
+        "ARTICLE_31_2"
+      ],
+      "B_matches_wp3": true
+    },
+    {
+      "id": "hv2_38",
+      "type": "no_answer",
+      "question": "자율주행차가 사고를 내면 손해배상 책임은 제조사와 운전자 중 누가 지나요?",
+      "gold_ids": [],
+      "B": [
+        "ARTICLE_34_1",
+        "ARTICLE_32_1",
+        "DECREE_28_1",
+        "ARTICLE_35_1",
+        "ARTICLE_35_2"
+      ],
+      "neighbors": [
+        "ARTICLE_17_3",
+        "ARTICLE_32_2",
+        "ARTICLE_32_3",
+        "ARTICLE_34_2",
+        "ARTICLE_34_3",
+        "ARTICLE_35_3",
+        "ARTICLE_36_1",
+        "ARTICLE_40_1",
+        "DECREE_24_1",
+        "DECREE_27_1",
+        "DECREE_27_2",
+        "DECREE_27_3",
+        "DECREE_27_4"
+      ],
+      "E": [
+        "ARTICLE_34_1",
+        "ARTICLE_32_1",
+        "DECREE_28_1",
+        "ARTICLE_35_1",
+        "ARTICLE_35_2",
+        "ARTICLE_17_3",
+        "ARTICLE_32_2",
+        "ARTICLE_32_3",
+        "ARTICLE_34_2",
+        "ARTICLE_34_3",
+        "ARTICLE_35_3",
+        "ARTICLE_36_1",
+        "ARTICLE_40_1",
+        "DECREE_24_1",
+        "DECREE_27_1",
+        "DECREE_27_2",
+        "DECREE_27_3",
+        "DECREE_27_4"
+      ],
+      "k": 18,
+      "B_at_k": [
+        "ARTICLE_32_1",
+        "ARTICLE_34_1",
+        "DECREE_28_1",
+        "ARTICLE_35_1",
+        "ARTICLE_10_4",
+        "ARTICLE_35_2",
+        "ARTICLE_2_4_A",
+        "DECREE_23_4",
+        "DECREE_27_1",
+        "DECREE_23_1",
+        "DECREE_30_1",
+        "ARTICLE_28_2",
+        "DECREE_11",
+        "DECREE_27_2",
+        "ARTICLE_35_3",
+        "ARTICLE_2_4_KA",
+        "ARTICLE_11_2",
+        "ARTICLE_31_1"
+      ],
+      "B_matches_wp3": true
+    },
+    {
+      "id": "hv2_39",
+      "type": "no_answer",
+      "question": "AI 학습에 개인정보를 쓰려면 정보주체에게 동의를 받아야 하나요?",
+      "gold_ids": [],
+      "B": [
+        "ARTICLE_2_4_BA",
+        "DECREE_24_2",
+        "ARTICLE_22-2_2",
+        "DECREE_25_1",
+        "ARTICLE_32_1"
+      ],
+      "neighbors": [
+        "ARTICLE_2_4",
+        "ARTICLE_32_2",
+        "ARTICLE_32_3",
+        "ARTICLE_33_1_A",
+        "ARTICLE_33_1_B",
+        "ARTICLE_40_1",
+        "DECREE_24_1"
+      ],
+      "E": [
+        "ARTICLE_2_4_BA",
+        "DECREE_24_2",
+        "ARTICLE_22-2_2",
+        "DECREE_25_1",
+        "ARTICLE_32_1",
+        "ARTICLE_2_4",
+        "ARTICLE_32_2",
+        "ARTICLE_32_3",
+        "ARTICLE_33_1_A",
+        "ARTICLE_33_1_B",
+        "ARTICLE_40_1",
+        "DECREE_24_1"
+      ],
+      "k": 12,
+      "B_at_k": [
+        "ARTICLE_2_4_BA",
+        "DECREE_24_2",
+        "ARTICLE_22-2_2",
+        "DECREE_25_1",
+        "ARTICLE_32_1",
+        "DECREE_24_1",
+        "ARTICLE_15_1",
+        "ARTICLE_15_5",
+        "ARTICLE_15_4",
+        "ARTICLE_15_3",
+        "DECREE_13_3",
+        "ARTICLE_8_1_6-2"
+      ],
+      "B_matches_wp3": true
+    },
+    {
+      "id": "hv2_40",
+      "type": "no_answer",
+      "question": "유료 AI 챗봇 구독을 해지하면 남은 기간 요금을 환불받을 수 있나요?",
+      "gold_ids": [],
+      "B": [
+        "DECREE_4_3",
+        "DECREE_18_5",
+        "DECREE_7_2",
+        "ARTICLE_13_3",
+        "DECREE_25_3"
+      ],
+      "neighbors": [],
+      "E": [
+        "DECREE_4_3",
+        "DECREE_18_5",
+        "DECREE_7_2",
+        "ARTICLE_13_3",
+        "DECREE_25_3"
+      ],
+      "k": 5,
+      "B_at_k": [
+        "DECREE_4_3",
+        "DECREE_18_5",
+        "DECREE_7_2",
+        "ARTICLE_13_3",
+        "DECREE_25_3"
+      ],
+      "B_matches_wp3": true
+    }
+  ]
+}

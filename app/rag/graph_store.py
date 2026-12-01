@@ -89,6 +89,23 @@ def load(drv: Driver, chunks: list[dict], graph: dict, vectors: dict[str, list[f
     return counts(drv)
 
 
+def load_citations(drv: Driver, edges: list[tuple[str, str, str]]) -> dict:
+    """청크 본문의 조문 인용을 (:Chunk)-[:CITES {kind}]->(:Chunk)로 MERGE한다 (scripts/ext_graph_citations.py)."""
+    with drv.session() as s:
+        s.run("UNWIND $rows AS r MATCH (a:Chunk {id: r.s}), (b:Chunk {id: r.t}) "
+              "MERGE (a)-[c:CITES {kind: r.k}]->(b)",
+              rows=[{"s": a, "t": b, "k": k} for a, b, k in edges])
+    return counts(drv)
+
+
+def expand_citations(drv: Driver, base_ids: list[str]) -> list[str]:
+    """base 청크에서 CITES를 방향 없이 한 단계 따라간 이웃 청크 (base 제외, ID순)."""
+    with drv.session() as s:
+        return [r["id"] for r in s.run(
+            "MATCH (c:Chunk)-[:CITES]-(n:Chunk) WHERE c.id IN $base AND NOT n.id IN $base "
+            "RETURN DISTINCT n.id AS id ORDER BY id", base=list(base_ids))]
+
+
 def counts(drv: Driver) -> dict:
     with drv.session() as s:
         labels = {r["label"]: r["n"] for r in s.run(

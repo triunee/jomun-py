@@ -28,6 +28,23 @@ def test_relation_names_are_whitelisted():
     assert gs._rel("SANCTION") == "SANCTION"
 
 
+def test_citation_edges_follow_text_references():
+    from scripts.ext_graph_citations import citation_edges
+    base = {"article_sub": None, "paragraph": None, "ref_label": ""}
+    chunks = [
+        {**base, "id": "ARTICLE_34_1", "doc": "AIACT", "article": 34, "paragraph": 1, "text": "다음 각 호의 조치를 이행하여야 한다."},
+        {**base, "id": "ARTICLE_34_3", "doc": "AIACT", "article": 34, "paragraph": 3, "text": "제34조제1항에 따른 조치를 이행한 것으로 본다."},
+        {**base, "id": "ARTICLE_43_1", "doc": "AIACT", "article": 43, "paragraph": 1, "text": "제34조제1항을 위반한 자"},
+        {**base, "id": "ARTICLE_41_1", "doc": "AIACT", "article": 41, "paragraph": 1, "text": "「형법」 제34조에 따른 벌칙"},
+        {**base, "id": "DECREE_27_2", "doc": "DECREE", "article": 27, "paragraph": 2, "text": "법 제34조제1항 각 호의 조치"},
+    ]
+    edges = citation_edges(chunks)
+    assert ("ARTICLE_43_1", "ARTICLE_34_1", "LAW_CITES_LAW") in edges
+    assert ("DECREE_27_2", "ARTICLE_34_1", "DECREE_CITES_LAW") in edges
+    assert not any(a == "ARTICLE_41_1" for a, _, _ in edges)   # 다른 법률(「형법」) 인용은 세지 않는다
+    assert not any(a == "ARTICLE_34_3" for a, _, _ in edges)   # 같은 조 안의 인용은 뺀다
+
+
 def _neo4j():
     if not os.getenv("NEO4J_PASSWORD"):
         pytest.skip("NEO4J_PASSWORD 없음")
@@ -58,6 +75,9 @@ def test_load_is_idempotent_and_expands(monkeypatch):
         assert gs.expand(drv, ["ARTICLE_34_1"], "literal") == []
         assert gs.expand(drv, ["ARTICLE_34_1"], "ancestor") == ["ARTICLE_43_1"]
         assert gs.expand(drv, ["ARTICLE_43_1"], "ancestor") == ["ARTICLE_34_1"]  # 방향 없이
+        before = gs.load_citations(drv, [("ARTICLE_43_1", "ARTICLE_34_1", "LAW_CITES_LAW")])
+        assert gs.load_citations(drv, [("ARTICLE_43_1", "ARTICLE_34_1", "LAW_CITES_LAW")]) == before
+        assert gs.expand_citations(drv, ["ARTICLE_34_1"]) == ["ARTICLE_43_1"]
     finally:  # 이 테스트가 만든 것만 지운다 (빈 DB에서 시작했음을 위에서 확인함)
         with drv.session() as s:
             s.run("MATCH (n) DETACH DELETE n")
