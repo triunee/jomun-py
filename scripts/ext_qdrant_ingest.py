@@ -182,14 +182,23 @@ def ingest(chunks: list[dict], db: QdrantClient, collection: str, text_mode: str
 # ── 필터 검색 (WP1: 경로만 만든다. /ask 기본 경로에는 연결하지 않음) ─────────────────
 
 def make_filter(doc: str | None = None, article: int | None = None,
-                article_sub: int | None = None) -> models.Filter | None:
+                article_sub: int | None = None, paragraph: int | None = None) -> models.Filter | None:
+    """payload 필터. article만 주면 가지조문(제N조의M)은 빼고 본조(제N조)만 고른다.
+
+    가지조문은 별개의 조문이다. 예전에는 article_sub가 없으면 조건을 아예 빼서 제22조 필터가
+    제22조의2·의3까지 돌려줬다(2026-12-01 수정).
+    """
     must = []
     if doc:
         must.append(models.FieldCondition(key="doc", match=models.MatchValue(value=doc)))
     if article is not None:
         must.append(models.FieldCondition(key="article", match=models.MatchValue(value=article)))
+        if article_sub is None:
+            must.append(models.IsNullCondition(is_null=models.PayloadField(key="article_sub")))
     if article_sub is not None:
         must.append(models.FieldCondition(key="article_sub", match=models.MatchValue(value=article_sub)))
+    if paragraph is not None:
+        must.append(models.FieldCondition(key="paragraph", match=models.MatchValue(value=paragraph)))
     return models.Filter(must=must) if must else None
 
 

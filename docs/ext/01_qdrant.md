@@ -47,7 +47,7 @@
 | 서버 적재 1회차 | 컬렉션 2개 각각 생성, 임베딩 395, 쓰기 395, point 395 | 적재 보고 JSON (실행 출력) |
 | 서버 적재 2회차 (같은 입력) | 임베딩 **0**, 쓰기 **0**, 삭제 0, point 395 | 같음 |
 | 바뀐 청크 1개 / payload만 바뀜 / 청크 1개 삭제 / 모델 바뀜 / 차원 다름 | 임베딩 1 / 임베딩 0·쓰기 1 / 삭제 1 / 임베딩 395 / `SchemaMismatch`로 멈추고 데이터는 유지 | 테스트 |
-| 필터 검색 | `article=34`이면 결과가 모두 제34조, `doc=DECREE`이면 모두 시행령 | 테스트. `/ask` 기본 경로에는 아직 연결하지 않았습니다 |
+| 필터 검색 | `article=34`이면 결과가 모두 제34조, `doc=DECREE`이면 모두 시행령. 2026-12-01 수정: 예전에는 `article`만 주면 가지조문(제N조의M)까지 함께 돌려줬습니다. 이제는 본조만 고르고, `paragraph`(항) 조건도 받습니다 | 테스트(`test_article_filter_excludes_branch_articles`, `test_paragraph_filter`). 서버 모드 확인은 미실행(서버가 멈춰 있었음). `/ask` 기본 경로에는 아직 연결하지 않았습니다. `paragraph`에는 payload 인덱스가 없습니다 |
 | HNSW와 전수 비교 | 두 컬렉션 모두 dense 상위 10개가 12/12 같음 | 직접 실행. 결과 파일 없음 |
 | 스냅샷 → 빈 서버 복구 (`ai_basic_law_qa`) | point 395/395, payload·스키마·payload 인덱스 같음, dense·sparse 상위 10개 12/12 같음. 6.4MB, 생성과 복구에 0.31초 | `docs/ext/wp1/snapshot_ai_basic_law_qa.json` |
 | 서버 모드 재현: dense, sparse, 앱에서 합치는 RRF(`bm25_compare`) | 지표가 로컬 모드와 같음 | `docs/ext/wp1/server/` |

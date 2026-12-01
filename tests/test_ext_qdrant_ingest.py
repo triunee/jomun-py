@@ -114,3 +114,21 @@ def test_filters_restrict_results(db, chunks):
     decree = _ids(db, "국내대리인 지정 기준", embed, doc="DECREE")
     assert decree and all(i.startswith("DECREE_") for i in decree)
     assert ext.make_filter() is None
+
+
+def test_article_filter_excludes_branch_articles(db, chunks):
+    """'제22조'는 제22조의2·제22조의3을 포함하지 않는다 (가지조문은 다른 조문이다)."""
+    embed = CountingEmbed()
+    ext.ingest(chunks["chunks"], db, COLLECTION, embed=embed, model="fake")
+    plain = _ids(db, "인공지능연구소 설립", embed, doc="AIACT", article=22)
+    assert plain and all(i.startswith("ARTICLE_22_") for i in plain)
+    branch = _ids(db, "인공지능연구소 설립", embed, doc="AIACT", article=22, article_sub=2)
+    assert branch and all(i.startswith("ARTICLE_22-2_") for i in branch)
+
+
+def test_paragraph_filter(db, chunks):
+    embed = CountingEmbed()
+    ext.ingest(chunks["chunks"], db, COLLECTION, embed=embed, model="fake")
+    hits = ext.search_hybrid_filtered(db, COLLECTION, "투자", embed.inner(["투자"])[0], limit=10,
+                                      doc="AIACT", article=37, paragraph=3)
+    assert [h["id"] for h in hits] == ["ARTICLE_37_3"]
