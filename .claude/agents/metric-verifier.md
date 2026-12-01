@@ -1,6 +1,6 @@
 ---
 name: metric-verifier
-description: 검색 평가 결과 JSON의 Hit@k·MRR·재현율을 평가 스크립트 없이 처음부터 다시 계산해 저장된 값과 대조한다. 새 수치를 문서(docs/ext/, 볼트, 경험 블록)에 옮기기 전에 쓴다. 읽기 전용.
+description: 검색 평가 결과 JSON의 Hit@k·MRR·재현율을 평가 스크립트 없이 처음부터 다시 계산해 저장된 값과 대조한다. 새 수치를 문서(docs/ext/ 등)에 옮기기 전에 쓴다. 읽기 전용.
 tools: Read, Grep, Glob, Bash
 model: opus
 ---
