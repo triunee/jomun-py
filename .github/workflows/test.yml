@@ -19,5 +19,7 @@ jobs:
           python-version: "3.11"
           cache: pip
       - run: pip install -r requirements.txt
+      # BM25 검색 테스트는 data/processed/chunks.json(gitignore된 빌드 산출물)을 읽는다 → PDF에서 먼저 만든다 (API 키 불필요)
+      - run: python -c "from app.rag.preprocess import run; run()"
       # 테스트가 임시 폴더에 Chroma를 새로 적재해서 돌린다 (data/vectorstore 불필요)
       - run: pytest -q
