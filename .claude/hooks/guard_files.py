@@ -28,6 +28,10 @@ SEALED = [
      "봉인된 held-out이다. 고쳐야 하면 qa_heldout_v3.jsonl과 새 사전 등록 문서를 만든다"),
     (re.compile(r"^docs/ext/02_prereg\.md$"),
      "봉인된 사전 등록이다. 바꿔야 하면 새 사전 등록 문서(예: 02_prereg_v2.md)를 만든다"),
+    (re.compile(r"^data/eval/qa_heldout_v3\.jsonl$"),
+     "봉인된 held-out v3이다. 고쳐야 하면 qa_heldout_v4.jsonl과 새 사전 등록 문서를 만든다"),
+    (re.compile(r"^docs/ext/06_prereg_v3\.md$"),
+     "봉인된 사전 등록 v3이다. 바꿔야 하면 새 사전 등록 문서를 만든다"),
 ]
 
 # Bash: 출력 경로를 주지 않으면 팀 결과 파일을 덮어쓰는 스크립트.
