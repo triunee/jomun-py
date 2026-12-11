@@ -2,18 +2,18 @@
   "chunks": 395,
   "pairs": {
     "team": 70,
-    "citations": 197,
+    "citations": 190,
     "overlap": 29,
-    "union": 238
+    "union": 231
   },
   "edges_by_kind": {
     "LAW_CITES_LAW": 61,
-    "DECREE_CITES_LAW": 136
+    "DECREE_CITES_LAW": 129
   },
   "chunks_with_any_relation": {
     "team": 59,
-    "citations": 193,
-    "union": 200
+    "citations": 189,
+    "union": 196
   },
   "citation_degree_max": 24,
   "citation_degree_top5": [
@@ -22,11 +22,11 @@
       24
     ],
     [
-      "ARTICLE_6_1",
+      "DECREE_25_2",
       16
     ],
     [
-      "DECREE_25_2",
+      "ARTICLE_6_1",
       16
     ],
     [
@@ -72,13 +72,14 @@
       "hv2_12"
     ]
   },
+  "cites_deleted": 190,
   "neo4j_after_load": {
     "nodes": {
       "Chunk": 395,
       "Provision": 152
     },
     "rels": {
-      "CITES": 197,
+      "CITES": 190,
       "EXPLAINS": 10,
       "IMPLEMENTS": 21,
       "MAPS_ANCESTOR": 125,

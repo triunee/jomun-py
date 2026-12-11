@@ -106,6 +106,26 @@ def expand_citations(drv: Driver, base_ids: list[str]) -> list[str]:
             "RETURN DISTINCT n.id AS id ORDER BY id", base=list(base_ids))]
 
 
+def expand_ranked(drv: Driver, seeds: list[str], exclude: list[str], query_vector: list[float],
+                  cap: int = 3) -> list[str]:
+    """seeds에서 한 단계 이웃(팀 관계는 상위 조각 대응, 원문 인용 CITES)을 질문 벡터와의 코사인으로 정렬해 cap개.
+
+    질문과 무관한 허브 조각(예: 업무 위탁 목록처럼 이웃이 많은 조각)이 근거를 채우지 않도록 상한과 정렬을 둔다.
+    """
+    rels = "|".join(_rel(r) for r in EXPAND_RELS)
+    query = (
+        "MATCH (c:Chunk) WHERE c.id IN $seeds "
+        "CALL (c) { "
+        f"  MATCH (c)<-[:MAPS_ANCESTOR]-(:Provision)-[:{rels}]-(:Provision)-[:MAPS_ANCESTOR]->(n:Chunk) RETURN n "
+        "  UNION "
+        "  MATCH (c)-[:CITES]-(n:Chunk) RETURN n "
+        "} "
+        "WITH DISTINCT n WHERE NOT n.id IN $exclude "
+        "RETURN n.id AS id, vector.similarity.cosine(n.embedding, $q) AS s ORDER BY s DESC, id LIMIT $cap")
+    with drv.session() as s:
+        return [r["id"] for r in s.run(query, seeds=list(seeds), exclude=list(exclude), q=query_vector, cap=cap)]
+
+
 def counts(drv: Driver) -> dict:
     with drv.session() as s:
         labels = {r["label"]: r["n"] for r in s.run(

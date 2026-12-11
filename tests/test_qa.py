@@ -70,6 +70,9 @@ def test_general_question_never_runs_service_rules(qa_index, monkeypatch):
     def forbidden(*_args):
         raise AssertionError("일반 질문에 서비스 판정이 실행됨")
 
+    # 정의 조문을 1순위로 올리는 것은 rerank 경로의 규칙이다. 기본값이 improved로 바뀐 뒤에도
+    # 이 테스트는 원래 경로(rerank)를 확인한다.
+    monkeypatch.setenv("QA_RETRIEVAL_MODE", "rerank")
     monkeypatch.setattr(qa_pipeline, "_rule_context", forbidden)
     monkeypatch.setattr(qa_pipeline, "_llm_json", lambda *_args: {
         "answer": "고영향 AI의 정의를 확인합니다. [S1]", "used_source_ids": ["S1"]})

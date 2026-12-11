@@ -11,6 +11,7 @@
 """
 import argparse
 import json
+import re
 from collections import Counter
 from pathlib import Path
 
@@ -22,8 +23,16 @@ HELDOUT = ROOT / "data" / "eval" / "qa_heldout_v2.jsonl"
 TEAM_RELS = ("IMPLEMENTS", "SANCTION", "REFERS", "PART_OF")
 
 
-def citation_edges(chunks: list[dict]) -> list[tuple[str, str, str]]:
-    """(인용하는 청크, 인용된 청크, 종류) 목록. 자기 자신과 같은 조 안의 인용은 뺀다."""
+# 시행령 본문의 "같은 법 제N조"는 바로 앞에 나온 다른 법률을 가리키는데, 추첨용 정규식(draw.DECREE_TO_LAW)은
+# 그 안의 "법 제N조"를 이 법의 조문으로 읽었다(2026-12-12 발견. 예: DECREE_2_3 → 법 제11조).
+# 그래프용 규칙에서는 "같은 " 뒤의 "법 제N조"를 뺀다. 봉인한 v2 추첨 스크립트와 이미 실행한 v3 추첨은 그대로 두고,
+# v3 추첨을 다시 돌릴 때 같은 결과가 나오도록 legacy=True로 옛 규칙을 고를 수 있게 한다.
+DECREE_TO_LAW_FIXED = re.compile(r"(?<![」\w])(?<!같은 )법 제(\d+)조(?:의(\d+))?(?:제(\d+)항)?(?:제(\d+)호(?:의(\d+))?)?")
+
+
+def citation_edges(chunks: list[dict], legacy: bool = False) -> list[tuple[str, str, str]]:
+    """(인용하는 청크, 인용된 청크, 종류) 목록. 자기 자신과 같은 조 안의 인용은 뺀다.
+    legacy=True면 추첨에 쓴 옛 규칙("같은 법 제N조" 오탐 포함)을 쓴다."""
     law = [c for c in chunks if c["doc"] == "AIACT"]
     law_articles = {(c["article"], c["article_sub"]) for c in law}
     out = set()
@@ -33,7 +42,7 @@ def citation_edges(chunks: list[dict]) -> list[tuple[str, str, str]]:
             refs = [r for r in draw._refs(draw.INTERNAL_REF, c["text"]) if r[:2] in law_articles and r[:2] != own]
             kind = "LAW_CITES_LAW"
         else:
-            refs = draw._refs(draw.DECREE_TO_LAW, c["text"])
+            refs = draw._refs(draw.DECREE_TO_LAW if legacy else DECREE_TO_LAW_FIXED, c["text"])
             kind = "DECREE_CITES_LAW"
         for ref in refs:
             for t in law:
@@ -95,6 +104,8 @@ def main() -> None:
         from app.rag import graph_store
         drv = graph_store.driver()
         try:
+            with drv.session() as session:  # 규칙이 바뀌면 사라진 관계가 남지 않도록 CITES만 지우고 다시 넣는다(다시 만들 수 있는 파생 데이터)
+                result["cites_deleted"] = session.run("MATCH ()-[c:CITES]->() DELETE c RETURN count(c) AS n").single()["n"]
             result["neo4j_after_load"] = graph_store.load_citations(drv, edges)
         finally:
             drv.close()
