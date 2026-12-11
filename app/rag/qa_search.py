@@ -1,9 +1,9 @@
 """[확장] 법률 QA 검색 개선판. 팀의 retrieve()(다중 질의 → hybrid → 규칙 재정렬)를 대신할 수 있는 경로다.
 
 모드 (QA_RETRIEVAL_MODE)
-- rerank   : 팀 원래 경로 qa_retriever.retrieve (기본값. v3 측정 뒤에 바꾼다)
+- rerank   : 팀 원래 경로 qa_retriever.retrieve (다중 질의 → hybrid → 규칙 재정렬)
 - hybrid   : Qdrant hybrid(RRF) 순위표를 그대로 쓴다 (규칙 재정렬·다중 질의 없음)
-- improved : hybrid + 조문 번호 필터. 질문에 "제N조(의M)(제K항)(제J호)"가 있으면 그 조문 조각을
+- improved : (기본값. 2026-12-12 held-out v3로 정함) hybrid + 조문 번호 필터. 질문에 "제N조(의M)(제K항)(제J호)"가 있으면 그 조문 조각을
              payload 필터로 찾아 앞에 끼워 넣는다(항·호까지 적으면 1개, 조까지면 2개, 합쳐 2개까지)
 그래프 (QA_GRAPH_EXPAND=1)
 - 최종 상위 3개 조각에서 Neo4j 관계(팀 태깅 IMPLEMENTS·SANCTION·REFERS·PART_OF + 원문 인용 CITES)를
@@ -31,7 +31,9 @@ _INTERNAL_LAW_WORDS = {"법", "기본법", "인공지능기본법", "시행령",
 
 
 def mode() -> str:
-    return os.getenv("QA_RETRIEVAL_MODE", "rerank").strip().lower()
+    # 기본값은 사전 등록 v3(4절)의 규칙으로 정했다: 현재 경로(rerank) 대비 전체 MRR "개선 확인",
+    # 번호 없는 질문은 hybrid와 같음. 근거: docs/ext/07_v3_results.md
+    return os.getenv("QA_RETRIEVAL_MODE", "improved").strip().lower()
 
 
 def graph_enabled() -> bool:
