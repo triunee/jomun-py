@@ -5,6 +5,7 @@
 - **Qdrant 운영**: 서버 모드, 멱등 적재(재적재 시 임베딩·쓰기 0), 스냅샷 복구, payload 필터, RRF 동점 순서 고정
 - **사전 등록한 held-out 평가**: 40문항을 봉인한 뒤 검색 5단계를 한 번씩 재측정. 개발 질문에 맞춘 규칙 재정렬의 과적합(MRR 0.917 → 0.522)을 찾고 원인을 밝힘
 - **Neo4j 그래프 확장 검색**: 조문 관계와 벡터를 MERGE로 적재하고 Cypher 1-hop 확장을 구현. 같은 수의 추가 검색과 차이를 확인하지 못했고, 원인(태깅 커버리지)을 원문 인용 추출로 보강
+- **검색 개선과 두 번째 held-out**: 규칙 재정렬을 빼고 hybrid에 조문 번호 필터를 더한 경로를 만들고, 새 42문항과 판정 규칙을 봉인한 뒤 한 번 측정. MRR 0.577 → 0.768로 개선을 확인해 `/ask` 기본 검색을 바꿈(`QA_RETRIEVAL_MODE=rerank`로 예전 경로)
 
 결과 요약과 근거는 [`docs/ext/README.md`](docs/ext/README.md)에 있습니다. 팀 프로젝트의 원래 상태는 브랜치 [`team-main`](../../tree/team-main)(태그 `team-final`)과 원본 저장소 [EOCHAEEUN/jomun-py](https://github.com/EOCHAEEUN/jomun-py)에 그대로 있습니다. 아래는 팀 프로젝트의 원래 README입니다.
 
