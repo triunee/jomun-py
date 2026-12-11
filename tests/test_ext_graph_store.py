@@ -45,6 +45,19 @@ def test_citation_edges_follow_text_references():
     assert not any(a == "ARTICLE_34_3" for a, _, _ in edges)   # 같은 조 안의 인용은 뺀다
 
 
+def test_citation_edges_skip_same_law_of_other_statute():
+    """시행령의 "「다른 법」 … 같은 법 제N조"는 이 법의 제N조가 아니다 (2026-12-12 수정)."""
+    from scripts.ext_graph_citations import citation_edges
+    base = {"article_sub": None, "paragraph": None, "ref_label": "", "doc": "AIACT"}
+    chunks = [
+        {**base, "id": "ARTICLE_11_1", "article": 11, "paragraph": 1, "text": "센터를 지정할 수 있다."},
+        {**base, "id": "DECREE_2_3", "doc": "DECREE", "article": 2,
+         "text": "「방위산업기술 보호법」 제2조제1호에 따른 방위산업기술의 보호와 같은 법 제11조에 따른 조사"},
+    ]
+    assert citation_edges(chunks) == []
+    assert citation_edges(chunks, legacy=True) == [("DECREE_2_3", "ARTICLE_11_1", "DECREE_CITES_LAW")]
+
+
 def _neo4j():
     if not os.getenv("NEO4J_PASSWORD"):
         pytest.skip("NEO4J_PASSWORD 없음")
