@@ -56,7 +56,7 @@
 - 팀 테스트 `test_general_question_never_runs_service_rules`가 깨졌습니다.
   - 이 테스트는 rerank의 정의 가점 규칙을 확인합니다. 테스트용 로컬 해싱 임베딩 환경에서 improved로 검색하면 정의 조문이 4위로 밀립니다.
   - 테스트가 확인하려던 것은 rerank 경로입니다. 그래서 이 테스트만 `QA_RETRIEVAL_MODE=rerank`로 고정했습니다.
-  - 실제 임베딩에서 이 질문의 순위는 측정하지 않았습니다(미실행).
+  - 테스트와 같은 문장을 실제 임베딩으로 잰 적은 없습니다(미실행). 다만 개발 데이터(`docs/ext/v3dev/dev_check.json`, 팀 개발 12문항)의 정의 질문 3개는 실제 임베딩에서 improved로도 1위였습니다.
 
 ## 해석과 한계
 
