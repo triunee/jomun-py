@@ -8,7 +8,7 @@ from app.config import (MONOROUTER_API_KEY, MONOROUTER_BASE_URL, QA_LLM_MODEL,
 from app.engine.features import apply_answers, extract
 from app.engine.rules import evaluate
 from app.rag import qdrant_store
-from app.rag.qa_retriever import retrieve
+from app.rag import qa_search
 from app.schemas import AskRequest, AskResponse, AskSource, ServiceFeatures
 
 log = logging.getLogger(__name__)
@@ -118,8 +118,11 @@ def answer(req: AskRequest) -> AskResponse:
     facts, rule_ids, features = _rule_context(service, req.answers) if service else ([], [], None)
     question = req.question.strip()
     search_text = question if not service or service in question else f"{question} {service}"
-    hits = retrieve(search_text,
-                    features=features, limit=QA_TOP_K)
+    # 검색 경로는 QA_RETRIEVAL_MODE(rerank 기본 | hybrid | improved)로 고른다. 근거: docs/ext/03_stages.md
+    hits = qa_search.retrieve_for_qa(search_text, features=features, limit=QA_TOP_K)
+    if qa_search.graph_enabled():  # QA_GRAPH_EXPAND=1: 상위 조각의 법령 관계 이웃을 3개까지 덧붙인다
+        graph_ids = qa_search.graph_extra_ids(search_text, [h["id"] for h in hits])
+        hits += [c for c in qdrant_store.get_chunks(graph_ids) if c["id"] not in {h["id"] for h in hits}]
     legal_question = _legal_question_before_service(question, service)
     legal_ids = [hit["id"] for hit in qdrant_store.search_sparse(legal_question, limit=2)] if legal_question else []
     context_ids = _definition_ids(question) + legal_ids + rule_ids
