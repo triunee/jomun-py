@@ -41,7 +41,10 @@ QDRANT_COLLECTION = os.getenv("QDRANT_COLLECTION", "ai_basic_law_qa").strip()
 QA_TOP_K = int(os.getenv("QA_TOP_K", "5"))
 MONOROUTER_API_KEY = os.getenv("MONOROUTER_API_KEY", "").strip()
 MONOROUTER_BASE_URL = os.getenv("MONOROUTER_BASE_URL", "https://api.monorouter.com").strip()
-# 기존 LLM_MODEL=gpt-4o-mini는 이 MonoRouter의 현재 허용 목록에 없어 QA는 별도 기본값 사용.
+# 답변 LLM을 부르는 곳: openai | monorouter. 비우면 OPENAI_API_KEY가 있을 때 openai, 없고 MonoRouter 키만 있으면 monorouter.
+QA_LLM_PROVIDER = (os.getenv("QA_LLM_PROVIDER", "").strip().lower()
+                   or ("monorouter" if MONOROUTER_API_KEY and not OPENAI_API_KEY else "openai"))
+# 기존 LLM_MODEL=gpt-4o-mini는 MonoRouter의 허용 목록에 없어 QA는 별도 기본값 사용.
 QA_LLM_MODEL = os.getenv("QA_LLM_MODEL", "gpt-4.1").strip()
 QA_EMBEDDING_PROVIDER = os.getenv("QA_EMBEDDING_PROVIDER", "monorouter" if MONOROUTER_API_KEY else "local").strip().lower()
 QA_EMBEDDING_MODEL = os.getenv("QA_EMBEDDING_MODEL", "text-embedding-3-small").strip()

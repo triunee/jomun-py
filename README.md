@@ -228,9 +228,10 @@ API 키가 없어도 서비스 점검은 규칙 기반 추출기로 동작합니
 
 | 환경변수 | 쓰임 |
 |---|---|
-| `MONOROUTER_API_KEY`, `MONOROUTER_BASE_URL`, `QA_LLM_MODEL` | `/ask` 답변 LLM (기본 모델 `gpt-4.1`) |
+| `QA_LLM_PROVIDER`, `QA_LLM_MODEL` | `/ask` 답변 LLM. `openai` · `monorouter`이고, 비우면 `OPENAI_API_KEY`가 있을 때 `openai` (기본 모델 `gpt-4.1`) |
+| `MONOROUTER_API_KEY`, `MONOROUTER_BASE_URL` | MonoRouter를 거쳐 답변이나 임베딩을 부를 때만 |
 | `QA_EMBEDDING_PROVIDER` | `monorouter` · `openai` · `local`. 위 검색 결과는 `text-embedding-3-small` 기준이고, `local`은 키 없이 도는 실험용 해싱. 바꾸면 다시 적재해야 함 |
-| `OPENAI_API_KEY` | 서비스 특성 추출, `openai` 임베딩 |
+| `OPENAI_API_KEY` | `/ask` 답변 LLM, 서비스 특성 추출, `openai` 임베딩 |
 | `QDRANT_URL` | 비우면 `data/qdrant/` 로컬 모드. 로컬 모드는 한 프로세스만 열 수 있어 적재할 때는 서버를 멈춤 |
 | `QA_RETRIEVAL_MODE`, `QA_GRAPH_EXPAND` | `/ask` 검색 경로(기본 `improved`), 그래프 확장(기본 꺼짐) |
 | `NEO4J_PASSWORD` | Neo4j를 쓸 때만 |
@@ -251,7 +252,7 @@ QDRANT_URL=http://127.0.0.1:6333 python run.py
 테스트:
 
 ```bash
-FEATURE_EXTRACTOR=heuristic python -m pytest -q    # 285개. Neo4j가 없으면 연동 테스트 1개는 건너뜀
+FEATURE_EXTRACTOR=heuristic python -m pytest -q    # 296개. Neo4j가 없으면 연동 테스트 1개는 건너뜀
 ```
 
 ## 데이터와 출처
