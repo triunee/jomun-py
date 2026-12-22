@@ -1,300 +1,577 @@
+// app.js — 화면 전환과 서비스 점검 · 법률 질문 화면
+//
+// 주소: (없음)/#check 서비스 점검 입력 │ #ask 법률 질문 입력 │ #result 결과 │ #library[:조문ID] 법령 찾기
+// 결과는 sessionStorage에 두고 history.state.id로 찾는다. 새로고침과 뒤로 가기에서도 결과가 남는다.
 (() => {
   const $ = (s) => document.querySelector(s);
-  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const icon = (name) => `<svg aria-hidden="true"><use href="#icon-${name}"/></svg>`;
-  const state = { view:"home", mode:"build", query:"", result:null, selected:0, shown:4, sort:"relevance", tab:"guide", graph:null, graphLoading:null, answers:{}, attachment:"", attachmentName:"", checks:new Set(), busy:false };
-  const statusName = {MATCH:"RELATED",REQUIRED:"REQUIRED",CONDITIONAL:"CONDITIONAL",REVIEW:"REVIEW",SHOULD:"REVIEW",OPPORTUNITY:"REFERENCE",INFO:"REFERENCE",OUT_OF_SCOPE:"REFERENCE"};
-  const statusKo = {MATCH:"관련 영역 확인",REQUIRED:"적용 대상 (필수 검토)",CONDITIONAL:"조건부 적용",REVIEW:"추가 검토 필요",SHOULD:"권고 사항",OPPORTUNITY:"활용 가능",INFO:"참고 사항",OUT_OF_SCOPE:"적용 범위 밖"};
-  const statusClass = (s) => ({REQUIRED:"required",MATCH:"review",CONDITIONAL:"conditional",REVIEW:"review",SHOULD:"review"}[s] || "reference");
-  const records = (item) => Array.isArray(item?.records) ? item.records : [];
-  const current = () => state.mode === "build" ? state.result?.items?.[state.selected] : state.result?.sources?.[state.selected];
-  const firstRecord = (item) => records(item)[0] || null;
-  const lawLabel = (item) => {
-    const r = firstRecord(item);
-    if (r) return r.ref_label || item.label || item.summary;
-    return item.label === "HIGH_IMPACT_AI" ? "고영향 AI 해당 여부" : (item.label || item.summary || "관련 근거");
+  const $$ = (s) => document.querySelectorAll(s);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  // 결과 화면에 나오는 순서이기도 하다
+  const STATUS = {
+    REQUIRED: { name: "필수 검토", cls: "required" },
+    REVIEW: { name: "추가 확인 필요", cls: "review" },
+    CONDITIONAL: { name: "조건부", cls: "conditional" },
+    SHOULD: { name: "노력 의무", cls: "review" },
+    MATCH: { name: "관련 영역", cls: "review" },
+    OPPORTUNITY: { name: "활용 가능", cls: "reference" },
+    INFO: { name: "참고", cls: "reference" },
+    OUT_OF_SCOPE: { name: "적용 범위 밖", cls: "reference" },
   };
-  const articleName = (item) => {
-    const r = firstRecord(item);
-    return r?.doc_short || item.doc_short || "관련 법령";
+  const MODES = {
+    build: {
+      hash: "#check", limit: 500, submit: "점검하기", loading: "점검하는 중…",
+      title: "<strong>어떤 AI 서비스</strong>를 만들고 있나요?",
+      lead: "서비스를 설명하면 AI 기본법에서 검토할 의무와 할 일을 정리해 드려요.",
+      placeholder: "누가 쓰는지, AI가 무엇을 판단하거나 만드는지 적어 주세요.",
+      empty: "서비스 설명을 입력해 주세요.", label: "점검한 서비스", edit: "설명 고치기",
+      examples: [
+        ["채용 서류 평가", "AI가 채용 서류를 점수화하고 인사담당자가 최종 결정하는 서비스"],
+        ["마케팅 이미지 생성", "생성형 AI로 쇼핑몰 마케팅 이미지를 제작해 주는 서비스"],
+        ["해외 기업의 번역 앱", "국내 영업소가 없는 해외 기업이 한국 이용자에게 제공하는 LLM 기반 번역 앱"],
+      ],
+    },
+    ask: {
+      hash: "#ask", limit: 1000, submit: "질문하기", loading: "답변을 찾는 중…",
+      title: "<strong>AI 기본법</strong>에서 무엇이 궁금한가요?",
+      lead: "궁금한 내용을 물어보면 근거 조문과 함께 답해 드려요.",
+      placeholder: "예: 생성형 AI를 쓴다는 사실을 이용자에게 언제 알려야 하나요?",
+      empty: "질문을 두 글자 이상 입력해 주세요.", label: "질문", edit: "질문 고치기",
+      examples: [
+        ["고지 의무", "생성형 AI 고지 의무가 궁금해요"],
+        ["고영향 AI", "고영향 AI가 무엇인가요?"],
+        ["국내대리인", "국내대리인은 언제 지정해야 하나요?"],
+      ],
+    },
   };
+
+  const state = { mode: "build", rec: null, busy: false, attachment: "", attachmentName: "", graph: null, graphLoading: null, doc: "", note: "" };
+
+  // ── 공통 ───────────────────────────────────────
+  const records = (item) => (Array.isArray(item?.records) ? item.records : []);
+  const status = (item) => STATUS[item.status] || STATUS.INFO;
+  const badge = (item) => `<span class="status-badge status-${status(item).cls}">${status(item).name}</span>`;
+  const countOf = (result, key) => result.items.filter((i) => i.status === key).length;
+  const sourceName = (item) => {
+    const r = records(item)[0];
+    return r ? `${r.doc_short || ""} ${r.ref_label || ""}`.trim() : item.label;
+  };
+  // 판정 근거 문장에 섞인 내부 상태 이름을 화면용 한국어로 바꾼다
+  const WORDS = { REQUIRED: "필수 검토", CONDITIONAL: "조건부", REVIEW: "추가 확인 필요", SHOULD: "노력 의무", MUST: "의무", MAY: "선택",
+    INDIRECT: "간접 제재", DIRECT: "직접 제재", EXTERNAL: "데이터 범위 밖", TREAT_AS: "간주" };
+  const plain = (s) => String(s ?? "").replace(/\s*\(penalty: NONE\)/g, "")
+    .replace(/(?<![A-Za-z_])[A-Z][A-Z_]+(?![A-Za-z_])/g, (w) => WORDS[w] || w);
+
   function toast(message) {
-    const t = $("#toast"); t.textContent = message; t.classList.add("show");
-    clearTimeout(toast.timer); toast.timer = setTimeout(() => t.classList.remove("show"), 3600);
+    const t = $("#toast");
+    t.textContent = message;
+    t.classList.add("show");
+    clearTimeout(toast.timer);
+    toast.timer = setTimeout(() => t.classList.remove("show"), 3600);
   }
-  function renderAttachment() {
-    document.querySelectorAll(".attachment-pill").forEach(el => {
-      el.hidden = !state.attachment;
-      el.innerHTML = state.attachment ? `${icon("clip")} ${esc(state.attachmentName)} <button type="button" data-remove-attachment>첨부 제거</button>` : "";
-    });
+
+  async function api(path, body) {
+    let res;
+    try {
+      res = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    } catch {
+      throw new Error("서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.");
+    }
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      const error = new Error(typeof data.detail === "string" ? data.detail : "요청을 처리하지 못했습니다. 잠시 후 다시 시도해 주세요.");
+      error.status = res.status;
+      throw error;
+    }
+    return data;
   }
-  function showView(view, id) {
-    state.view = view;
+
+  // ── 결과 보관 ───────────────────────────────────
+  const STORE = "jomun:results";
+  function loadAll() {
+    try { return JSON.parse(sessionStorage.getItem(STORE)) || []; } catch { return []; }
+  }
+  function save(rec) {
+    const list = [rec, ...loadAll().filter((r) => r.id !== rec.id)].slice(0, 8);
+    while (list.length) {
+      try { sessionStorage.setItem(STORE, JSON.stringify(list)); return; } catch { list.pop(); }   // 용량이 차면 오래된 것부터 버린다
+    }
+  }
+
+  // ── 화면 전환 ───────────────────────────────────
+  function navigate(hash, st = null) {
+    history.pushState(st, "", hash);
+    route();
+    window.scrollTo(0, 0);
+  }
+
+  function route() {
+    const [name, ...rest] = decodeURIComponent(location.hash.slice(1)).split(":");
+    let view = "home";
+    if (name === "library") view = "library";
+    if (name === "result") {
+      const id = history.state?.id;
+      const rec = state.rec?.id === id ? state.rec : loadAll().find((r) => r.id === id);
+      if (rec) { state.rec = rec; state.note = ""; view = "results"; }
+      else history.replaceState(null, "", MODES.build.hash);
+    }
     $("#home-view").hidden = view !== "home";
     $("#results-view").hidden = view !== "results";
     $("#library").hidden = view !== "library";
-    if (view === "library") {
-      showLibraryGraph();
-      window.JomunLibrary?.open().then(() => { if (id) window.JomunLibrary?.focus(id); });
-      history.replaceState(null, "", id ? `#library:${encodeURIComponent(id)}` : "#library");
-    } else if (view === "home") history.replaceState(null, "", location.pathname);
-    window.scrollTo({top:0,behavior:"auto"});
+    if (view === "home") setMode(name === "ask" ? "ask" : "build");
+    if (view === "results") renderResult();
+    if (view === "library") rest.length ? showLibraryGraph(rest.join(":")) : showLibraryList();
+    const active = view === "home" ? state.mode : view === "results" ? state.rec.mode : "library";
+    $$("[data-nav]").forEach((a) => (a.dataset.nav === active ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
   }
-  function decideMode(query) {
-    if (/(우리|저희|회사|만들|개발|운영|제공하는|사용하는|활용하는|서비스가|해외 서비스|채용 AI가|대출 AI)/.test(query)) return "build";
-    if (/(면접|채용|대출|신용|의료|추천|쇼핑|상담|평가|분석)/.test(query) && !/(무엇|뭐|왜|뜻|정의|의무|규정|조문|목적|기준)/.test(query)) return "build";
-    return "ask";
+
+  // ── 첫 화면 ─────────────────────────────────────
+  const payload = () => $("#home-input").value.trim() + state.attachment;
+
+  function setMode(mode) {
+    state.mode = mode;
+    const m = MODES[mode];
+    $("#home-title").innerHTML = m.title;
+    $("#home-lead").textContent = m.lead;
+    $("#home-input").placeholder = m.placeholder;
+    $("#home-submit").textContent = state.busy ? m.loading : m.submit;
+    $$(".mode-switch [data-mode]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === mode)));
+    $("#examples").innerHTML = m.examples.map(([t, q], i) => `<button type="button" data-example="${i}"><b>${esc(t)}</b>${esc(q)}</button>`).join("");
+    showError("");
+    renderAttachment();
   }
-  async function api(path, body) {
-    const res = await fetch(path, {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
-    let data; try { data = await res.json(); } catch { data = {}; }
-    if (!res.ok) { const error = new Error(typeof data.detail === "string" ? data.detail : "분석 요청을 처리하지 못했습니다.");error.status=res.status;throw error; }
-    return data;
+
+  function updateInput() {
+    const n = payload().length, limit = MODES[state.mode].limit, over = n > limit;
+    const count = $("#home-count");
+    count.textContent = `${n} / ${limit}자`;
+    count.classList.toggle("over", over);
+    const q = $("#home-input").value;
+    const question = /(무엇|뭐|뜻|정의|궁금|제\s*\d+\s*조|[나까가]요\s*\?)/.test(q) && !/(우리|저희|회사|만들|개발|운영|제공하|서비스)/.test(q);
+    $("#mode-hint").hidden = state.mode !== "build" || !question;
   }
-  async function submit(query, preferredMode, preserve=false) {
+
+  function showError(message) {
+    $("#home-error").textContent = message;
+    $("#home-error").hidden = !message;
+  }
+
+  function renderAttachment() {
+    const el = $("#attachment");
+    el.hidden = !state.attachment;
+    el.innerHTML = state.attachment ? `<span>${esc(state.attachmentName)}</span><button type="button" data-remove-attachment>첨부 제거</button>` : "";
+    updateInput();
+  }
+
+  function clearAttachment() {
+    state.attachment = state.attachmentName = "";
+    $("#text-file").value = "";
+    renderAttachment();
+  }
+
+  async function attachFile(file) {
+    if (!file) return;
+    const content = file.size > 2000 ? null : await file.text();
+    if (content === null || content.length > 450) { showError("텍스트 첨부는 450자 이내만 지원합니다."); $("#text-file").value = ""; return; }
+    state.attachment = `\n첨부 파일 ${file.name}: ${content}`;
+    state.attachmentName = file.name;
+    showError("");
+    renderAttachment();
+  }
+
+  function setBusy(busy) {
+    state.busy = busy;
+    const m = MODES[state.mode], b = $("#home-submit");
+    b.disabled = busy;
+    b.textContent = busy ? m.loading : m.submit;
+    $$("#examples button, .answer-options button").forEach((x) => (x.disabled = busy));
+  }
+
+  async function submit() {
     if (state.busy) return;
-    const q = query.trim();
-    if (!q) { toast("질문이나 서비스 설명을 입력해 주세요."); return; }
-    const payload = q + state.attachment;
-    let mode = preferredMode || decideMode(q);
-    if (mode === "build" && payload.length > 500) {
-      toast("서비스 점검 입력은 500자까지 가능합니다. 내용을 줄이거나 법률 질문으로 입력해 주세요."); return;
-    }
-    if (mode === "ask" && payload.length > 1000) { toast("법률 질문은 1000자까지 가능합니다."); return; }
-    const buttons = document.querySelectorAll(".submit-button");
-    state.busy=true;buttons.forEach(b => {b.disabled = true;b.classList.add("loading");b.setAttribute("aria-label","분석 중");});
+    const mode = state.mode, m = MODES[mode], query = $("#home-input").value.trim(), text = payload();
+    if (query.length < (mode === "ask" ? 2 : 1)) { showError(m.empty); $("#home-input").focus(); return; }
+    if (text.length > m.limit) { showError(`${m.limit}자까지 입력할 수 있어요. 지금은 ${text.length}자예요.`); return; }
+    showError("");
+    setBusy(true);
     try {
-      let data;
-      if (mode === "build") data = await api("/api/build",{spec:payload,answers:preserve ? state.answers : {}});
-      else {
-        try { data = await api("/ask",{question:payload}); }
-        catch (error) {
-          if (error.status !== 502 && error.status !== 503) throw error;
-          data = await api("/api/law-search",{question:payload});
-          toast("답변 생성 연결이 없어 관련 조문 원문을 표시합니다.");
-        }
-        if (!data.sources?.length) {
-          data = await api("/api/law-search",{question:payload});
-          toast("답변 근거가 없어 관련 조문 원문을 표시합니다.");
-        }
-      }
-      const previousKey = preserve ? current()?.key : null;
-      state.query=q;state.mode=mode;state.result=data;
-      state.selected=previousKey ? Math.max(0,data.items.findIndex(item=>item.key===previousKey)) : 0;
-      state.shown=Math.max(4,state.selected+1);state.sort="relevance";state.tab="guide";
-      if (!preserve) {state.answers={};state.checks=new Set();}
-      $("#home-input").value=q;$("#result-input").value=q;
-      renderResults();
-      showView("results");
-      if (mode === "build") ensureGraph().then(() => renderGuide()).catch(() => {});
-    } catch (e) { toast(e.message || "잠시 후 다시 시도해 주세요."); }
-    finally { state.busy=false;buttons.forEach(b => {b.disabled = false;b.classList.remove("loading");b.setAttribute("aria-label","분석 시작");}); }
-  }
-  function sortedItems() {
-    const list = state.mode === "build" ? state.result.items.map((v,i) => ({v,i})) : (state.result.sources || []).map((v,i) => ({v,i}));
-    if (state.sort === "status" && state.mode === "build") {
-      const weight = {REQUIRED:0,MATCH:1,REVIEW:2,CONDITIONAL:3,SHOULD:4,INFO:5,OPPORTUNITY:6,OUT_OF_SCOPE:7};
-      list.sort((a,b) => (weight[a.v.status] ?? 9) - (weight[b.v.status] ?? 9) || a.i-b.i);
+      const rec = { id: `${Date.now()}`, mode, query, attachment: state.attachment, attachmentName: state.attachmentName, answers: {}, questions: [], checks: [], notice: "" };
+      if (mode === "build") {
+        rec.result = await api("/api/build", { spec: text, answers: {} });
+        collectQuestions(rec);
+      } else await askLaw(rec, text);
+      save(rec);
+      state.rec = rec;
+      navigate("#result", { id: rec.id });
+    } catch (e) {
+      showError(e.message);
+    } finally {
+      setBusy(false);
     }
-    return list;
   }
-  function renderResults() {
-    const items = sortedItems();
-    $("#evidence-count").textContent = state.mode === "build" ? `${items.length}개의 관련 근거가 확인되었습니다.` : `${items.length}개의 답변 근거가 확인되었습니다.`;
-    $("#sort-button").hidden = state.mode !== "build";
-    $("#sort-button").textContent = state.sort === "relevance" ? "관련도순⌄" : "판정순⌄";
-    $("#evidence-list").innerHTML = items.slice(0,state.shown).map(({v,i},n) => state.mode === "build" ? `
-      <button class="evidence-card ${i===state.selected?"selected":""}" type="button" data-evidence="${i}" aria-pressed="${i===state.selected}">
-        <span class="card-index">${n+1}</span><span class="card-content"><span class="card-top"><span>${esc(articleName(v))}</span><span class="status-badge status-${statusClass(v.status)}">${statusName[v.status] || "REFERENCE"}</span></span><h3>${esc(lawLabel(v))}</h3><p>${esc(firstRecord(v)?.summary || v.summary)}</p></span><span class="card-arrow">${icon("chevron")}</span>
-      </button>` : `
-      <button class="evidence-card ${i===state.selected?"selected":""}" type="button" data-evidence="${i}" aria-pressed="${i===state.selected}">
-        <span class="card-index">${n+1}</span><span class="card-content"><span class="card-top"><span>${esc(v.document || "근거 문서")}</span><span class="status-badge status-reference">SOURCE</span></span><h3>${esc(v.article || v.source_id || "관련 조문")}</h3><p>${esc(v.content)}</p></span><span class="card-arrow">${icon("chevron")}</span>
-      </button>`).join("") || '<div class="empty-state">관련 근거가 없습니다.</div>';
-    $("#more-button").hidden = items.length <= state.shown;
-    renderGuide();
+
+  // 답변을 만들지 못하면 조문 원문 검색으로 대신하고, 그 사실을 결과 화면에 계속 남긴다
+  async function askLaw(rec, question) {
+    let notice = "";
+    try {
+      rec.result = await api("/ask", { question });
+      if (rec.result.sources?.length) return;
+      notice = rec.result.answer;
+    } catch (e) {
+      if (e.status !== 502 && e.status !== 503) throw e;
+      notice = "지금은 답변 생성 기능에 연결할 수 없어요.";
+    }
+    rec.result = await api("/api/law-search", { question });
+    rec.notice = rec.result.sources?.length ? `${notice} 대신 질문과 관련된 조문 원문을 찾았어요. 적용 여부는 판단하지 않은 결과예요.` : rec.result.answer;
   }
-  function renderGuide() {
-    const guide = $("#guide-content"), graph = $("#graph-content");
-    guide.hidden = state.tab !== "guide"; graph.hidden = state.tab !== "graph";
-    document.querySelectorAll("[data-guide-tab]").forEach(b => {const active=b.dataset.guideTab===state.tab;b.classList.toggle("active",active);b.setAttribute("aria-selected",String(active));});
-    if (state.tab === "graph") {renderGraphTab();return;}
-    const item = current();
-    if (!item) { guide.innerHTML = '<div class="empty-state"><h3>근거를 찾지 못했습니다</h3><p>다른 질문으로 다시 점검해 주세요.</p></div>'; return; }
-    if (state.mode === "ask") { renderAnswer(item); return; }
-    const rec = firstRecord(item);
-    const related = records(item).slice(0,4);
-    const note = (item.notes || []).filter(Boolean);
-    const checklist = [...(item.checklist || [])];
-    const todo = (state.result.todo || []).filter(t => t.key === item.key);
-    for (const t of todo) if (!checklist.some(x => x.includes(t.title))) checklist.push(`${t.title} — ${t.desc}`);
-    const info = note.length ? note.join(" ") : item.summary;
-    const key = `${state.query}:${item.key}`;
-    guide.innerHTML = `
-      <div class="guide-card">
-        <div class="guide-law-head">${icon("doc")}<div><p class="law-source">${esc(articleName(item))}</p><h3>${esc(lawLabel(item))}</h3><p>${esc(rec?.summary || item.summary)}</p></div><div class="guide-law-actions"><span class="status-badge status-${statusClass(item.status)}">${statusName[item.status] || "REFERENCE"}</span>${rec?.id ? `<button class="outline-button" type="button" data-open-law="${esc(rec.id)}">${icon("link")}조문 원문 보기</button>` : ""}</div></div>
-        <div class="guide-block"><h4>${icon("doc")}판정 상태</h4><div class="status-alert ${statusClass(item.status)}"><span>!</span><div><b>${esc(statusKo[item.status] || "관련 근거")}</b><p>${esc(item.summary || rec?.summary || "")}</p></div></div></div>
-        <div class="guide-block"><h4>${icon("info")}적용 이유</h4><p>${esc(info)}</p></div>
-        <div class="guide-bottom"><div class="mini-panel"><h4>${icon("check")}개발 체크리스트</h4><ul class="checklist">${checklist.length ? checklist.map((c,i) => {const checked=state.checks.has(`${key}:${i}`);return `<li><input type="checkbox" id="check-${i}" data-check="${i}" ${checked?"checked":""}><label for="check-${i}">${esc(c)}</label></li>`}).join("") : '<li>이 항목에 지정된 추가 작업이 없습니다.</li>'}</ul></div><div class="mini-panel"><h4>${icon("network")}근거 체인</h4><ol class="chain-list">${related.map((r,i) => `<li><span class="chain-number">${i+1}</span><button type="button" data-open-law="${esc(r.id)}">${esc(r.ref_label || r.title)}<small>${esc(r.summary || r.title)}</small></button></li>`).join("") || '<li>연결된 세부 조문이 없습니다.</li>'}</ol></div></div>
-        ${item.question?.options?.length ? `<div class="guide-block followup"><h4>${icon("info")}추가 확인이 필요해요</h4><p>${esc(item.question.text)}</p><div class="answer-options">${item.question.options.map(o=>`<button type="button" data-answer-id="${esc(item.question.id)}" data-answer="${esc(o.value)}" ${item.question.answer===o.value?"class='active'":""}>${esc(o.label)}</button>`).join("")}</div></div>` : ""}
-        <details class="source-details"><summary>조문 내용 펼쳐 보기</summary><p>${esc(rec?.text || "표시할 조문 원문이 없습니다.")}</p></details>
-      </div>${renderGraphPreview(item)}`;
+
+  // ── 결과 (공통) ─────────────────────────────────
+  function renderResult() {
+    const rec = state.rec, m = MODES[rec.mode];
+    $("#query-label").textContent = m.label;
+    $("#query-text").textContent = rec.query + (rec.attachmentName ? ` (첨부: ${rec.attachmentName})` : "");
+    $("#edit-query").textContent = m.edit;
+    rec.mode === "build" ? renderBuild() : renderAnswer();
   }
-  function renderAnswer(source) {
-    const all = state.result.sources || [];
-    $("#guide-content").innerHTML = `<div class="guide-card"><div class="guide-law-head">${icon("doc")}<div><p class="law-source">${esc(source.document)}</p><h3>${esc(source.article || "법령 답변")}</h3><p>${esc(source.content?.slice(0,130))}</p></div></div><div class="guide-block"><h4>${icon("info")}법률 질문 답변</h4><div class="answer-block">${esc(state.result.answer)}</div></div><div class="guide-block"><h4>${icon("doc")}근거 원문</h4><p>${esc(source.content)}</p></div><div class="guide-bottom"><div class="mini-panel"><h4>인용 출처</h4>${all.map((s,i)=>`<div class="source-row"><span class="chain-number">${i+1}</span><button type="button" data-evidence="${i}">${esc(s.document)} · ${esc(s.article)}</button></div>`).join("")}</div></div></div>`;
+
+  // ── 서비스 점검 결과 ─────────────────────────────
+  function collectQuestions(rec) {
+    for (const item of rec.result.items) {
+      const q = item.question;
+      if (q?.options?.length && !rec.questions.some((x) => x.id === q.id)) rec.questions.push({ id: q.id, text: q.text, help: q.help, options: q.options });
+    }
   }
+
+  // 답을 고르면 판정에서 질문이 사라지기도 하므로, 답한 질문은 따로 남겨 두고 바꿀 수 있게 한다
+  function visibleQuestions(rec) {
+    const live = new Set(rec.result.items.map((i) => i.question?.id).filter(Boolean));
+    return rec.questions.filter((q) => live.has(q.id) || rec.answers[q.id]);
+  }
+
+  function selectedItem(rec) {
+    const items = rec.result.items;
+    return items.find((i) => i.key === rec.selected)
+      || Object.keys(STATUS).map((s) => items.find((i) => i.status === s)).find(Boolean) || items[0];
+  }
+
+  function renderBuild() {
+    const rec = state.rec, items = rec.result.items, required = countOf(rec.result, "REQUIRED");
+    const questions = visibleQuestions(rec), open = questions.filter((q) => !rec.answers[q.id]).length;
+    const groups = Object.keys(STATUS).map((s) => [s, items.filter((i) => i.status === s)]).filter(([, list]) => list.length);
+    const lead = open ? `아래 질문 ${open}개에 답하면 판정이 더 분명해져요.`
+      : countOf(rec.result, "CONDITIONAL") ? "조건부 항목은 조건에 해당하는지 확인해 주세요." : "아래 항목에서 근거와 할 일을 확인해 주세요.";
+    const current = selectedItem(rec);
+    $("#result-body").innerHTML = `
+      <section class="summary">
+        <h1>${required ? `지금 바로 검토할 의무는 <em>${required}건</em>이에요` : "지금 정보로는 필수 검토 항목이 없어요"}</h1>
+        <p>${lead}</p>
+        <p class="change-note" role="status">${esc(state.note)}</p>
+        <ul class="counts">${groups.map(([s, list]) => `<li class="status-badge status-${STATUS[s].cls}">${STATUS[s].name} ${list.length}</li>`).join("")}</ul>
+        ${questions.length ? `<div class="questions">${questions.map((q, i) => renderQuestion(q, i, rec.answers[q.id])).join("")}</div>` : ""}
+      </section>
+      <div class="results-grid">
+        <section class="panel item-list" id="item-list" aria-label="점검 항목">${groups.map(([s, list]) => `
+          <h2><span class="status-badge status-${STATUS[s].cls}">${STATUS[s].name}</span><span>${list.length}건</span></h2>
+          ${list.map((i) => `<button class="item-row" type="button" data-item="${esc(i.key)}" ${i === current ? 'aria-current="true"' : ""}><strong>${esc(i.summary)}</strong><small>${esc(sourceName(i))}</small></button>`).join("")}`).join("")}
+        </section>
+        <section class="panel guide" id="guide" aria-label="선택한 항목" tabindex="-1">${current ? renderGuide(current) : ""}</section>
+      </div>`;
+  }
+
+  function renderQuestion(q, index, answer) {
+    return `<fieldset class="question ${answer ? "answered" : ""}">
+      <legend><span>질문 ${index + 1}</span> ${esc(q.text)}</legend>
+      <div class="answer-options">${q.options.map((o) => `<button type="button" data-question="${esc(q.id)}" data-answer="${esc(o.value)}" aria-pressed="${answer === o.value}">${esc(o.label)}</button>`).join("")}</div>
+      ${q.help ? `<details><summary>왜 묻나요?</summary><p>${esc(q.help)}</p></details>` : ""}
+      ${answer ? `<button class="text-button" type="button" data-question="${esc(q.id)}" data-answer="">답변 취소</button>` : ""}
+    </fieldset>`;
+  }
+
+  function todoOf(item) {
+    if (item.checklist?.length) return item.checklist;
+    return (state.rec.result.todo || []).filter((t) => t.key === item.key).map((t) => `${t.title}: ${t.desc}`);
+  }
+
+  function renderGuide(item) {
+    const rec = state.rec, todo = todoOf(item), notes = (item.notes || []).filter(Boolean), recs = records(item);
+    const asks = item.question && !rec.answers[item.question.id];
+    return `
+      <button class="text-button back-to-list" type="button" data-back-to-list>← 항목 목록으로</button>
+      ${badge(item)}
+      <h2>${esc(item.summary)}</h2>
+      <p class="law-source">${esc(sourceName(item))}</p>
+      ${asks ? '<p class="guide-note">위 질문에 답하면 이 항목의 판정이 정해져요.</p>' : ""}
+      ${todo.length ? `<div class="guide-head"><h3>할 일</h3><button class="outline-button" type="button" data-copy>할 일 복사</button></div>
+      <ul class="checklist">${todo.map((c, i) => `<li><label><input type="checkbox" data-check="${i}" ${rec.checks.includes(`${item.key}:${i}`) ? "checked" : ""}><span>${esc(plain(c))}</span></label></li>`).join("")}</ul>` : ""}
+      ${notes.length ? `<details class="fold" ${todo.length ? "" : "open"}><summary>이렇게 판정한 이유</summary><ul>${notes.map((n) => `<li>${esc(plain(n))}</li>`).join("")}</ul></details>` : ""}
+      ${recs.map((r, i) => `<details class="fold" ${i ? "" : "open"}><summary>${i ? "함께 볼 조문" : "조문 원문"} <small>${esc(r.doc_short)} ${esc(r.ref_label || r.title)}</small></summary><p class="law-text">${esc(r.text || "표시할 조문 원문이 없습니다.")}</p></details>`).join("")}
+      ${recs.length ? `<details class="fold" data-graph><summary>연결된 조문 보기</summary><div class="graph-slot"></div></details>` : ""}`;
+  }
+
+  async function answerQuestion(id, value) {
+    if (state.busy) return;
+    const rec = state.rec, answers = { ...rec.answers };
+    value ? (answers[id] = value) : delete answers[id];
+    if (id === "domestic_office" && value !== "no") delete answers.threshold;   // 국내 영업소가 있으면 묻지 않는 후속 질문
+    const before = countOf(rec.result, "REQUIRED");
+    setBusy(true);
+    try {
+      rec.result = await api("/api/build", { spec: rec.query + rec.attachment, answers });
+      rec.answers = answers;
+      collectQuestions(rec);
+      save(rec);
+      if (state.rec !== rec || $("#results-view").hidden) return;
+      const after = countOf(rec.result, "REQUIRED");
+      state.note = `답변을 반영했어요. ${before === after ? `필수 검토는 그대로 ${after}건이에요.` : `필수 검토가 ${before}건에서 ${after}건으로 바뀌었어요.`}`;
+      renderBuild();
+      const target = [...$$("[data-question]")].find((b) => b.dataset.question === id && (!value || b.dataset.answer === value));
+      target?.focus({ preventScroll: true });
+    } catch (e) {
+      toast(e.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function selectItem(key) {
+    state.rec.selected = key;
+    save(state.rec);
+    $$("[data-item]").forEach((b) => (b.dataset.item === key ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current")));
+    const guide = $("#guide");
+    guide.innerHTML = renderGuide(selectedItem(state.rec));
+    if (matchMedia("(max-width: 950px)").matches) {   // 한 줄 배치에서는 상세가 목록 아래에 있어 직접 옮겨 준다
+      guide.scrollIntoView({ block: "start" });
+      guide.focus({ preventScroll: true });
+    }
+  }
+
+  async function copyTodo() {
+    const item = selectedItem(state.rec);
+    const text = [`${item.summary} (${sourceName(item)})`, ...todoOf(item).map((c) => `- [ ] ${plain(c)}`)].join("\n");
+    try { await navigator.clipboard.writeText(text); toast("할 일을 복사했어요."); }
+    catch { toast("복사하지 못했어요. 할 일을 직접 선택해 복사해 주세요."); }
+  }
+
+  // ── 법률 질문 결과 ───────────────────────────────
+  // 답변의 [S3] 표기를 오른쪽 근거 목록의 순번으로 바꾼다
+  function withRefs(text, sources) {
+    return esc(text).replace(/\s*\[S(\d+)\]/g, (all, n) => {
+      const i = sources.findIndex((s) => s.source_id === `S${n}`);
+      return i < 0 ? all : `<button class="ref" type="button" data-ref="${i}" aria-label="근거 ${i + 1} 보기">${i + 1}</button>`;
+    });
+  }
+
+  function renderAnswerText(text, sources) {
+    return String(text || "").split(/\n+/).map((s) => s.trim()).filter(Boolean).map((block) => {
+      const head = block.match(/^\W{0,4}(조문의 의미|개발 시 확인할 조건 또는 작업|개발 시 확인할 조건|개발 시 확인할 작업)\W{0,4}?(?:[:：]\s*\**\s*|\**$)/);
+      const body = head ? block.slice(head[0].length).trim() : block;
+      const title = head ? `<h2>${head[1]}</h2>` : "";
+      const parts = body.split(/(?:^|\s)(?=\d{1,2}\)\s)/).filter(Boolean);
+      const first = parts.findIndex((p) => /^1\)\s/.test(p));
+      const listed = first >= 0 && parts.slice(first).length > 1 && parts.slice(first).every((p, i) => p.startsWith(`${i + 1}) `));
+      if (!listed) return title + (body ? `<p>${withRefs(body, sources)}</p>` : "");
+      const intro = parts.slice(0, first).join(" ");
+      return `${title}${intro ? `<p>${withRefs(intro, sources)}</p>` : ""}<ol>${parts.slice(first).map((p) => `<li>${withRefs(p.replace(/^\d+\)\s/, ""), sources)}</li>`).join("")}</ol>`;
+    }).join("");
+  }
+
+  function renderAnswer() {
+    const { result, notice } = state.rec, sources = result.sources || [];
+    $("#result-body").innerHTML = `<div class="answer-grid">
+      <section class="panel answer" aria-label="답변">
+        <h1>${notice ? (sources.length ? "관련 조문을 찾았어요" : "관련 조문을 찾지 못했어요") : "답변"}</h1>
+        ${notice ? `<p class="guide-note">${esc(notice)}</p>` : renderAnswerText(result.answer, sources)}
+        ${result.mode === "service" ? "" : '<p class="next-step">내 서비스에 적용되는지 알고 싶다면 <a href="#check">서비스 점검하기</a></p>'}
+      </section>
+      <section class="panel sources-panel" aria-label="근거 조문">
+        <h2>근거 조문 ${sources.length}개</h2>
+        ${sources.map((s, i) => `<article class="source-card" id="source-${i}" tabindex="-1">
+          <h3><span class="ref">${i + 1}</span>${esc(s.document)} ${esc(s.article)}</h3>
+          <p class="law-text">${esc(s.content)}</p>
+          <a href="#library:${encodeURIComponent(s.chunk_id)}" data-graph-link="${esc(s.chunk_id)}" hidden>관계도에서 보기</a>
+        </article>`).join("") || '<p class="muted">표시할 조문이 없습니다. 법령 이름이나 핵심 용어로 다시 질문해 주세요.</p>'}
+      </section></div>`;
+    ensureGraph().then((g) => {
+      const ids = new Set(g.nodes.map((n) => n.id));
+      $$("[data-graph-link]").forEach((a) => (a.hidden = !ids.has(a.dataset.graphLink)));
+    }).catch(() => {});
+  }
+
+  function showSource(i) {
+    const card = $(`#source-${i}`);
+    $$(".source-card").forEach((c) => c.classList.toggle("on", c === card));
+    card.scrollIntoView({ block: "nearest" });
+    card.focus({ preventScroll: true });
+  }
+
+  // ── 연결된 조문 (작은 관계도) ─────────────────────
   async function ensureGraph() {
     if (state.graph) return state.graph;
-    if (!state.graphLoading) state.graphLoading = fetch("/api/graph").then(r => {if (!r.ok) throw Error("관계도를 불러오지 못했습니다.");return r.json();}).then(data => {state.graph=data;return data;}).finally(()=>state.graphLoading=null);
+    state.graphLoading ||= fetch("/api/graph")
+      .then((r) => { if (!r.ok) throw new Error("관계도를 불러오지 못했습니다."); return r.json(); })
+      .then((data) => (state.graph = data))
+      .finally(() => (state.graphLoading = null));
     return state.graphLoading;
   }
+
   function graphSelection(item) {
-    const graph = state.graph;
-    const primary = firstRecord(item);
-    if (!graph || !primary) return null;
-    const byId = new Map(graph.nodes.map(node => [node.id, node]));
-    const root = byId.get(primary.id);
+    const { nodes, edges } = state.graph, byId = new Map(nodes.map((n) => [n.id, n]));
+    const recs = records(item), root = byId.get(recs[0]?.id);
     if (!root) return null;
-    const relevant = new Set(records(item).map(record => record.id));
-    const neighbors = graph.edges
-      .filter(edge => edge.source === root.id || edge.target === root.id)
-      .map(edge => ({
-        node: byId.get(edge.source === root.id ? edge.target : edge.source),
-        type: edge.type,
-      }))
-      .filter(entry => entry.node)
-      .sort((a, b) =>
-        Number(relevant.has(b.node.id)) - Number(relevant.has(a.node.id)) ||
-        Number(b.node.kind === "provision") - Number(a.node.kind === "provision") ||
-        a.node.id.localeCompare(b.node.id)
-      );
-    const seen = new Set(neighbors.map(entry => entry.node.id));
-    for (const record of records(item).slice(1)) {
-      const node = byId.get(record.id);
-      if (node && !seen.has(node.id)) {
-        neighbors.push({node, type:"REFERS"});
-        seen.add(node.id);
-      }
-    }
-    return {root, neighbors:neighbors.slice(0, 8)};
+    const relevant = new Set(recs.map((r) => r.id)), seen = new Set([root.id]), found = [];
+    const add = (node) => { if (node && !seen.has(node.id)) { seen.add(node.id); found.push(node); } };
+    edges.forEach((e) => { if (e.source === root.id) add(byId.get(e.target)); else if (e.target === root.id) add(byId.get(e.source)); });
+    found.sort((a, b) => Number(relevant.has(b.id)) - Number(relevant.has(a.id)) || Number(b.kind === "provision") - Number(a.kind === "provision") || a.id.localeCompare(b.id));
+    recs.forEach((r) => add(byId.get(r.id)));
+    return { root, neighbors: found.slice(0, 6) };
   }
-  function renderGraphPreview(item, expanded = false) {
-    if (!state.graph) return "";
+
+  const shorten = (value, max) => { const t = String(value || "").trim(); return t.length > max ? `${t.slice(0, max - 1)}…` : t; };
+  function wrap(value, max) {
+    const text = String(value || "").trim().replace(/\s+/g, " ");
+    if (text.length <= max) return [text, ""];
+    const space = text.lastIndexOf(" ", max), cut = space >= max - 4 ? space : max;
+    return [text.slice(0, cut).trim(), shorten(text.slice(cut), max)];
+  }
+
+  function graphPreview(item) {
     const g = graphSelection(item);
-    if (!g) return "";
-    const entries = g.neighbors.slice(0, expanded ? 8 : 6);
-    const height = expanded ? 450 : 370;
-    const rowGap = expanded ? 100 : 112;
-    const rowStart = expanded ? 23 : 25;
-    const rootY = Math.round(height / 2);
-    const shorten = (value, max) => {const text = String(value || "").trim();return text.length > max ? text.slice(0,max - 1) + "…" : text;};
-    const wrap = (value, max = 15) => {
-      let text = String(value || "").trim().replace(/\s+/g, " ");
-      const lines = [];
-      while (text && lines.length < 2) {
-        if (text.length <= max) { lines.push(text); text = ""; break; }
-        const space = text.lastIndexOf(" ", max);
-        const cut = space >= max - 4 ? space : max;
-        lines.push(text.slice(0, cut).trim());
-        text = text.slice(cut).trim();
-      }
-      if (text && lines.length === 2) lines[1] = lines[1].slice(0, max - 1) + "…";
-      return lines;
-    };
-    const rootLabel = g.root.label || g.root.title || "선택한 조문";
-    const rootDetail = g.root.summary || g.root.doc_short || "";
-    const cards = entries.map((entry, index) => {
-      const left = index % 2 === 0;
-      const x = left ? 26 : 596;
-      const y = rowStart + Math.floor(index / 2) * rowGap;
-      const label = shorten(entry.node.label || entry.node.title, 11);
-      const detail = wrap(entry.node.summary || entry.node.doc_short || entry.node.kind);
-      const line = left
-        ? `M 244 ${y + 42} C 290 ${y + 42}, 300 ${rootY}, 315 ${rootY}`
-        : `M 505 ${rootY} C 540 ${rootY}, 556 ${y + 42}, 596 ${y + 42}`;
-      return `<path d="${line}" fill="none" stroke="#b8cee7" stroke-width="1.6"/>
-        <g class="graph-node" data-preview-node="${esc(entry.node.id)}" role="button" tabindex="0" aria-label="${esc(entry.node.doc_short || "관련 항목")} ${esc(entry.node.label || entry.node.title)}">
-          <rect x="${x}" y="${y}" width="218" height="84" rx="12" fill="#fff" stroke="#dfe9f3"/>
-          <circle cx="${x + 21}" cy="${y + 24}" r="7" fill="#7da7d6"/>
-          <text x="${x + 37}" y="${y + 29}" fill="#213f64" font-size="15" font-weight="600">${esc(label)}</text>
-          <text x="${x + 16}" y="${y + 53}" fill="#59738f" font-size="12.5">${esc(detail[0] || "")}</text>
-          <text x="${x + 16}" y="${y + 70}" fill="#59738f" font-size="12.5">${esc(detail[1] || "")}</text>
-        </g>`;
+    if (!g || !g.neighbors.length) return '<p class="muted">이 조문에 연결된 조문이 없습니다.</p>';
+    const height = Math.ceil(g.neighbors.length / 2) * 112 + 22, mid = height / 2;
+    const cards = g.neighbors.map((n, i) => {
+      const left = i % 2 === 0, x = left ? 6 : 596, y = 25 + Math.floor(i / 2) * 112, d = wrap(n.summary || n.doc_short || "", 15);
+      const line = left ? `M 224 ${y + 42} C 280 ${y + 42}, 290 ${mid}, 315 ${mid}` : `M 505 ${mid} C 540 ${mid}, 556 ${y + 42}, 596 ${y + 42}`;
+      return `<path d="${line}" class="link"/><g class="graph-node" data-node="${esc(n.id)}" role="link" tabindex="0" aria-label="${esc(n.doc_short || "")} ${esc(n.label || n.title)}">
+        <rect x="${x}" y="${y}" width="218" height="84" rx="12"/>
+        <text x="${x + 16}" y="${y + 28}" class="t">${esc(shorten(n.label || n.title, 13))}</text>
+        <text x="${x + 16}" y="${y + 51}">${esc(d[0])}</text><text x="${x + 16}" y="${y + 69}">${esc(d[1])}</text></g>`;
     }).join("");
-    const rootLines = wrap(rootDetail, 14);
-    const root = `<g class="graph-node" data-preview-node="${esc(g.root.id)}" role="button" tabindex="0" aria-label="${esc(g.root.doc_short || "선택한 조문")} ${esc(rootLabel)}">
-      <rect x="315" y="${rootY - 55}" width="190" height="110" rx="15" fill="#eef5fd" stroke="#9bbde2" stroke-width="1.5"/>
-      <text x="410" y="${rootY - 24}" text-anchor="middle" fill="#4a77a9" font-size="11.5" font-weight="600">${esc(shorten(g.root.doc_short, 15))}</text>
-      <text x="410" y="${rootY + 1}" text-anchor="middle" fill="#17375d" font-size="17" font-weight="700">${esc(shorten(rootLabel, 11))}</text>
-      <text x="410" y="${rootY + 25}" text-anchor="middle" fill="#4d6b8c" font-size="11.5">${esc(rootLines[0] || "")}</text>
-      <text x="410" y="${rootY + 41}" text-anchor="middle" fill="#4d6b8c" font-size="11.5">${esc(rootLines[1] || "")}</text>
-    </g>`;
-    return `<section class="graph-preview ${expanded ? "expanded" : ""}" aria-label="관련 법령 관계도 미리보기">
-      <div class="graph-preview-head">
-        <div class="graph-preview-heading"><h4>관련 법령 관계도 미리보기</h4><p>선택한 조문과 직접 연결된 근거 ${entries.length}개</p></div>
-        <div class="graph-preview-actions"><span class="graph-preview-mark" aria-hidden="true">${icon("network")}</span><button class="graph-preview-open" type="button" data-library="${esc(g.root.id)}">전체 화면으로 보기 ${icon("link")}</button></div>
-      </div>
-      <div class="graph-preview-stage"><svg class="graph-preview-canvas" viewBox="0 0 820 ${height}" role="img" aria-label="${esc(rootLabel)} 및 연결 근거 ${entries.length}개">${cards}${root}</svg></div>
-      <p class="graph-preview-hint">조문을 선택하면 전체 관계도에서 연결 근거를 볼 수 있습니다.</p>
-    </section>`;
+    const d = wrap(g.root.summary, 14);
+    return `<div class="graph-stage"><svg viewBox="0 0 820 ${height}" role="group" aria-label="연결된 조문 ${g.neighbors.length}개">${cards}
+      <g class="root"><rect x="315" y="${mid - 55}" width="190" height="110" rx="15"/>
+      <text x="410" y="${mid - 24}">${esc(shorten(g.root.doc_short, 15))}</text><text x="410" y="${mid + 1}" class="t">${esc(shorten(g.root.label || g.root.title, 11))}</text>
+      <text x="410" y="${mid + 25}">${esc(d[0])}</text><text x="410" y="${mid + 42}">${esc(d[1])}</text></g></svg></div>
+      <a href="#library:${encodeURIComponent(g.root.id)}">전체 관계도에서 보기</a>`;
   }
-  function renderGraphTab() {
-    const item=current();
-    if (state.mode !== "build") {$("#graph-content").innerHTML='<div class="empty-state">서비스 점검 결과에서 관계도를 볼 수 있습니다.</div>';return;}
-    if (!state.graph) {$("#graph-content").innerHTML='<div class="graph-card"><div class="empty-state">관계도를 불러오는 중입니다.</div></div>';ensureGraph().then(renderGraphTab).catch(e=>{$("#graph-content").innerHTML=`<div class="empty-state">${esc(e.message)}</div>`});return;}
-    const preview=renderGraphPreview(item,true);
-    $("#graph-content").innerHTML=preview || '<div class="empty-state">이 조문에 연결된 관계가 없습니다.</div>';
+
+  async function openGraph(details) {
+    const slot = details.querySelector(".graph-slot"), item = selectedItem(state.rec);
+    if (!details.open || slot.innerHTML) return;
+    slot.innerHTML = '<p class="muted">불러오는 중입니다.</p>';
+    try { await ensureGraph(); slot.innerHTML = graphPreview(item); }
+    catch (e) { slot.innerHTML = ""; details.open = false; toast(e.message); }
   }
-  function renderArticleList(q="") {
-    if (!state.graph) return;
-    const n=q.trim().toLowerCase().replace(/\s/g,"");
-    const rows=state.graph.nodes.filter(x=>x.kind==="provision"&&(!n||[x.label,x.title,x.summary,x.text,x.doc_short].some(v=>String(v||"").toLowerCase().replace(/\s/g,"").includes(n)))).slice(0,80);
-    $("#article-list").innerHTML=rows.map(x=>`<div class="article-row"><div><b>${esc(x.doc_short)} ${esc(x.label)}</b><p>${esc(x.summary||x.title)}</p></div><button type="button" data-open-law="${esc(x.id)}">관계도 보기 →</button></div>`).join("") || '<div class="empty-state">찾는 조문이 없습니다.</div>';
+
+  // ── 법령 찾기 ───────────────────────────────────
+  function libraryTab(list) {
+    $("#library-list-view").hidden = !list;
+    $("#library-graph-view").hidden = list;
+    [["#library-list-tab", list], ["#library-graph-tab", !list]].forEach(([id, on]) => { $(id).classList.toggle("active", on); $(id).setAttribute("aria-pressed", String(on)); });
   }
+
   async function showLibraryList() {
-    $("#library-list-tab").classList.add("active");$("#library-graph-tab").classList.remove("active");
-    $("#library-graph-view").hidden=true;$("#library-list-view").hidden=false;
-    $("#library-list-view").innerHTML='<input id="article-search" class="article-search" type="search" placeholder="법령명, 조문, 키워드 검색"><div id="article-list"></div>';
-    try {await ensureGraph();renderArticleList();} catch(e) {$("#article-list").innerHTML=`<div class="empty-state">${esc(e.message)}</div>`;}
+    libraryTab(true);
+    const view = $("#library-list-view");
+    if (view.querySelector("#article-search")) return;
+    view.innerHTML = '<p class="muted">조문을 불러오는 중입니다.</p>';
+    try {
+      const g = await ensureGraph();
+      const docs = g.docs.filter((d) => d.count);
+      view.innerHTML = `<input id="article-search" class="article-search" type="search" aria-label="조문 검색" placeholder="예: 고지, 과태료, 제31조" autocomplete="off">
+        <div class="doc-filter" role="group" aria-label="문서 고르기"><button type="button" data-doc-filter="" aria-pressed="true">전체</button>${docs.map((d) => `<button type="button" data-doc-filter="${esc(d.id)}" aria-pressed="false">${esc(d.short)}</button>`).join("")}</div>
+        <p class="muted" id="article-count" role="status"></p><div id="article-list"></div>`;
+      state.doc = "";
+      renderArticleList();
+    } catch (e) { view.innerHTML = `<p class="muted">${esc(e.message)}</p>`; }
   }
-  function showLibraryGraph() {
-    $("#library-list-tab").classList.remove("active");$("#library-graph-tab").classList.add("active");
-    $("#library-graph-view").hidden=false;$("#library-list-view").hidden=true;
-    window.JomunLibrary?.open();
+
+  function renderArticleList() {
+    const norm = (v) => String(v || "").toLowerCase().replace(/\s/g, ""), key = norm($("#article-search").value);
+    const head = (x) => (key && [x.doc_short + x.label, x.title, x.summary].some((v) => norm(v).includes(key)) ? 0 : 1);
+    const rows = state.graph.nodes.filter((x) => x.kind === "provision" && (!state.doc || x.doc === state.doc)
+      && (!key || head(x) === 0 || norm(x.text).includes(key))).sort((a, b) => head(a) - head(b));
+    $("#article-count").textContent = `조문 ${rows.length}개`;
+    $("#article-list").innerHTML = rows.map((x) => `<details class="article-row"><summary><b>${esc(x.summary || x.title)}</b><small>${esc(x.doc_short)} ${esc(x.label)}</small></summary>
+      <p class="law-text">${esc(x.text)}</p><a href="#library:${encodeURIComponent(x.id)}">관계도에서 보기</a></details>`).join("")
+      || '<p class="empty-state">찾는 조문이 없어요. 다른 낱말로 검색해 보세요.</p>';
   }
+
+  function showLibraryGraph(id) {
+    libraryTab(false);   // 관계도는 보이는 상태에서 처음 그려야 글자 폭을 잴 수 있다
+    window.JomunLibrary?.open().then(() => id && window.JomunLibrary.focus(id));
+  }
+
+  // ── 이벤트 ─────────────────────────────────────
   function bind() {
-    $("#go-home").addEventListener("click",()=>showView("home"));
-    $("#bell").addEventListener("click",()=>toast("새 알림이 없습니다."));
-    $("#profile").addEventListener("click",()=>toast("조문.py · AI Legal Build Checker"));
-    $("#home-form").addEventListener("submit",e=>{e.preventDefault();submit($("#home-input").value);});
-    $("#result-form").addEventListener("submit",e=>{e.preventDefault();submit($("#result-input").value);});
-    document.querySelectorAll("[data-suggestion]").forEach(b=>b.addEventListener("click",()=>{ $("#home-input").value=b.dataset.suggestion;submit(b.dataset.suggestion,b.dataset.mode); }));
-    document.querySelectorAll("[data-attach]").forEach(b=>b.addEventListener("click",()=>$("#text-file").click()));
-    $("#text-file").addEventListener("change",async e=>{const file=e.target.files?.[0];if(!file)return;if(file.size>1000){toast("현재 텍스트 첨부는 450자 이내만 지원합니다.");return;}const content=await file.text();if(content.length>450){toast("현재 텍스트 첨부는 450자 이내만 지원합니다.");return;}state.attachment=`\n첨부 파일 ${file.name}: ${content}`;state.attachmentName=file.name;renderAttachment();toast(`${file.name} 내용을 입력에 추가했습니다.`);});
-    document.addEventListener("click",e=>{if(!e.target.closest("[data-remove-attachment]"))return;state.attachment="";state.attachmentName="";$("#text-file").value="";renderAttachment();});
-    $("#evidence-list").addEventListener("click",e=>{const b=e.target.closest("[data-evidence]");if(!b)return;state.selected=Number(b.dataset.evidence);renderResults();});
-    $("#sort-button").addEventListener("click",()=>{state.sort=state.sort==="relevance"?"status":"relevance";renderResults();});
-    $("#more-button").addEventListener("click",()=>{state.shown+=4;renderResults();});
-    document.querySelectorAll("[data-guide-tab]").forEach(b=>b.addEventListener("click",()=>{state.tab=b.dataset.guideTab;renderGuide();}));
-    $("#guide-content").addEventListener("click",guideClick);$("#graph-content").addEventListener("click",guideClick);
-    [$("#guide-content"), $("#graph-content")].forEach(container => container.addEventListener("keydown", e => {
-      if ((e.key !== "Enter" && e.key !== " ") || !e.target.matches("[data-preview-node]")) return;
+    const input = $("#home-input");
+    $("#go-home").addEventListener("click", () => navigate(MODES.build.hash));
+    window.addEventListener("popstate", route);
+    document.addEventListener("click", (e) => {   // 화면 안 링크: 같은 주소를 다시 눌러도 동작하고, 옮기면 맨 위에서 시작한다
+      const a = e.target.closest('a[href^="#"]');
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
       e.preventDefault();
-      showView("library", e.target.dataset.previewNode);
-    }));
-    $("#guide-content").addEventListener("change",e=>{const c=e.target.closest("[data-check]");if(!c)return;const key=`${state.query}:${current().key}:${c.dataset.check}`;c.checked?state.checks.add(key):state.checks.delete(key);});
-    $("#library-list-tab").addEventListener("click",showLibraryList);
-    $("#library-graph-tab").addEventListener("click",showLibraryGraph);
-    $("#library-list-view").addEventListener("input",e=>{if(e.target.id==="article-search")renderArticleList(e.target.value);});
-    $("#library-list-view").addEventListener("click",e=>{const b=e.target.closest("[data-open-law]");if(b){showLibraryGraph();window.JomunLibrary?.open().then(()=>window.JomunLibrary?.focus(b.dataset.openLaw));}});
+      navigate(a.getAttribute("href"));
+    });
+
+    $("#home-form").addEventListener("submit", (e) => { e.preventDefault(); submit(); });
+    input.addEventListener("input", () => { showError(""); updateInput(); });
+    input.addEventListener("keydown", (e) => {   // 한글 조합 중의 Enter와 터치 자판의 줄바꿈은 그대로 둔다
+      if (e.key !== "Enter" || e.shiftKey || e.isComposing || matchMedia("(pointer: coarse)").matches) return;
+      e.preventDefault();
+      submit();
+    });
+    $("#home-view").addEventListener("click", (e) => {
+      const mode = e.target.closest("[data-mode]"), example = e.target.closest("[data-example]");
+      if (mode && !state.busy) { history.replaceState(null, "", MODES[mode.dataset.mode].hash); route(); input.focus(); }
+      if (example && !state.busy) { input.value = MODES[state.mode].examples[example.dataset.example][1]; clearAttachment(); submit(); }
+      if (e.target.closest("[data-remove-attachment]")) clearAttachment();
+    });
+    $("#attach").addEventListener("click", () => $("#text-file").click());
+    $("#text-file").addEventListener("change", (e) => attachFile(e.target.files?.[0]));
+
+    $("#edit-query").addEventListener("click", () => {
+      const rec = state.rec;
+      input.value = rec.query;
+      state.attachment = rec.attachment;
+      state.attachmentName = rec.attachmentName;
+      navigate(MODES[rec.mode].hash);
+      input.focus();
+    });
+    const body = $("#result-body");
+    body.addEventListener("click", (e) => {
+      const on = (sel) => e.target.closest(sel);
+      const q = on("[data-question]"), item = on("[data-item]"), ref = on("[data-ref]"), node = on("[data-node]");
+      if (q) answerQuestion(q.dataset.question, q.dataset.answer);
+      else if (item) selectItem(item.dataset.item);
+      else if (ref) showSource(ref.dataset.ref);
+      else if (node) navigate(`#library:${encodeURIComponent(node.dataset.node)}`);
+      else if (on("[data-copy]")) copyTodo();
+      else if (on("[data-back-to-list]")) $("#item-list").scrollIntoView({ block: "start" });
+    });
+    body.addEventListener("keydown", (e) => {
+      const node = e.target.closest("[data-node]");
+      if (node && e.key === "Enter") navigate(`#library:${encodeURIComponent(node.dataset.node)}`);
+    });
+    body.addEventListener("change", (e) => {
+      if (!e.target.dataset.check) return;
+      const rec = state.rec, key = `${selectedItem(rec).key}:${e.target.dataset.check}`;
+      rec.checks = e.target.checked ? [...rec.checks, key] : rec.checks.filter((k) => k !== key);
+      save(rec);
+    });
+    body.addEventListener("toggle", (e) => { if (e.target.matches("[data-graph]")) openGraph(e.target); }, true);
+
+    $("#library-list-tab").addEventListener("click", showLibraryList);
+    $("#library-graph-tab").addEventListener("click", () => showLibraryGraph());
+    $("#library-list-view").addEventListener("input", (e) => { if (e.target.id === "article-search") renderArticleList(); });
+    $("#library-list-view").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-doc-filter]");
+      if (!b) return;
+      state.doc = b.dataset.docFilter;
+      $$("[data-doc-filter]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      renderArticleList();
+    });
   }
-  function guideClick(e) {
-    const evidence=e.target.closest("[data-evidence]");if(evidence){state.selected=Number(evidence.dataset.evidence);renderResults();return;}
-    const law=e.target.closest("[data-open-law],[data-library],[data-preview-node]");if(law){showView("library",law.dataset.openLaw||law.dataset.library||law.dataset.previewNode);return;}
-    const answer=e.target.closest("[data-answer-id]");if(answer){state.answers[answer.dataset.answerId]=answer.dataset.answer;submit(state.query,"build",true);}
-  }
+
   bind();
-  if (location.hash.startsWith("#library")) {
-    const id=decodeURIComponent(location.hash.split(":").slice(1).join(":"));showView("library",id||null);
-  }
+  route();
 })();
