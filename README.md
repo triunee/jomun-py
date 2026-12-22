@@ -10,9 +10,9 @@ AI 기본법을 물으면 **조문 원문을 근거로** 답하고, 만들려는
 | 팀 프로젝트 | 2026-10-07 ~ 10-08, [`team-final`](https://github.com/triunee/jomun-py/tree/team-final) 태그 | 법령 PDF 청킹, 법률 질의응답 `/ask`, 서비스 점검 `/api/build`, 화면. 원본 저장소 [EOCHAEEUN/jomun-py](https://github.com/EOCHAEEUN/jomun-py) |
 | 개인 고도화 | 2026-11-27 ~ 12-12 | Qdrant 서버 운영과 멱등 적재, 사전 등록한 held-out 평가 두 번, Neo4j 그래프 확장 검색, `/ask` 기본 검색 교체 |
 
-![팀 프로젝트 초기의 서비스 점검 화면](docs/screenshot.png)
+![법률 질문 결과 화면](docs/ext/screenshot-ask.png)
 
-*팀 프로젝트 초기의 서비스 점검 화면입니다. 지금 화면은 구성이 다릅니다.*
+*법률 질문 화면입니다. 법 제33조와 그 절차를 정한 시행령 제25조를 함께 찾아 답하고, 인용한 조문 원문을 보여 줍니다.*
 
 ## 한눈에
 
@@ -97,6 +97,10 @@ flowchart LR
 | 법령 관계도 (`GET /api/graph`) | 조문 사이의 위임·참조·제재 관계 |
 | 조문 원문 검색 (`POST /api/law-search`) | LLM이나 QA 인덱스를 못 쓸 때 화면이 대신 부르는 경로. 답변 없이 관련 조문 원문만 표시 |
 | 조회 | `GET /api/sources` · `/api/examples` · `/api/articles` · `/api/articles/{id}` · `/api/health` |
+
+![서비스 점검 결과 화면](docs/ext/screenshot-build.png)
+
+*서비스 점검 화면입니다. 서비스 설명을 입력하면 관련 조문과 판정, 개발 체크리스트를 보여 줍니다.*
 
 서비스 점검의 판정 상태:
 
