@@ -3,50 +3,64 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>조문.py — AI Legal Build Checker</title>
-  <link rel="stylesheet" href="/static/css/reference.css?v=20261008-4">
-  <link rel="stylesheet" href="/static/css/library.css?v=20261008-graph2">
+  <link rel="stylesheet" href="/static/css/reference.css?v=20261223-1">
+  <link rel="stylesheet" href="/static/css/library.css?v=20261223-1">
 </head>
 <body>
   <svg class="icon-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="icon-doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h8"/></symbol>
-    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
     <symbol id="icon-clip" viewBox="0 0 24 24"><path d="m20 12-8.6 8.6a5 5 0 0 1-7.1-7.1L13 4.8a3.5 3.5 0 0 1 5 5l-8.7 8.7a2 2 0 0 1-2.8-2.8L15 7.2"/></symbol>
-    <symbol id="icon-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8.5-3 8.5h18S18 15 18 8M13.7 20a2 2 0 0 1-3.4 0"/></symbol>
-    <symbol id="icon-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4-6 8-6s6.8 2 8 6"/></symbol>
-    <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
-    <symbol id="icon-link" viewBox="0 0 24 24"><path d="M13 5h6v6m-8 2 8-8M19 14v5H5V5h5"/></symbol>
-    <symbol id="icon-network" viewBox="0 0 24 24"><circle cx="12" cy="4" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="m11 6-5 11m7-11 5 11M7 19h10"/></symbol>
     <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
-    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
     <symbol id="icon-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10h.01"/></symbol>
   </svg>
   <div class="app-shell">
     <header class="topbar">
       <button class="brand" id="go-home" type="button" aria-label="조문.py 홈"><strong>조문.py</strong><span></span><small>AI Legal Build Checker</small></button>
-      <div class="top-actions"><button class="top-icon" id="bell" type="button" aria-label="알림"><svg><use href="#icon-bell"/></svg></button><button class="avatar" id="profile" type="button" aria-label="서비스 안내"><svg><use href="#icon-user"/></svg></button></div>
+      <nav class="main-nav" aria-label="주요 메뉴">
+        <a href="#check" data-nav="build">서비스 점검</a>
+        <a href="#ask" data-nav="ask">법률 질문</a>
+        <a href="#library" data-nav="library">법령 찾기</a>
+      </nav>
     </header>
+
     <main id="home-view" class="home-view">
       <div class="soft-wave wave-one"></div><div class="soft-wave wave-two"></div>
       <div class="home-center">
-        <h1><strong>무엇을</strong> 확인할까요?</h1>
-        <p>AI 서비스와 관련된 법령을 미리 점검해보세요.<br>서비스 설명이나 궁금한 내용을 입력하면, 관련 법령과 적용 가능성을 검토해드립니다.</p>
-        <form class="prompt-bar hero-prompt" id="home-form"><svg class="prompt-doc"><use href="#icon-doc"/></svg><input id="home-input" name="query" type="text" maxlength="1000" autocomplete="off" aria-label="법령 질문 또는 서비스 설명" placeholder="예: 우리 서비스가 고영향 AI에 해당하는지 어떻게 확인하나요?"><button class="attach-button" type="button" data-attach aria-label="텍스트 파일 첨부" title="텍스트 파일 첨부"><svg><use href="#icon-clip"/></svg></button><button class="submit-button" type="submit" aria-label="분석 시작"><svg><use href="#icon-arrow"/></svg></button></form><div class="attachment-pill" hidden></div>
-        <div class="suggestions"><button type="button" data-suggestion="채용 AI가 고영향 AI인지 확인해줘" data-mode="build"><svg><use href="#icon-doc"/></svg>채용 AI가 고영향 AI인지 확인해줘</button><button type="button" data-suggestion="생성형 AI 고지 의무가 궁금해요" data-mode="ask"><span class="scales">⚖</span>생성형 AI 고지 의무가 궁금해요</button><button type="button" data-suggestion="해외 서비스의 국내대리인 필요 여부를 보고 싶어요" data-mode="build"><span class="globe">◎</span>해외 서비스의 국내대리인 필요 여부를 보고 싶어요</button></div>
+        <h1 id="home-title"></h1>
+        <p id="home-lead"></p>
+        <div class="mode-switch" role="group" aria-label="무엇을 할까요">
+          <button type="button" data-mode="build">내 서비스 점검</button>
+          <button type="button" data-mode="ask">법률 질문</button>
+        </div>
+        <form class="ask-box" id="home-form">
+          <textarea id="home-input" name="query" rows="4" aria-labelledby="home-title" aria-describedby="home-count home-error"></textarea>
+          <div class="attachment-pill" id="attachment" hidden></div>
+          <div class="ask-box-foot">
+            <button class="attach-button" id="attach" type="button"><svg aria-hidden="true"><use href="#icon-clip"/></svg><span>텍스트 파일 첨부 <small>(450자 이내)</small></span></button>
+            <span class="count" id="home-count"></span>
+            <button class="submit-button" id="home-submit" type="submit"></button>
+          </div>
+        </form>
+        <p class="form-hint" id="mode-hint" hidden>법률 질문처럼 보여요. <button type="button" data-mode="ask">법률 질문으로 바꾸기</button></p>
+        <p class="form-error" id="home-error" role="alert" hidden></p>
+        <h2 class="example-title">예시로 바로 해 보기</h2>
+        <div class="examples" id="examples"></div>
       </div>
-      <div class="home-mascots"><img src="/static/img/capybara-judge-cutout.png" alt="법령을 살펴보는 카피바라 판사"><img src="/static/img/robot-cutout.png" alt="노트북을 사용하는 로봇"><p>기술이 더 나은 세상을<br>만들 수 있도록,<br>법을 함께 살펴봐요.</p></div>
-      <p class="disclaimer"><svg><use href="#icon-info"/></svg>조문.py는 법령 사전 점검을 돕는 도구로, 법률 자문이 아닙니다. 정확한 해석이 필요한 경우 전문가의 자문을 받으시기 바랍니다.</p>
+      <footer class="home-foot">
+        <p class="disclaimer"><svg aria-hidden="true"><use href="#icon-info"/></svg>조문.py는 법령 사전 점검을 돕는 도구로, 법률 자문이 아닙니다. 정확한 해석이 필요한 경우 전문가의 자문을 받으시기 바랍니다.</p>
+        <div class="home-mascots" aria-hidden="true"><img src="/static/img/capybara-judge-cutout.png" alt=""><img src="/static/img/robot-cutout.png" alt=""></div>
+      </footer>
     </main>
+
     <main id="results-view" class="results-view" hidden>
-      <div class="result-top"><form class="prompt-bar result-prompt" id="result-form"><svg class="prompt-doc"><use href="#icon-doc"/></svg><input id="result-input" name="query" type="text" maxlength="1000" aria-label="질문 수정" autocomplete="off"><button class="attach-button" type="button" data-attach aria-label="텍스트 파일 첨부" title="텍스트 파일 첨부"><svg><use href="#icon-clip"/></svg></button><button class="submit-button" type="submit" aria-label="다시 분석"><svg><use href="#icon-arrow"/></svg></button></form><div class="result-mascots"><img src="/static/img/capybara-judge-cutout.png" alt=""><img src="/static/img/robot-cutout.png" alt=""><p>입력하신 내용을 바탕으로<br>관련 법령과 적용 가이드를<br>분석했어요.</p></div></div><div class="attachment-pill" hidden></div>
-      <div class="results-grid">
-        <section class="evidence-panel"><div class="section-heading"><span class="section-number">02</span><h2>관련 근거</h2><p id="evidence-count">관련 법령을 확인하고 있습니다.</p><button class="soft-button sort-button" id="sort-button" type="button">관련도순⌄</button></div><div class="evidence-list" id="evidence-list"></div><button class="more-button" id="more-button" type="button" hidden>다른 근거 더 보기</button></section>
-        <section class="guide-panel"><div class="section-heading"><span class="section-number">03</span><h2>적용 가이드</h2><p>선택한 근거를 바탕으로 적용 방안을 안내합니다.</p><div class="segmented" role="tablist" aria-label="가이드 보기"><button type="button" class="active" role="tab" data-guide-tab="guide" aria-selected="true">가이드</button><button type="button" role="tab" data-guide-tab="graph" aria-selected="false">법령 관계도</button></div></div><div id="guide-content"></div><div id="graph-content" hidden></div></section>
-      </div>
+      <div class="result-query"><span id="query-label"></span><strong id="query-text"></strong><button class="outline-button" id="edit-query" type="button"></button></div>
+      <div id="result-body"></div>
+      <p class="disclaimer"><svg aria-hidden="true"><use href="#icon-info"/></svg>사전 점검 결과이며 법률 자문이 아닙니다. 정확한 해석이 필요한 경우 전문가의 자문을 받으시기 바랍니다.</p>
     </main>
-    <section id="library" class="library" hidden><div class="lib-intro"><div><h1><svg><use href="#icon-doc"/></svg>법령 라이브러리</h1><p>조문 사이의 위임·참조·제재 관계를 한눈에 탐색할 수 있습니다. 법령, 조문, 적용 조건, 관련 근거의 연결 구조를 시각적으로 확인해보세요.</p></div><div class="segmented"><button type="button" id="library-list-tab">조문 보기</button><button type="button" class="active" id="library-graph-tab">관계도 보기</button></div><div class="library-mascots"><img src="/static/img/capybara-judge-cutout.png" alt=""><img src="/static/img/robot-cutout.png" alt=""></div></div><div id="library-graph-view" class="lib-shell"><div class="lib-grid"><aside class="lib-side" id="lib-side"></aside><div class="lib-canvas"><svg id="lib-graph" role="img" aria-label="조문 관계도"></svg><div class="lib-tools"><button type="button" id="lib-fit">전체 보기</button><button type="button" id="lib-labels" aria-pressed="false">라벨 모두</button></div><p class="lib-note">드래그로 이동 · 휠로 확대 · 조문을 누르면 연결 근거가 표시됩니다.</p><div class="lib-stats" id="lib-stats"></div></div><article class="lib-detail" id="lib-detail" aria-live="polite"></article></div></div><div id="library-list-view" hidden></div></section>
+    <section id="library" class="library" hidden><div class="lib-intro"><div><h1><svg aria-hidden="true"><use href="#icon-doc"/></svg>법령 찾기</h1><p>조문을 검색해 원문을 읽고, 관계도에서 위임·참조·제재로 이어진 조문을 확인할 수 있어요.</p></div><div class="segmented"><button type="button" class="active" id="library-list-tab" aria-pressed="true">조문 보기</button><button type="button" id="library-graph-tab" aria-pressed="false">관계도 보기</button></div><div class="library-mascots"><img src="/static/img/capybara-judge-cutout.png" alt=""><img src="/static/img/robot-cutout.png" alt=""></div></div><div id="library-graph-view" class="lib-shell" hidden><div class="lib-grid"><aside class="lib-side" id="lib-side"></aside><div class="lib-canvas"><svg id="lib-graph" role="img" aria-label="조문 관계도"></svg><div class="lib-tools"><button type="button" id="lib-fit">전체 보기</button><button type="button" id="lib-labels" aria-pressed="false">라벨 모두</button></div><p class="lib-note">드래그로 이동 · 휠로 확대 · 조문을 누르면 연결 근거가 표시됩니다.</p><div class="lib-stats" id="lib-stats"></div></div><article class="lib-detail" id="lib-detail" aria-live="polite"></article></div></div><div id="library-list-view"></div></section>
   </div>
   <input id="text-file" type="file" accept=".txt,.md,text/plain,text/markdown" hidden>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="/static/js/vendor/d3.min.js"></script><script src="/static/js/library.js?v=20261008-graph2"></script><script src="/static/js/app.js?v=20261008-reference3"></script>
+  <script src="/static/js/vendor/d3.min.js"></script><script src="/static/js/library.js?v=20261223-1"></script><script src="/static/js/app.js?v=20261223-1"></script>
 </body>
 </html>

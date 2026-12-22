@@ -36,6 +36,7 @@
     { id: "PIPA_37-2_1", name: "자동화된 결정", sub: "개인정보 보호법 제37조의2" },
   ];
   const ANCHOR = { AIACT: [0, 0], DECREE: [430, 10], BKL: [-380, -150], PIPA: [-360, 260], CREDIT: [-80, 330] };
+  const KIND = { LAW: "법률", DECREE: "시행령", COMMENTARY: "해설", LAW_EN: "영문본" };
   const OBLIGATION = { MUST: ["의무", "must"], MUST_NOT: ["금지", "must"], SHOULD: ["노력 의무", "should"], MAY: ["할 수 있음", "may"] };
 
   const S = {
@@ -281,7 +282,7 @@
       </section>
       <section class="lib-search">
         <h3><label for="lib-q">법령 및 조문 찾기</label></h3>
-        <input id="lib-q" type="search" placeholder="법령명, 조문명, 키워드를 검색하세요." autocomplete="off">
+        <input id="lib-q" type="search" placeholder="예: 고지, 제31조" autocomplete="off">
         <ul class="lib-results" id="lib-results"></ul>
       </section>
       <section>
@@ -333,11 +334,14 @@
     const docs = S.data ? S.data.docs : [];
     return `
       <div class="art-head"><span class="eyebrow">데이터 범위</span><h3>이 문서들 안에서만 판정해요</h3>
-        <span class="art-title">관계도의 점을 누르면 원문과 연결 근거가 여기에 나와요. 범위 밖 규정은 EXTERNAL로 표시돼요.</span></div>
+        <span class="art-title">관계도의 점을 누르면 원문과 연결 근거가 여기에 나와요. 범위 밖 규정은 "데이터 범위 밖"으로 표시돼요.</span></div>
       <ul class="sources">${docs.map((s) => `
-        <li><b><i class="lib-dot" style="background:${DOC_COLOR[s.id] || "#c3c8cf"}"></i>${esc(s.short)}</b><span class="kind k-${s.kind.toLowerCase()}">${esc(s.kind)}</span>
-          <p>${esc(s.title)}</p><small>${esc(s.authority)} · 시행 ${esc(s.effective)} · ${esc(s.role)}${s.count ? ` · 관계도 조문 ${s.count}개` : ""}</small></li>`).join("")}</ul>`;
+        <li><b><i class="lib-dot" style="background:${DOC_COLOR[s.id] || "#c3c8cf"}"></i>${esc(s.short)}</b><span class="kind k-${s.kind.toLowerCase()}">${esc(KIND[s.kind] || s.kind)}</span>
+          <p>${esc(s.title)}</p><small>${esc(s.authority)} · 시행 ${esc(s.effective)} · ${esc(roleText(s.role))}${s.count ? ` · 관계도 조문 ${s.count}개` : ""}</small></li>`).join("")}</ul>`;
   }
+
+  // 문서 역할 설명에 섞인 내부 용어는 화면에서만 풀어 쓴다
+  const roleText = (role) => String(role || "").replace(/\s*\((?:EXTERNAL 해소|REVIEW 근거|INSPECT 원문 탭)\)/g, "");
 
   function renderProvision(n) {
     const chips = [];
@@ -412,7 +416,7 @@
 
   function start() {
     bind();
-    // 주소가 …/#library (또는 #library:ARTICLE_31_1) 이면 바로 법령 라이브러리를 연다 (링크 공유·데모용)
+    // 주소가 …/#library:ARTICLE_31_1 이면 관계도를 그린 뒤 그 조문을 고른다 (링크 공유·데모용)
     const [view, id] = decodeURIComponent(location.hash.slice(1)).split(":");
     if (view !== "library") return;
     S.pending = id || null;

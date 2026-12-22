@@ -3,8 +3,8 @@ import json
 import logging
 import re
 
-from app.config import (MONOROUTER_API_KEY, MONOROUTER_BASE_URL, QA_LLM_MODEL,
-                        QA_TOP_K)
+from app.config import (MONOROUTER_API_KEY, MONOROUTER_BASE_URL, OPENAI_API_KEY,
+                        QA_LLM_MODEL, QA_LLM_PROVIDER, QA_TOP_K)
 from app.engine.features import apply_answers, extract
 from app.engine.rules import evaluate
 from app.rag import qdrant_store
@@ -77,9 +77,31 @@ def _rule_context(spec: str, answers: dict[str, str]) -> tuple[list[dict], list[
     return facts, ids[:12], features
 
 
+def _chat_model():
+    """QA_LLM_PROVIDER에 맞는 답변 LLM. openai는 OpenAI에 직접, monorouter는 MonoRouter 주소로 요청한다."""
+    if QA_LLM_PROVIDER not in ("openai", "monorouter"):
+        raise RuntimeError(f"QA_LLM_PROVIDER는 openai 또는 monorouter여야 합니다: {QA_LLM_PROVIDER!r}")
+    openai_direct = QA_LLM_PROVIDER == "openai"
+    key = OPENAI_API_KEY if openai_direct else MONOROUTER_API_KEY
+    if not key:
+        raise RuntimeError(f"{'OPENAI_API_KEY' if openai_direct else 'MONOROUTER_API_KEY'}가 설정되지 않았습니다.")
+    common = {"model": QA_LLM_MODEL, "temperature": 0, "max_tokens": 1000, "timeout": 45, "max_retries": 1}
+    if QA_LLM_MODEL.startswith("claude-"):
+        if openai_direct:
+            raise RuntimeError("claude- 모델은 QA_LLM_PROVIDER=monorouter에서만 쓸 수 있습니다.")
+        from langchain_anthropic import ChatAnthropic
+        base = MONOROUTER_BASE_URL.rstrip("/")
+        if "/api/monorouter/v1" in base and not base.endswith("/anthropic"):
+            base += "/anthropic"
+        return ChatAnthropic(anthropic_api_url=base, anthropic_api_key=key, **common)
+    from langchain_openai import ChatOpenAI
+    if not openai_direct:
+        common["base_url"] = MONOROUTER_BASE_URL
+    return ChatOpenAI(api_key=key, **common)
+
+
 def _llm_json(question: str, service: str | None, facts: list[dict], sources: list[dict]) -> dict:
-    if not MONOROUTER_API_KEY:
-        raise RuntimeError("MONOROUTER_API_KEY가 설정되지 않았습니다.")
+    llm = _chat_model()
     from langchain_core.messages import HumanMessage, SystemMessage
 
     context = "\n\n".join(
@@ -91,19 +113,6 @@ def _llm_json(question: str, service: str | None, facts: list[dict], sources: li
                f"서비스 점검 결과(사전 검토, 법적 확정 아님): {json.dumps(facts, ensure_ascii=False)}\n\n"
                f"원문 근거:\n{context}\n\n"
                "위 근거 안에서만 답하고, 서비스 정보가 없으면 해당 서비스 의무를 판정하지 마세요.")
-    if QA_LLM_MODEL.startswith("claude-"):
-        from langchain_anthropic import ChatAnthropic
-        base = MONOROUTER_BASE_URL.rstrip("/")
-        if "/api/monorouter/v1" in base and not base.endswith("/anthropic"):
-            base += "/anthropic"
-        llm = ChatAnthropic(model=QA_LLM_MODEL, anthropic_api_url=base,
-                            anthropic_api_key=MONOROUTER_API_KEY, temperature=0,
-                            max_tokens=1000, timeout=45, max_retries=1)
-    else:
-        from langchain_openai import ChatOpenAI
-        llm = ChatOpenAI(model=QA_LLM_MODEL, base_url=MONOROUTER_BASE_URL,
-                         api_key=MONOROUTER_API_KEY, temperature=0,
-                         max_tokens=1000, timeout=45, max_retries=1)
     result = llm.invoke([SystemMessage(content=SYSTEM), HumanMessage(content=content)])
     raw = result.content if isinstance(result.content, str) else "".join(
         block.get("text", "") for block in result.content if isinstance(block, dict))
